@@ -1,0 +1,11 @@
+# Append to /boot/firmware/config.txt (Raspberry Pi OS Bookworm). Also change camera_auto_detect=1 to 0. UNTESTED.
+camera_auto_detect=0
+# Arducam 4-port multiplexer, 3 x IMX219 on ports 0,1,2 (line from Arducam's multi-adapter quick start). Uses GPIO 4/17/18 and I2C.
+dtoverlay=camera-mux-4port,cam0-imx219,cam1-imx219,cam2-imx219
+# UART to the trigger board on GPIO12 (TX, pin 32) / GPIO13 (RX, pin 33)
+dtoverlay=uart5
+# safe levels from the first moment: ALIVE low, IR belt off, IR-cut control low
+gpio=16=op,dl
+gpio=20=op,dl
+gpio=21=op,dl
+gpio=26=ip,pd

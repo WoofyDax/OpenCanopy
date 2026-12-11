@@ -1,0 +1,3 @@
+# add to /boot/firmware/config.txt (and change camera_auto_detect=1 to 0)
+camera_auto_detect=0
+dtoverlay=camera-mux-4port,cam0-imx219,cam1-imx219,cam2-imx219

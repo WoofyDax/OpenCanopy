@@ -1,0 +1,12 @@
+# /etc/systemd/system/opencanopy.service   (sudo systemctl enable opencanopy). Mount the SD data folder at /media/sd or set OC_SD. UNTESTED.
+[Unit]
+Description=OpenCanopy rev5 event recorder
+After=local-fs.target
+
+[Service]
+Type=oneshot
+Environment=OC_SD=/media/sd
+ExecStart=/usr/bin/python3 /opt/opencanopy/opencanopy_record.py
+
+[Install]
+WantedBy=multi-user.target

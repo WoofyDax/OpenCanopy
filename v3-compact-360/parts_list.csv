@@ -1,0 +1,29 @@
+Status,Qty,Item,Exact part / spec,Where / file,What is confirmed or not
+ALREADY OWNED,3,Camera,Waveshare IMX219-160 8MP IR-CUT (take the 2 IR LED boards off: 4 corner nuts and screws),-,162.4 deg and 32.04 x 26.44 mm board published; run the bench test
+OWNED? else buy,1,Computer,"Raspberry Pi 4 Model B, 2 GB or more",any Pi reseller,-
+BUY,1,4-port camera multiplexer,"Arducam Multi Camera Adapter V2.2, SKU B012001",RobotShop listed USD 52.62 (backorder); Welectron EUR 56.90 (checked 2026-12-03),comes with a short ribbon to the Pi; dimensions not published in what I read
+BUY,3,Camera ribbon,"15-pin 1.0 mm pitch FFC, about 200 mm, same contact orientation as the one supplied (opposite sides)",electronics reseller,check the supplied ribbon first; 150 mm may reach
+BUY,1,microSD,64-128 GB high-endurance,-,-
+BUY,1,Battery,"2S1P 18650 Li-ion pack with protection board, JST-PH lead, max about 19 x 38 x 70 mm",-,size assumed
+BUY,1,Charger,2S Li-ion balance charger matching the pack,-,-
+BUY,1,Pi power lead,"right-angle USB-C plug with bare 20-22 AWG wires, short",-,check it fits: 12 mm beyond the Pi edge allowed
+BUY,1,Wiring,"JST PH leads pre-crimped: 10-pin x1, 5-pin x1, 2-pin x3; female Dupont ends for the Pi pins",-,-
+BUY,3,PIR sensor,"AM312 mini PIR module (PCB 10 x 8 mm, 2.7-12 V). Not HC-SR505: it needs 4.5 V and the board feeds 3.3 V",any electronics reseller,PCB size and voltage from seller pages; lens size assumed 9.5 dia x 8; remove the pin header and solder wires
+BUY,1,PIR windows,"1 mm HDPE sheet, cut 3 discs 17.6 mm",-,range through HDPE untested
+BUY,1,Window adhesive,"double-sided tape for low-surface-energy plastics (3M 300LSE type), cut as 3 rings 17.6 / 12 mm",-,"HDPE glues badly: this is the weakest seal, leak test it"
+BUY,1,Reed switch + magnet,glass reed 2.7 x 14 mm,-,-
+BUY,1,Vent,"Gore PolyVent Standard M12x1.5, PMF100320 (black), with its O-ring",distributor,seat modelled from Gore's datasheet; torque 0.7 Nm
+BUY,1,Clear tube,"Extruded acrylic tube 3-1/2 in OD x 3-1/4 in ID x 1/8 in wall, cut to 152.4 mm (6 in)",Online Metals (lists +-0.040 in on OD and ID),tolerance is handled by the groove design; measure yours
+BUY,2,O-ring (tube ends),"NBR about 82 x 3 mm (ID about 82, cross-section 3.0)",-,size assumed from the groove; check against your tube
+BUY,1,Threaded rod,"M3 stainless, cut 3 x about 179 mm",hardware store,length from model
+BUY,6,Nuts + washers,M3 nylock nuts and washers (6 each),-,-
+BUY,3,Hub screws,M3 x 10 socket head,-,hub to top cap lugs
+BUY,4,Pi screws,M2.5 x 6 (screw into the 4 printed bosses),-,-
+BUY,1,Tripod insert,"1/4-20 brass heat-set insert, max 8 mm long",-,base plate is 10 mm thick
+BUY,12,Camera screws,M2 x 5 self-tapping,-,hole pattern read from picture
+BUY,1,Glue / seal,epoxy suitable for ASA to acrylic; silicone grease for O-rings,-,test on an offcut: some solvents craze acrylic
+BUY,1,Programmer,ST-LINK/V2,-,-
+PRINT,3,"Printed parts (ASA, black for final)","1_base_unit, 2_camera_hub, 3_top_cap (+ 0_camera_hole_gauge, 1 g)",stl/,"valid solids, never printed; PLA only for a test fit; print the gauge first and test it on a bare camera"
+BUY,1,Mounting strap,webbing strap up to 25 mm wide (goes through the two ears on the base),-,-
+ORDER JLCPCB,5,"Trigger / power board, 4-layer, assembled",56 x 63 mm,"pcb/trigger_power_board/ (gerbers zip, BOM, CPL_trigger_power_routed.csv)",ERC/DRC clean; never powered
+ORDER JLCPCB,5,"IR belt rev6, flex, assembled","240 x 12 mm, 2 layers","pcb/ir_belt_board/ (gerbers zip, BOM, CPL_ir_belt_routed.csv)",ERC/DRC clean; check their flex DFM
