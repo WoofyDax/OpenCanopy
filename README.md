@@ -4,7 +4,7 @@ A motion-triggered 360° wildlife camera. Three wide-angle cameras in a clear tu
 
 <p align="center"><img src="v3-compact-360/images/step8.png" width="480"></p>
 
-## 👉 [Build guide: version 3](v3-compact-360/)
+## [Build guide: version 3](v3-compact-360/)
 
 This is the current design and the one to build.
 
@@ -27,16 +27,17 @@ This is the current design and the one to build.
 - The circuit boards haven't been manufactured.
 - It is **not** known to be waterproof. Leak test it empty first.
 
-## Earlier versions
+## Version history
 
-Kept here in case they're useful. Each folder is complete on its own.
+| | [Version 1](v1-pir-bracket/) | [Version 2](v2-asm20/) | [Version 3](v3-compact-360/) (current) |
+|---|---|---|---|
+| | <img src="v1-pir-bracket/images/step3_assembled.png" width="240"> | <img src="v2-asm20/images/step2_assembled.png" width="240"> | <img src="v3-compact-360/images/step8.png" width="240"> |
+| What | 3-way PIR sensor bracket | ASM20 3-camera holder | enclosed 360° camera, everything inside |
+| Camera | Ricoh Theta | 3 × IMX219-160 IR-CUT with IR flash | 3 × IMX219-160 IR-CUT with a separate IR light strip |
+| Computer | Raspberry Pi, placed anywhere | Raspberry Pi + camera adapter | Raspberry Pi 4 + camera adapter, inside |
+| Printed parts | 1 | 1 | 3 |
 
-| | [Version 1](v1-pir-bracket/) | [Version 2](v2-asm20/) |
-|---|---|---|
-| | <img src="v1-pir-bracket/images/step3_assembled.png" width="240"> | <img src="v2-asm20/images/step2_assembled.png" width="240"> |
-| What | 3-way PIR sensor bracket | ASM20 3-camera holder |
-| Camera | Ricoh Theta | 3 × IMX219-160 IR-CUT with IR flash |
-| Printed parts | 1 | 1 |
+Each folder is complete on its own.
 
 The pictures in the guides are screenshots straight from CAD (OpenSCAD). Boards and sensors in them are simple stand-ins, so don't measure off them.
 

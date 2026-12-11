@@ -1,6 +1,6 @@
 # Version 1: PIR bracket + Ricoh Theta
 
-[← back to the main page](../README.md)
+[Back to the main page](../README.md)
 
 The only printed part is a little hexagon spool (`Component4`) that holds three PIR sensors pointing 120° apart. The Ricoh Theta and the Raspberry Pi are **not** mounted to it. Put them wherever makes sense.
 

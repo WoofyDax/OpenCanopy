@@ -1,6 +1,6 @@
 # Version 2: ASM20
 
-[← back to the main page](../README.md) · the newer, better design is [version 3](../v3-compact-360/)
+[Back to the main page](../README.md) · the newer, better design is [version 3](../v3-compact-360/)
 
 Three IMX219-160 IR-CUT cameras (the same ones as version 3, but keeping their IR "flash" boards on) slide into holders around a printed tube. The electronics go in the middle of the tube.
 
@@ -8,7 +8,7 @@ Three IMX219-160 IR-CUT cameras (the same ones as version 3, but keeping their I
 
 ## Files
 
-- [`cad/ASM20_mm.stl`](cad/ASM20_mm.stl) ← **print this one**
+- [`cad/ASM20_mm.stl`](cad/ASM20_mm.stl) (**print this one**)
 - [`cad/ASM20_original_meters.stl`](cad/ASM20_original_meters.stl) is the original CAD export. It was saved in **metres**, so a slicer shows it about 1000 times too small.
 - [`code/`](code/) is the recording script
 

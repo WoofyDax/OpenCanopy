@@ -1,6 +1,6 @@
 # Version 3: compact 360° camera
 
-[← back to the main page](../README.md)
+[Back to the main page](../README.md)
 
 Three wide-angle cameras inside a clear acrylic tube, with the Pi, the battery and the PIR sensors all in the same body. About 89 mm across and 180 mm tall.
 
