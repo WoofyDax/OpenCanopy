@@ -1,0 +1,42 @@
+OpenCanopy v4 geometric check (computer model only, nothing printed)
+
+1_base                  125.1 cm3    134.7 x  137.6 x   37.0 mm   solids=1 on_bed=True   PASS
+2_post_print_2            5.4 cm3      8.6 x  123.4 x    6.9 mm   solids=1 on_bed=True   PASS
+3_camera_core_lower      23.1 cm3     80.0 x   80.0 x   37.7 mm   solids=1 on_bed=True   PASS
+4_camera_core_upper      23.1 cm3     79.9 x   80.0 x   37.7 mm   solids=1 on_bed=True   PASS
+5_lid                    13.8 cm3     79.5 x   79.6 x    3.0 mm   solids=1 on_bed=True   PASS
+6_cap                    66.4 cm3    104.0 x  104.0 x   35.0 mm   solids=1 on_bed=True   PASS
+7_service_bay           116.6 cm3    142.4 x  150.0 x   42.3 mm   solids=1 on_bed=True   PASS
+
+Largest radius of anything inside the tube: 39.97 mm (3_camera_core_lower); limit 40.27 mm at the smallest tube bore   PASS
+Overlapping pairs over 0.5 mm3 among 68 bodies: 0   PASS
+Bodies inside any camera's 75 x 56.4 degree view pyramid: 0   PASS
+Printed parts inside any lamp cone of +-50 degrees: 0   PASS
+Printed parts inside any PIR cone of +-50 degrees: 0   PASS
+Skin under the post sockets: 3.0 mm; skin above the SD recess: 6.5 mm; O-ring groove floor: 6.4 mm (base), 2.7 mm (cap)   PASS
+Cap seal lip intact all the way round: 100.0 %   PASS
+Base seal lip intact all the way round: 100.0 %   PASS
+Service bay overlap with base: locked 0.00 mm3, unlocked 0.00 mm3; lifting while locked is blocked: True   PASS
+Cap twist 23 deg: locked overlap 0.00, unlocked 0.00, unlocked and lifted 6 mm 0.00 mm3; pull-off blocked when locked: True   PASS
+
+height_total     186.00
+height_optics    152.00
+tube_len         109.80
+dia_tube          88.90
+dia_roof         104.00
+dia_base         134.60
+dia_latch        148.10
+dia_eyes         151.80
+lens_A            92.00
+lens_B           129.90
+tier_gap          37.90
+pir_z            170.50
+lens_r            39.40
+bay_depth         29.00
+print_vol        379.05
+ZC               107.00
+Z_TOP            142.00
+Z_BOT            -44.00
+RB                40.27
+
+RESULT: ALL CHECKS PASS (model against published and estimated part sizes)

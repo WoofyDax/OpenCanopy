@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330"><defs><marker id="a24302a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#24302a"/></marker><marker id="a2f6b4f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#2f6b4f"/></marker><marker id="ac96f1e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#c96f1e"/></marker><marker id="a33589a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#33589a"/></marker><marker id="ab5382a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#b5382a"/></marker><marker id="a6d7a72" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#6d7a72"/></marker></defs><rect width="1000" height="330" fill="#ffffff"/><text x="156.0" y="63.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Motion sensor</text>
+<rect x="170" y="46" width="800" height="24" fill="#f4f7f4"/>
+<rect x="170.0" y="46" width="204.4" height="24" rx="2" fill="#33589a"/>
+<text x="156.0" y="107.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Lamps</text>
+<rect x="170" y="90" width="800" height="24" fill="#f4f7f4"/>
+<rect x="178.9" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<rect x="203.8" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<rect x="228.7" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<rect x="516.7" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<rect x="541.6" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<rect x="566.4" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<rect x="747.8" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<rect x="772.7" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<rect x="797.6" y="90" width="19.6" height="24" rx="2" fill="#c96f1e"/>
+<text x="156.0" y="151.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Shutters</text>
+<rect x="170" y="134" width="800" height="24" fill="#f4f7f4"/>
+<rect x="184.2" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<rect x="209.1" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<rect x="234.0" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<rect x="522.0" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<rect x="546.9" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<rect x="571.8" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<rect x="753.1" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<rect x="778.0" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<rect x="802.9" y="134" width="14.2" height="24" rx="2" fill="#b5382a"/>
+<text x="156.0" y="195.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Governor</text>
+<rect x="170" y="178" width="800" height="24" fill="#f4f7f4"/>
+<rect x="250.0" y="178" width="75.6" height="24" rx="2" fill="#6d7a72"/>
+<text x="156.0" y="239.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Read-out to card</text>
+<rect x="170" y="222" width="800" height="24" fill="#f4f7f4"/>
+<rect x="325.6" y="222" width="186.7" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="587.8" y="222" width="155.6" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="818.9" y="222" width="151.1" height="24" rx="2" fill="#2f6b4f"/>
+<polyline points="170.0,262.0 170.0,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="170.0" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">0 s</text>
+<polyline points="258.9,262.0 258.9,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="258.9" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">1 s</text>
+<polyline points="347.8,262.0 347.8,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="347.8" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">2 s</text>
+<polyline points="436.7,262.0 436.7,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="436.7" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">3 s</text>
+<polyline points="525.6,262.0 525.6,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="525.6" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">4 s</text>
+<polyline points="614.4,262.0 614.4,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="614.4" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">5 s</text>
+<polyline points="703.3,262.0 703.3,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="703.3" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">6 s</text>
+<polyline points="792.2,262.0 792.2,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="792.2" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">7 s</text>
+<polyline points="881.1,262.0 881.1,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="881.1" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">8 s</text>
+<polyline points="970.0,262.0 970.0,270.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="970.0" y="286.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">9 s</text>
+<polyline points="172.0,306.0 510.2,306.0" fill="none" stroke="#24302a" stroke-width="1.4" marker-end="url(#a24302a)" marker-start="url(#a24302a)"/>
+<text x="341.1" y="324.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="middle" font-weight="400">sweep 1: decide, then save</text>
+<polyline points="518.7,306.0 741.3,306.0" fill="none" stroke="#24302a" stroke-width="1.4" marker-end="url(#a24302a)" marker-start="url(#a24302a)"/>
+<text x="630.0" y="324.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="middle" font-weight="400">sweep 2</text>
+<polyline points="749.8,306.0 968.0,306.0" fill="none" stroke="#24302a" stroke-width="1.4" marker-end="url(#a24302a)" marker-start="url(#a24302a)"/>
+<text x="858.9" y="324.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="middle" font-weight="400">sweep 3</text>
+<text x="170.0" y="26.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13.5" fill="#6d7a72" text-anchor="start" font-weight="400">All six directions are exposed in the first 0.9 s. Times are design estimates until test TC-14.</text></svg>

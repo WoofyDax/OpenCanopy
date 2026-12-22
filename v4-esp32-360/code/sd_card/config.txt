@@ -1,0 +1,18 @@
+# OpenCanopy v4 settings.  Copy to the top folder of the microSD card.  Lines starting with # are ignored.
+site=SITE01              # letters, digits, - and _ (max 16)
+mount_height_m=0.50      # ground to the bottom of the camera, metres
+min_range_m=0.6          # governing window: nearest useful distance (lens focus limit is 0.6 m)
+max_range_m=5.0          # farthest distance that still counts
+min_cells=6              # smallest moving blob that counts (raise it if leaves trigger too often)
+burst=3                  # 360 degree sweeps per event
+clip_seconds=0           # also record a 720p clip from the camera that triggered
+cooldown_s=10            # pause after an event
+max_events_per_hour=30   # 30 keeps even the worst-case battery estimate above 8 hours
+quiet_from=-1            # e.g. 9 and 16 = do not record from 09:00 to 16:00;  -1 = always on
+quiet_to=-1
+lamps=1                  # 1 = infrared lamps on during exposures
+lamp_lead_ms=60         # lamps on this long before each photo; raise it if night photos come out dark or white
+long_run=0               # 1 = cameras fully off between events: much longer battery life, slower first photo
+keep_rejected=1          # keep the first photo of a rejected trigger (file name ends in _R)
+background_min=10
+min_free_mb=200

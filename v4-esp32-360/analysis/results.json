@@ -1,0 +1,302 @@
+{
+ "coverage": {
+  "cameras": 6,
+  "hfov": 75,
+  "vfov": 56.4,
+  "spacing": 60,
+  "overlap_deg": 15,
+  "seam_closes_m": 0.18375775692979235,
+  "seam_closes_worst_m": 0.2844336342117485,
+  "seam_worst_note": "with every camera 3 degrees narrow or misaimed",
+  "seen_at": {
+   "0.1": 78.83,
+   "0.2": 100.0,
+   "0.3": 100.0,
+   "0.6": 100.0,
+   "1": 100.0,
+   "3": 100.0
+  }
+ },
+ "optics": {
+  "px_per_m": {
+   "1": 1335,
+   "2": 667,
+   "3": 445,
+   "4": 334,
+   "5": 267
+  },
+  "f_px": 1334.5027817893947,
+  "animal_30cm_px": {
+   "1": 400,
+   "2": 200,
+   "3": 133,
+   "4": 100,
+   "5": 80
+  },
+  "nearest_ground_m": [
+   1.1,
+   1.17
+  ],
+  "top_of_view_at_3m": [
+   2.2,
+   2.24
+  ]
+ },
+ "pir": {
+  "sensors": 6,
+  "cone": 100,
+  "spacing": 60,
+  "overlap_deg": 40,
+  "gap_with_3": 20,
+  "range_m_spec": 7
+ },
+ "ir": {
+  "strip_W_sr": 0.035,
+  "board_W_sr": 0.535,
+  "gain": 15.2,
+  "range_gain": 3.9,
+  "board_good_m": 3.0,
+  "board_max_m": 6.0,
+  "strip_equiv_m": 0.8,
+  "eye_limit_W_sr": 4.0,
+  "eye_margin": 7.5
+ },
+ "power": {
+  "best": {
+   "idle_W": 1.29,
+   "event_J": 9.5,
+   "avg_W_10": 1.32,
+   "usable_Wh": 21.6
+  },
+  "typical": {
+   "idle_W": 1.39,
+   "event_J": 21.6,
+   "avg_W_10": 1.45,
+   "usable_Wh": 20.4
+  },
+  "worst": {
+   "idle_W": 1.61,
+   "event_J": 61.4,
+   "avg_W_10": 1.78,
+   "usable_Wh": 17.2
+  }
+ },
+ "battery": {
+  "best_0": 16.8,
+  "best_5": 16.6,
+  "best_10": 16.4,
+  "best_30": 15.8,
+  "best_60": 14.9,
+  "typical_0": 14.7,
+  "typical_5": 14.4,
+  "typical_10": 14.1,
+  "typical_30": 13.0,
+  "typical_60": 11.7,
+  "worst_0": 10.7,
+  "worst_5": 10.2,
+  "worst_10": 9.7,
+  "worst_30": 8.1,
+  "worst_60": 6.6
+ },
+ "battery_v50": {
+  "best": 32.8,
+  "typical": 28.2,
+  "worst": 20.3
+ },
+ "battery_gated": {
+  "best_2": 205.4,
+  "best_10": 152.2,
+  "best_30": 92.5,
+  "typical_2": 118.5,
+  "typical_10": 86.2,
+  "typical_30": 51.2,
+  "worst_2": 50.8,
+  "worst_10": 34.9,
+  "worst_30": 19.6
+ },
+ "battery_need_Wh": {
+  "best": 11.7,
+  "typical": 13.6,
+  "worst": 19.0
+ },
+ "peak": {
+  "items": {
+   "DevKit running": 0.65,
+   "4 cameras idle + 2 working": 2.25,
+   "2 lamps at 3 W": 7.06,
+   "card, clock, PIR": 0.5
+  },
+  "W": 10.46,
+  "A": 2.09,
+  "limit_A": 3.0,
+  "rail_3v3_A": 2.31,
+  "rail_limit_A": 2.0,
+  "rail_peak_A": 3.0
+ },
+ "power_split": {
+  "Six cameras waiting": 1.233,
+  "ESP32 board napping": 0.09,
+  "Card, clock, PIRs, pack": 0.066,
+  "Events (10 per hour)": 0.06
+ },
+ "storage": {
+  "jpeg_kb": 550,
+  "jpeg_range_kb": [
+   250,
+   900
+  ],
+  "event_MB": 9.7,
+  "day8h_10_GB": 0.76,
+  "worst8h_GB": 3.7,
+  "card_GB": 64,
+  "events_on_64GB": 6081,
+  "events_on_64GB_worst": 3716
+ },
+ "timing": {
+  "first_frame_ms": [
+   180,
+   350,
+   700
+  ],
+  "sweep_s": [
+   0.5,
+   0.8,
+   1.6
+  ],
+  "readout_s": 2.1,
+  "cycle_s": [
+   5,
+   9,
+   16
+  ]
+ },
+ "governor": {
+  "scenes": 4000,
+  "accept_in": 87.8,
+  "reject_far": 99.3,
+  "reject_empty": 99.8,
+  "range_rms_pct": 8.3,
+  "day": [
+   97,
+   100,
+   96,
+   80
+  ],
+  "night": [
+   100,
+   100,
+   86,
+   40
+  ],
+  "bands": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "range_error": {
+  "1": {
+   "one_row_pct": 0.9,
+   "tilt1deg_pct": 2.9
+  },
+  "2": {
+   "one_row_pct": 1.9,
+   "tilt1deg_pct": 5.9
+  },
+  "3": {
+   "one_row_pct": 2.8,
+   "tilt1deg_pct": 8.8
+  },
+  "5": {
+   "one_row_pct": 4.7,
+   "tilt1deg_pct": 14.7
+  }
+ },
+ "seal": {
+  "squeeze": 26.7,
+  "squeeze_rng": [
+   17,
+   35
+  ],
+  "clamp_N": [
+   95,
+   351
+  ],
+  "neck_MPa": [
+   2.2,
+   8.3
+  ],
+  "asa_MPa": 35,
+  "sf": [
+   15.6,
+   4.2
+  ]
+ },
+ "mass": {
+  "printed parts": 324,
+  "acrylic tube": 112,
+  "battery pack": 230,
+  "six cameras": 84,
+  "electronics, lamps, PIRs, wire": 130,
+  "total": 880
+ },
+ "heat": {
+  "avg_W": 1.45,
+  "rise_C": 3.2,
+  "sun_rise_C": [
+   10,
+   20
+  ],
+  "pack_out_max_C": 60,
+  "pack_charge_max_C": 45,
+  "ambient_design_C": [
+   10,
+   40
+  ]
+ },
+ "dims": {
+  "height_total": 186.0,
+  "height_optics": 152.0,
+  "tube_len": 109.8,
+  "dia_tube": 88.9,
+  "dia_roof": 104.0,
+  "dia_base": 134.6,
+  "dia_latch": 148.1,
+  "dia_eyes": 151.8,
+  "lens_A": 92.0,
+  "lens_B": 129.9,
+  "tier_gap": 37.9,
+  "pir_z": 170.5,
+  "lens_r": 39.4,
+  "bay_depth": 29.0,
+  "print_vol": 379.0,
+  "ZC": 107.0,
+  "Z_TOP": 142.0,
+  "Z_BOT": -44.0,
+  "RB": 40.3
+ },
+ "cost": {
+  "Cameras": 179.94,
+  "Electronics": 57.35,
+  "Night light": 26.94,
+  "Motion": 27.6,
+  "Power": 49.0,
+  "Housing": 132.23,
+  "Card": 12.0,
+  "total": 485.06,
+  "verified_share": 44
+ }
+}

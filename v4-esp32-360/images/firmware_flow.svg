@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700"><defs><marker id="a24302a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#24302a"/></marker><marker id="a2f6b4f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#2f6b4f"/></marker><marker id="ac96f1e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#c96f1e"/></marker><marker id="a33589a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#33589a"/></marker><marker id="ab5382a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#b5382a"/></marker><marker id="a6d7a72" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#6d7a72"/></marker></defs><rect width="1000" height="700" fill="#ffffff"/><rect x="40" y="30" width="210" height="88" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="145.0" y="63.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Power on</text>
+<text x="145.0" y="81.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">card, config, clock,</text>
+<text x="145.0" y="97.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">six cameras, status light</text>
+<rect x="330" y="30" width="230" height="88" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="445.0" y="63.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Learn background</text>
+<text x="445.0" y="81.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">one frame per camera,</text>
+<text x="445.0" y="97.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">again every 10 min</text>
+<rect x="660" y="30" width="300" height="88" rx="5" fill="#2f6b4f" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="810.0" y="63.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">Wait</text>
+<text x="810.0" y="81.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">chip naps, cameras warm</text>
+<text x="810.0" y="97.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">or all off in long-run mode</text>
+<polyline points="250.0,74.0 330.0,74.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<polyline points="560.0,74.0 660.0,74.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="660" y="178" width="300" height="76" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="810.0" y="213.1" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">A motion sensor fires</text>
+<text x="810.0" y="231.6" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">pick the sector, check hours and limits</text>
+<polyline points="810.0,118.0 810.0,178.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="660" y="314" width="300" height="88" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="810.0" y="347.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Expose all six</text>
+<text x="810.0" y="365.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">triggering pair first, then the other</text>
+<text x="810.0" y="381.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">two pairs, lamps on per pair only</text>
+<polyline points="810.0,254.0 810.0,314.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="330" y="314" width="250" height="88" rx="5" fill="#fbf6ef" stroke="#c96f1e" stroke-width="1.4"/>
+<text x="455.0" y="347.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Range governor</text>
+<text x="455.0" y="365.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">what moved, how big, how far,</text>
+<text x="455.0" y="381.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">how sharp</text>
+<polyline points="660.0,358.0 580.0,358.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="40" y="314" width="210" height="88" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="145.0" y="347.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Rejected</text>
+<text x="145.0" y="365.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">keep one frame marked R,</text>
+<text x="145.0" y="381.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">log the reason</text>
+<polyline points="330.0,358.0 250.0,358.0" fill="none" stroke="#b5382a" stroke-width="2" marker-end="url(#ab5382a)"/>
+<text x="290.0" y="348.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#b5382a" text-anchor="middle" font-weight="600">no</text>
+<rect x="330" y="470" width="250" height="88" rx="5" fill="#2f6b4f" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="455.0" y="503.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">Record</text>
+<text x="455.0" y="521.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">read out both buses at once,</text>
+<text x="455.0" y="537.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">3 sweeps, optional clip</text>
+<polyline points="455.0,402.0 455.0,470.0" fill="none" stroke="#2f6b4f" stroke-width="2" marker-end="url(#a2f6b4f)"/>
+<text x="470.0" y="442.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#2f6b4f" text-anchor="start" font-weight="600">yes</text>
+<rect x="330" y="610" width="250" height="62" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="455.0" y="645.8" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Write one log line</text>
+<polyline points="455.0,558.0 455.0,610.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<polyline points="145.0,402.0 145.0,641.0 330.0,641.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<polyline points="580.0,641.0 985.0,641.0 985.0,74.0 960.0,74.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<text x="784.0" y="632.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="middle" font-weight="400">back to waiting</text>
+<rect x="40" y="150" width="520" height="92" rx="5" fill="#fff" stroke="#aebbb2" stroke-width="1.4"/>
+<text x="52.0" y="196.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13.5" fill="#6d7a72" text-anchor="start" font-weight="400">A camera that does not answer is skipped. A missing card shows red.</text>
+<text x="52.0" y="213.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13.5" fill="#6d7a72" text-anchor="start" font-weight="400">Any wait has a time limit; a hang restarts the chip after 30 s.</text></svg>

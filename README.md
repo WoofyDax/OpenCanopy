@@ -20,6 +20,12 @@ This is the current design and the one to build.
 
 [Print files](v3-compact-360/stl/) · [CAD](v3-compact-360/cad/) · [Circuit boards](v3-compact-360/pcb/) · [Code](v3-compact-360/code/) · [Parts list](v3-compact-360/parts_list.csv)
 
+## [Also here: version 4, the ESP32 edition](v4-esp32-360/)
+
+A simpler, low-power take on the same idea. Six fixed cameras see every side at once, each has its own infrared light, and the chip checks how far away the animal is before saving. Battery life works out at about 14 hours on a small USB pack. It's a finished design that hasn't been built yet.
+
+[Booklet (PDF)](v4-esp32-360/booklet/OpenCanopy_v4_Booklet.pdf) · [Requirements](v4-esp32-360/docs/01_REQUIREMENTS.md) · [Test cases](v4-esp32-360/docs/02_TEST_CASES.md) · [Block diagram](v4-esp32-360/images/block_diagram.svg)
+
 ## Where it's at
 
 - Not proven in the field yet. It's a work in progress.
@@ -29,13 +35,13 @@ This is the current design and the one to build.
 
 ## Version history
 
-| | [Version 1](v1-pir-bracket/) | [Version 2](v2-asm20/) | [Version 3](v3-compact-360/) (current) |
-|---|---|---|---|
-| | <img src="v1-pir-bracket/images/step3_assembled.png" width="240"> | <img src="v2-asm20/images/step2_assembled.png" width="240"> | <img src="v3-compact-360/images/step8.png" width="240"> |
-| What | 3-way PIR sensor bracket | ASM20 3-camera holder | enclosed 360° camera, everything inside |
-| Camera | Ricoh Theta | 3 × IMX219-160 IR-CUT with IR flash | 3 × IMX219-160 IR-CUT with a separate IR light strip |
-| Computer | Raspberry Pi, placed anywhere | Raspberry Pi + camera adapter | Raspberry Pi 4 + camera adapter, inside |
-| Printed parts | 1 | 1 | 3 |
+| | [Version 1](v1-pir-bracket/) | [Version 2](v2-asm20/) | [Version 3](v3-compact-360/) (current) | [Version 4](v4-esp32-360/) (ESP32) |
+|---|---|---|---|---|
+| | <img src="v1-pir-bracket/images/step3_assembled.png" width="240"> | <img src="v2-asm20/images/step2_assembled.png" width="240"> | <img src="v3-compact-360/images/step8.png" width="240"> | <img src="v4-esp32-360/images/hero.png" width="200"> |
+| What | 3-way PIR sensor bracket | ASM20 3-camera holder | enclosed 360° camera, everything inside | six fixed cameras on one ESP32, each with its own night light |
+| Camera | Ricoh Theta | 3 × IMX219-160 IR-CUT with IR flash | 3 × IMX219-160 IR-CUT with a separate IR light strip | 6 × Arducam Mega NoIR, no infrared filter |
+| Computer | Raspberry Pi, placed anywhere | Raspberry Pi + camera adapter | Raspberry Pi 4 + camera adapter, inside | ESP32-S3 on a round carrier board |
+| Printed parts | 1 | 1 | 3 | 7 |
 
 Each folder is complete on its own.
 

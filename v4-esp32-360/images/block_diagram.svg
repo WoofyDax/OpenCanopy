@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760"><defs><marker id="a24302a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#24302a"/></marker><marker id="a2f6b4f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#2f6b4f"/></marker><marker id="ac96f1e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#c96f1e"/></marker><marker id="a33589a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#33589a"/></marker><marker id="ab5382a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#b5382a"/></marker><marker id="a6d7a72" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#6d7a72"/></marker></defs><rect width="1120" height="760" fill="#ffffff"/><rect x="14" y="44" width="236" height="640" rx="8" fill="#fbf6ef" stroke="#c96f1e" stroke-width="1.2"/>
+<text x="28.0" y="68.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#c96f1e" text-anchor="start" font-weight="600">SERVICE BAY</text>
+<text x="28.0" y="85.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="start" font-weight="400">opened at every visit</text>
+<rect x="268" y="44" width="838" height="640" rx="8" fill="#f4f7f4" stroke="#2f6b4f" stroke-width="1.2"/>
+<text x="284.0" y="68.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#2f6b4f" text-anchor="start" font-weight="600">SEALED OPTICS CHAMBER</text>
+<text x="284.0" y="85.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="start" font-weight="400">stays closed in the field</text>
+<rect x="34" y="128" width="196" height="104" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="132.0" y="169.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Battery pack</text>
+<text x="132.0" y="187.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">Voltaic V25, 24 Wh</text>
+<text x="132.0" y="203.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">5 V, 3 A, always on</text>
+<rect x="34" y="470" width="196" height="104" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="132.0" y="511.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">microSD card</text>
+<text x="132.0" y="529.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">64 GB, config.txt</text>
+<text x="132.0" y="545.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">photos, clips, log</text>
+<rect x="300" y="140" width="132" height="80" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="366.0" y="177.1" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Fuse + 470 uF</text>
+<text x="366.0" y="195.6" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">2.6 A hold</text>
+<rect x="300" y="292" width="132" height="76" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="366.0" y="327.1" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Camera supply</text>
+<text x="366.0" y="345.6" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">3.3 V, 2 A buck</text>
+<rect x="490" y="246" width="196" height="330" rx="5" fill="#2f6b4f" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="588.0" y="339.9" font-family="Bahnschrift, Arial, sans-serif" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="600">ESP32-S3</text>
+<text x="588.0" y="359.4" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">DevKitC-1, N8R8</text>
+<text x="588.0" y="374.9" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400"></text>
+<text x="588.0" y="390.4" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">trigger logic</text>
+<text x="588.0" y="405.9" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">range governor</text>
+<text x="588.0" y="421.4" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">two camera buses</text>
+<text x="588.0" y="436.9" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">card writer</text>
+<text x="588.0" y="452.4" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">watchdog</text>
+<text x="588.0" y="467.9" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400"></text>
+<text x="588.0" y="483.4" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">Wi-Fi and Bluetooth</text>
+<text x="588.0" y="498.9" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">never started</text>
+<rect x="300" y="590" width="132" height="70" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="366.0" y="622.0" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Clock</text>
+<text x="366.0" y="640.5" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">DS3231, coin cell</text>
+<rect x="784" y="92" width="300" height="112" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="934.0" y="137.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">6 motion sensors</text>
+<text x="934.0" y="155.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">SEN0171 PIR, 100 degree cone, 7 m</text>
+<text x="934.0" y="171.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">one every 60 degrees, in the cap</text>
+<rect x="784" y="238" width="300" height="104" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="934.0" y="279.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Lower tier cameras 0, 2, 4</text>
+<text x="934.0" y="297.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">Arducam Mega NoIR, 2048 x 1536</text>
+<text x="934.0" y="313.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">looking 0, 120, 240 degrees</text>
+<rect x="784" y="372" width="300" height="104" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="934.0" y="413.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Upper tier cameras 1, 3, 5</text>
+<text x="934.0" y="431.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">same camera</text>
+<text x="934.0" y="447.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">looking 60, 180, 300 degrees</text>
+<rect x="784" y="548" width="300" height="104" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="934.0" y="589.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">6 infrared lamps, 850 nm</text>
+<text x="934.0" y="607.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">3 W each, lit in opposite pairs</text>
+<text x="934.0" y="623.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">own light sensor keeps them off by day</text>
+<rect x="606" y="604" width="118" height="62" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="665.0" y="631.4" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="middle" font-weight="600">3 lamp switches</text>
+<text x="665.0" y="649.5" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">AO3400A</text>
+<polyline points="230.0,180.0 300.0,180.0" fill="none" stroke="#c96f1e" stroke-width="3" marker-end="url(#ac96f1e)"/>
+<text x="283.0" y="171.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#c96f1e" text-anchor="middle" font-weight="600">5 V</text>
+<polyline points="432.0,180.0 588.0,180.0 588.0,246.0" fill="none" stroke="#c96f1e" stroke-width="3" marker-end="url(#ac96f1e)"/>
+<polyline points="366.0,220.0 366.0,292.0" fill="none" stroke="#c96f1e" stroke-width="3" marker-end="url(#ac96f1e)"/>
+<polyline points="432.0,330.0 462.0,330.0 462.0,222.0 744.0,222.0 744.0,270.0 784.0,270.0" fill="none" stroke="#c96f1e" stroke-width="3" marker-end="url(#ac96f1e)"/>
+<polyline points="744.0,270.0 744.0,404.0 784.0,404.0" fill="none" stroke="#c96f1e" stroke-width="3" marker-end="url(#ac96f1e)"/>
+<polyline points="744.0,404.0 744.0,584.0 784.0,584.0" fill="none" stroke="#c96f1e" stroke-width="3" marker-end="url(#ac96f1e)"/>
+<text x="700.0" y="214.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#c96f1e" text-anchor="middle" font-weight="600">3.3 V, switched</text>
+<polyline points="490.0,352.0 432.0,352.0" fill="none" stroke="#33589a" stroke-width="2" marker-end="url(#a33589a)"/>
+<text x="461.0" y="368.0" font-family="Bahnschrift, Arial, sans-serif" font-size="11.5" fill="#33589a" text-anchor="middle" font-weight="400">on / off</text>
+<polyline points="784.0,148.0 640.0,148.0 640.0,246.0" fill="none" stroke="#33589a" stroke-width="2" marker-end="url(#a33589a)"/>
+<text x="712.0" y="140.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#33589a" text-anchor="middle" font-weight="400">6 wake lines</text>
+<polyline points="640.0,576.0 640.0,604.0" fill="none" stroke="#33589a" stroke-width="2" marker-end="url(#a33589a)"/>
+<polyline points="724.0,634.0 784.0,634.0" fill="none" stroke="#33589a" stroke-width="2" marker-end="url(#a33589a)"/>
+<polyline points="530.0,576.0 530.0,625.0 432.0,625.0" fill="none" stroke="#33589a" stroke-width="2" marker-end="url(#a33589a)" marker-start="url(#a33589a)"/>
+<text x="484.0" y="617.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#33589a" text-anchor="middle" font-weight="400">I2C</text>
+<polyline points="784.0,308.0 686.0,308.0" fill="none" stroke="#2f6b4f" stroke-width="3" marker-end="url(#a2f6b4f)"/>
+<text x="735.0" y="324.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#24302a" text-anchor="start" font-weight="400"></text>
+<text x="716.0" y="300.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#2f6b4f" text-anchor="middle" font-weight="600">SPI A</text>
+<polyline points="784.0,442.0 686.0,442.0" fill="none" stroke="#2f6b4f" stroke-width="3" marker-end="url(#a2f6b4f)"/>
+<text x="716.0" y="434.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#2f6b4f" text-anchor="middle" font-weight="600">SPI B</text>
+<polyline points="490.0,522.0 230.0,522.0" fill="none" stroke="#2f6b4f" stroke-width="3" marker-end="url(#a2f6b4f)"/>
+<text x="360.0" y="513.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#2f6b4f" text-anchor="middle" font-weight="600">SDMMC, 20 MHz</text>
+<text x="258.0" y="552.0" font-family="Bahnschrift, Arial, sans-serif" font-size="11.5" fill="#6d7a72" text-anchor="middle" font-weight="400">potted</text>
+<text x="258.0" y="566.0" font-family="Bahnschrift, Arial, sans-serif" font-size="11.5" fill="#6d7a72" text-anchor="middle" font-weight="400">wires</text>
+<polyline points="284.0,720.0 324.0,720.0" fill="none" stroke="#c96f1e" stroke-width="3" marker-end="url(#ac96f1e)"/>
+<text x="332.0" y="724.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="start" font-weight="400">power</text>
+<polyline points="454.0,720.0 494.0,720.0" fill="none" stroke="#2f6b4f" stroke-width="3" marker-end="url(#a2f6b4f)"/>
+<text x="502.0" y="724.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="start" font-weight="400">picture data</text>
+<polyline points="624.0,720.0 664.0,720.0" fill="none" stroke="#33589a" stroke-width="2" marker-end="url(#a33589a)"/>
+<text x="672.0" y="724.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="start" font-weight="400">control and sensing</text></svg>

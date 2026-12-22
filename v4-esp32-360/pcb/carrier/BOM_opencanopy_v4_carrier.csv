@@ -1,0 +1,31 @@
+Comment,Designator,Footprint,Quantity,Manufacturer Part (design intent),LCSC Part # (JLC)
+470u 10V,C1 C2,CP_Radial_D8.0mm_P3.50mm,2,low-ESR electrolytic 8x12 mm,UNVERIFIED - search at jlcpcb.com/parts
+10u,C3,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,0805 X5R 10 V,UNVERIFIED - search at jlcpcb.com/parts
+100n,C4 C5 C6,C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,3,0805 X7R,UNVERIFIED - search at jlcpcb.com/parts
+2.6A hold,F1,Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder,1,"1812 PTC, 2.6 A hold, 6 V or more (e.g. MF-MSMF260)",UNVERIFIED - search at jlcpcb.com/parts
+DevKitC-1 J1,J1,PinSocket_1x22_P2.54mm_Vertical,1,2.54 mm female header 1x22,UNVERIFIED - search at jlcpcb.com/parts
+CAM0,J10,PinHeader_1x06_P2.54mm_Vertical,1,2.54 mm header 1x6 (Arducam Mega cable),UNVERIFIED - search at jlcpcb.com/parts
+CAM1,J11,PinHeader_1x06_P2.54mm_Vertical,1,2.54 mm header 1x6 (Arducam Mega cable),UNVERIFIED - search at jlcpcb.com/parts
+CAM2,J12,PinHeader_1x06_P2.54mm_Vertical,1,2.54 mm header 1x6 (Arducam Mega cable),UNVERIFIED - search at jlcpcb.com/parts
+CAM3,J13,PinHeader_1x06_P2.54mm_Vertical,1,2.54 mm header 1x6 (Arducam Mega cable),UNVERIFIED - search at jlcpcb.com/parts
+CAM4,J14,PinHeader_1x06_P2.54mm_Vertical,1,2.54 mm header 1x6 (Arducam Mega cable),UNVERIFIED - search at jlcpcb.com/parts
+CAM5,J15,PinHeader_1x06_P2.54mm_Vertical,1,2.54 mm header 1x6 (Arducam Mega cable),UNVERIFIED - search at jlcpcb.com/parts
+DevKitC-1 J3,J2,PinSocket_1x22_P2.54mm_Vertical,1,2.54 mm female header 1x22,UNVERIFIED - search at jlcpcb.com/parts
+LAMPS A (0+3),J20,PinHeader_1x04_P2.54mm_Vertical,1,2.54 mm header 1x4,UNVERIFIED - search at jlcpcb.com/parts
+LAMPS B (1+4),J21,PinHeader_1x04_P2.54mm_Vertical,1,2.54 mm header 1x4,UNVERIFIED - search at jlcpcb.com/parts
+LAMPS C (2+5),J22,PinHeader_1x04_P2.54mm_Vertical,1,2.54 mm header 1x4,UNVERIFIED - search at jlcpcb.com/parts
+5V IN,J3,SolderWire-0.75sqmm_1x02_P4.8mm_D1.25mm_OD2.3mm,1,20 AWG lead from the battery pack,UNVERIFIED - search at jlcpcb.com/parts
+PIR0,J30,PinHeader_1x03_P2.54mm_Vertical,1,2.54 mm header 1x3 (DFRobot SEN0171 cable),UNVERIFIED - search at jlcpcb.com/parts
+PIR1,J31,PinHeader_1x03_P2.54mm_Vertical,1,2.54 mm header 1x3 (DFRobot SEN0171 cable),UNVERIFIED - search at jlcpcb.com/parts
+PIR2,J32,PinHeader_1x03_P2.54mm_Vertical,1,2.54 mm header 1x3 (DFRobot SEN0171 cable),UNVERIFIED - search at jlcpcb.com/parts
+PIR3,J33,PinHeader_1x03_P2.54mm_Vertical,1,2.54 mm header 1x3 (DFRobot SEN0171 cable),UNVERIFIED - search at jlcpcb.com/parts
+PIR4,J34,PinHeader_1x03_P2.54mm_Vertical,1,2.54 mm header 1x3 (DFRobot SEN0171 cable),UNVERIFIED - search at jlcpcb.com/parts
+PIR5,J35,PinHeader_1x03_P2.54mm_Vertical,1,2.54 mm header 1x3 (DFRobot SEN0171 cable),UNVERIFIED - search at jlcpcb.com/parts
+microSD (4682 pins 1-6),J40,PinHeader_1x06_P2.54mm_Vertical,1,wires to Adafruit 4682,UNVERIFIED - search at jlcpcb.com/parts
+DS3231 (5188 pins 1-4),J41,PinHeader_1x04_P2.54mm_Vertical,1,wires to Adafruit 5188,UNVERIFIED - search at jlcpcb.com/parts
+AO3400A,Q1 Q2 Q3,SOT-23,3,AO3400A,UNVERIFIED - search at jlcpcb.com/parts
+10k,R1 R10 R11 R12 R13 R14 R15 R21 R23 R25 R30 R31 R32,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,13,0805 5%,UNVERIFIED - search at jlcpcb.com/parts
+10R,R2,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,0805 5%,UNVERIFIED - search at jlcpcb.com/parts
+100R,R20 R22 R24,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,3,0805 5%,UNVERIFIED - search at jlcpcb.com/parts
+33R,R3 R4,R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,2,0805 5%,UNVERIFIED - search at jlcpcb.com/parts
+TPS62827 3V3 2A,U1,PinHeader_1x04_P2.54mm_Vertical,1,Adafruit 4920,UNVERIFIED - search at jlcpcb.com/parts

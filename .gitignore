@@ -2,3 +2,8 @@ __pycache__/
 *.kicad_prl
 *-backups/
 events.csv
+.pio/
+__pycache__/
+v4-esp32-360/code/test/out/
+v4-esp32-360/cad/model_parts/
+*.log
