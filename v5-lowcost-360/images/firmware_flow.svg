@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="1000" height="800"><defs><marker id="a24302a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#24302a"/></marker><marker id="a2f6b4f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#2f6b4f"/></marker><marker id="ac96f1e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#c96f1e"/></marker><marker id="a33589a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#33589a"/></marker><marker id="ab5382a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#b5382a"/></marker><marker id="a6d7a72" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#6d7a72"/></marker></defs><rect width="1000" height="800" fill="#ffffff"/><rect x="40" y="30" width="220" height="92" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="150.0" y="65.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Power on</text>
+<text x="150.0" y="83.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">each board reads its number;</text>
+<text x="150.0" y="99.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">board 1: card, clock, roll call</text>
+<rect x="330" y="30" width="240" height="92" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="450.0" y="65.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Learn the empty scene</text>
+<text x="450.0" y="83.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">one photo per camera;</text>
+<text x="450.0" y="99.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">is it day or night?</text>
+<rect x="660" y="30" width="300" height="92" rx="5" fill="#2f6b4f" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="810.0" y="65.8" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">Sleep</text>
+<text x="810.0" y="83.8" font-family="Bahnschrift, Arial, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="400">all five boards nap, image sensors off</text>
+<text x="810.0" y="98.8" font-family="Bahnschrift, Arial, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="400">short pulse every 15 s for the power bank</text>
+<polyline points="260.0,76.0 330.0,76.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<polyline points="570.0,76.0 660.0,76.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="660" y="176" width="300" height="76" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="810.0" y="211.1" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Something warm moves</text>
+<text x="810.0" y="229.6" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">its board pulls the shared wake wire low</text>
+<polyline points="810.0,122.0 810.0,176.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="330" y="176" width="240" height="76" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="450.0" y="211.1" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Every 5 minutes</text>
+<text x="450.0" y="229.6" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">look again without a trigger</text>
+<polyline points="700.0,122.0 700.0,146.0 450.0,146.0 450.0,176.0" fill="none" stroke="#33589a" stroke-width="2" marker-end="url(#a33589a)"/>
+<rect x="660" y="306" width="300" height="92" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="810.0" y="333.6" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Expose</text>
+<text x="810.0" y="352.1" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">day: all five together</text>
+<text x="810.0" y="367.6" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">night: one by one, each with its lamp;</text>
+<text x="810.0" y="383.1" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">the camera that triggered goes first</text>
+<polyline points="810.0,252.0 810.0,306.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<polyline points="450.0,252.0 450.0,282.0 720.0,282.0 720.0,306.0" fill="none" stroke="#33589a" stroke-width="2" marker-end="url(#a33589a)"/>
+<rect x="330" y="306" width="240" height="92" rx="5" fill="#fbf6ef" stroke="#c96f1e" stroke-width="1.4"/>
+<text x="450.0" y="341.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Every board judges</text>
+<text x="450.0" y="359.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">what moved, how big,</text>
+<text x="450.0" y="375.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">how far away</text>
+<polyline points="660.0,352.0 570.0,352.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="330" y="452" width="240" height="82" rx="5" fill="#fbf6ef" stroke="#c96f1e" stroke-width="1.4"/>
+<text x="450.0" y="490.1" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Board 1 decides</text>
+<text x="450.0" y="508.6" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">one good verdict is enough</text>
+<polyline points="450.0,398.0 450.0,452.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="40" y="452" width="220" height="82" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="150.0" y="482.3" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Rejected</text>
+<text x="150.0" y="500.8" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">keep one photo marked R,</text>
+<text x="150.0" y="516.3" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#6d7a72" text-anchor="middle" font-weight="400">log the reason</text>
+<polyline points="330.0,493.0 260.0,493.0" fill="none" stroke="#b5382a" stroke-width="2" marker-end="url(#ab5382a)"/>
+<text x="295.0" y="483.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#b5382a" text-anchor="middle" font-weight="600">no</text>
+<rect x="330" y="588" width="240" height="82" rx="5" fill="#2f6b4f" stroke="#2f6b4f" stroke-width="1.4"/>
+<text x="450.0" y="626.0" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">Record</text>
+<text x="450.0" y="644.5" font-family="Bahnschrift, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="400">two more sets, optional clip</text>
+<polyline points="450.0,534.0 450.0,588.0" fill="none" stroke="#2f6b4f" stroke-width="2" marker-end="url(#a2f6b4f)"/>
+<text x="465.0" y="566.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#2f6b4f" text-anchor="start" font-weight="600">yes</text>
+<rect x="660" y="588" width="300" height="82" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="810.0" y="618.8" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">Collect</text>
+<text x="810.0" y="636.8" font-family="Bahnschrift, Arial, sans-serif" font-size="11.5" fill="#6d7a72" text-anchor="middle" font-weight="400">board 1 pulls every photo over the ribbon;</text>
+<text x="810.0" y="651.8" font-family="Bahnschrift, Arial, sans-serif" font-size="11.5" fill="#6d7a72" text-anchor="middle" font-weight="400">damaged pieces are asked for again</text>
+<polyline points="570.0,629.0 660.0,629.0" fill="none" stroke="#2f6b4f" stroke-width="2" marker-end="url(#a2f6b4f)"/>
+<rect x="660" y="716" width="300" height="58" rx="5" fill="#fff" stroke="#24302a" stroke-width="1.4"/>
+<text x="810.0" y="749.8" font-family="Bahnschrift, Arial, sans-serif" font-size="15" fill="#24302a" text-anchor="middle" font-weight="600">One log line, all asleep again</text>
+<polyline points="810.0,670.0 810.0,716.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<polyline points="150.0,534.0 150.0,745.0 660.0,745.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<polyline points="960.0,745.0 988.0,745.0 988.0,76.0 960.0,76.0" fill="none" stroke="#24302a" stroke-width="2" marker-end="url(#a24302a)"/>
+<rect x="40" y="160" width="240" height="200" rx="5" fill="#fff" stroke="#aebbb2" stroke-width="1.4"/>
+<text x="52.0" y="210.5" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="start" font-weight="400">A board that does not answer</text>
+<text x="52.0" y="227.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="start" font-weight="400">is skipped; the others go on.</text>
+<text x="52.0" y="243.5" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="start" font-weight="400"></text>
+<text x="52.0" y="260.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="start" font-weight="400">Every wait has a time limit.</text>
+<text x="52.0" y="276.5" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="start" font-weight="400">A hang restarts the board</text>
+<text x="52.0" y="293.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="start" font-weight="400">after 30 s.</text>
+<text x="52.0" y="309.5" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="start" font-weight="400"></text>
+<text x="52.0" y="326.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#6d7a72" text-anchor="start" font-weight="400">No card: red light.</text></svg>

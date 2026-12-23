@@ -1,0 +1,19 @@
+Group,Qty,Qty in 4-camera build,Part,Maker number or listing,Unit USD,Shared by later units,Price status,What was checked,Link
+Camera boards,5,4,"ESP32-S3 camera board N16R8 (8 MB memory, microSD slot, no camera)",CM16441,9.3,no,read on seller page 2026-12-23,pin order and layout from the seller photo; size scaled from that photo; seen for $4.87 to $9.15 elsewhere,https://esp32s.com/product/esp32-s3-wroom-n16r8-development-board-2-4g-wifi-bt-camera-module-ov2640-ov5640-16mb-flash-8mb-psram-esp32-s3-n16r8-cam/
+Camera boards,5,4,"OV5640 5 MP camera, 160 degrees, 75 mm ribbon, 24 pins, NIGHT version (850 nm, no IR-cut filter)",CM34861 or AliExpress 3256812786151915,8.9,no,top of the price range read on seller page 2026-12-23; ask for the 850 nm option,"seller drawing: 8.5 mm holder, 10 mm rim, 10 mm tall; no independent night test found",https://esp32s.com/product/ov5640-camera-module-5mp-hd-dvp-24-pin-78mm-available-in-68-72-120-160-fov/
+Night light,5,4,850 nm 3 W infrared lamp board with light sensor,Waveshare 10670,3.81,no,read on seller page 2026-12-17 (price at 4 or more),"3 W, 850 nm, 100 degrees; current and size NOT published",https://www.waveshare.com/infrared-led-board-b.htm
+Motion,1,1,"AM312 mini motion sensor, pack of 10 (9 used, 8 in the 4-camera build)",AM312,9.5,no,"seen in search results, not read","2.7 to 12 V, 13 to 15 uA measured, about 100 degrees, 3 to 5 m",https://www.walmart.com/ip/14515723402
+Power,1,1,"Two 5,000 mAh USB power banks, 91 x 61 x 13 mm, 5 V 2.4 A (one in use, one charging)",Miady HYD009 two-pack,17.99,no,"list price in search results, seen discounted to $14.98 on 2026-11-26",18.5 Wh each; shut-off current NOT published,https://www.amazon.com/Miady-5000mAh-Portable-Charger-Android/dp/B08T8TDS8S
+Power,1,1,"3.3 V 2 A step-down board for the lamps, TPS62827",Adafruit 4920,6.95,no,read on seller page 2026-12-23,"2 A steady, 3 A peak; pin order and size from the board file",https://www.adafruit.com/product/4920
+Card and clock,1,1,"microSD reader board, 3 V",Adafruit 4682,3.5,no,read on seller page 2026-12-23,pin order and 25.4 x 22.8 mm outline,https://www.adafruit.com/product/4682
+Card and clock,1,1,"DS3231 clock board, small 5-pin type",DS3231 mini,5.98,no,"seen in search results, not read",pin order + D C NC -; cheap copies may drift,https://www.ebay.com/itm/401093092939
+Card and clock,1,1,"microSD card, 32 GB",,8.0,no,estimate; seen from $3.49 in store,,https://www.microcenter.com/product/658457/32GB_microSDHC_Card_Class_10_Flash_Memory_Card_with_Adapter
+Circuit boards,1,1,"Set of five node boards, 34 x 63 mm, 2 layers (five is the smallest order)",pcb/node,8.0,no,estimate,"design rule check: 0 errors, 0 unconnected",
+Circuit boards,1,1,"Parts for the node boards: pin headers, 5 x AO3400A, resistors, capacitors, fuse",BOM in pcb/node,9.0,no,estimate,,
+Circuit boards,1,1,10-wire flat ribbon with 5 press-on connectors,"2x5 IDC, 2.54 mm",5.0,yes,estimate,,
+Circuit boards,1,1,"40 female-female jumper wires, 20 cm, and a USB-A plug with bare leads",,6.0,yes,estimate,,
+Housing,1,1,"Clear acrylic sheet 11 x 14 x 0.093 in (cut into 10 squares, enough for 4 cameras)",Optix MC-27,8.28,yes,"seen in search results, not read",2.4 mm thick,https://www.homedepot.com/p/202090111
+Housing,1,1,"ASA filament, about 420 g",,8.0,no,estimate from $17.49 per kg,,
+Housing,1,1,"Closed-cell sponge rubber sheet 1/8 in, 12 x 12 in (both gaskets)",,10.0,yes,estimate,,
+Housing,1,1,"Neutral-cure silicone, one tube",,7.0,yes,estimate,,
+Housing,1,1,"4 x M3 x 20 screws, 1/4-20 nut, drying packs, hot glue",,5.0,no,estimate,,

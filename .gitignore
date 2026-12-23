@@ -7,3 +7,5 @@ __pycache__/
 v4-esp32-360/code/test/out/
 v4-esp32-360/cad/model_parts/
 *.log
+v5-lowcost-360/code/test/out/
+v5-lowcost-360/cad/model_parts/

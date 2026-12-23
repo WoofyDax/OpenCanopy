@@ -1,0 +1,88 @@
+{
+ "width": 2048,
+ "height": 1536,
+ "mount_height_m": 0.58,
+ "note": "Starting values from the CAD and the seller's 160 degree figure. mount_height_m = ground to the side lenses. calibrate.py replaces the camera values with measured ones.",
+ "cameras": [
+  {
+   "name": "C1",
+   "yaw": 0.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "f": 916.73,
+   "cx": 1024.0,
+   "cy": 768.0,
+   "k1": 0.0,
+   "k2": 0.0,
+   "pos": [
+    0.0415,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "C2",
+   "yaw": 90.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "f": 916.73,
+   "cx": 1024.0,
+   "cy": 768.0,
+   "k1": 0.0,
+   "k2": 0.0,
+   "pos": [
+    0.0,
+    0.0415,
+    0.0
+   ]
+  },
+  {
+   "name": "C3",
+   "yaw": 180.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "f": 916.73,
+   "cx": 1024.0,
+   "cy": 768.0,
+   "k1": 0.0,
+   "k2": 0.0,
+   "pos": [
+    -0.0415,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "C4",
+   "yaw": 270.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "f": 916.73,
+   "cx": 1024.0,
+   "cy": 768.0,
+   "k1": 0.0,
+   "k2": 0.0,
+   "pos": [
+    -0.0,
+    -0.0415,
+    0.0
+   ]
+  },
+  {
+   "name": "C5",
+   "yaw": 0.0,
+   "pitch": 90.0,
+   "roll": 0.0,
+   "f": 916.73,
+   "cx": 1024.0,
+   "cy": 768.0,
+   "k1": 0.0,
+   "k2": 0.0,
+   "pos": [
+    0,
+    -0.016,
+    0.0785
+   ]
+  }
+ ]
+}
