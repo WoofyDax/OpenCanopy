@@ -2,7 +2,7 @@
 
 A motion-triggered 360° wildlife camera that hangs in a tree. Six small cameras in a clear tube see every direction at once, by day and in complete darkness.
 
-<p align="center"><img src="v6-hanging-360/images/hero.png" width="460"></p>
+<p align="center"><img src="v6-hanging-360/images/hero.jpg" width="460"></p>
 
 ## [Version 6: the hanging tube](v6-hanging-360/)
 
@@ -15,11 +15,11 @@ This is the current design.
 - About $270 in parts for the first one, $241 for later ones, $204 at the lowest prices I found
 - Battery life works out at about 29 hours on a $9 power bank
 
-It's finished in CAD, and the real firmware runs on six simulated boards. **It hasn't been built yet.**
+It's finished in CAD, and the real firmware runs on six simulated boards. **It hasn't been built yet.** The pictures are renderings of the CAD in front of a real forest panorama, not photos.
 
 | Taken apart | Inside | From below |
 |---|---|---|
-| <img src="v6-hanging-360/images/exploded.png" width="170"> | <img src="v6-hanging-360/images/section.png" width="270"> | <img src="v6-hanging-360/images/under.png" width="280"> |
+| <img src="v6-hanging-360/images/exploded.jpg" width="170"> | <img src="v6-hanging-360/images/section.jpg" width="270"> | <img src="v6-hanging-360/images/under.jpg" width="280"> |
 
 [Booklet (PDF)](v6-hanging-360/booklet/OpenCanopy_v6_Booklet.pdf) · [Print files](v6-hanging-360/stl/) · [CAD](v6-hanging-360/cad/) · [Wiring](v6-hanging-360/docs/04_WIRING.md) · [Code](v6-hanging-360/code/) · [Parts list](v6-hanging-360/parts_list.csv) · [Requirements](v6-hanging-360/docs/01_REQUIREMENTS.md) · [Test cases](v6-hanging-360/docs/02_TEST_CASES.md)
 
@@ -52,7 +52,7 @@ Three wide-angle cameras, a Raspberry Pi 4, battery and motion sensors inside on
 
 | | [Version 1](v1-pir-bracket/) | [Version 2](v2-asm20/) | [Version 3](v3-compact-360/) (Raspberry Pi) | [Version 4](v4-esp32-360/) (ESP32) | [Version 5](v5-lowcost-360/) (low-cost) | [Version 6](v6-hanging-360/) (current) |
 |---|---|---|---|---|---|---|
-| | <img src="v1-pir-bracket/images/step3_assembled.png" width="240"> | <img src="v2-asm20/images/step2_assembled.png" width="240"> | <img src="v3-compact-360/images/step8.png" width="240"> | <img src="v4-esp32-360/images/hero.png" width="200"> | <img src="v5-lowcost-360/images/hero.png" width="200"> | <img src="v6-hanging-360/images/hero.png" width="200"> |
+| | <img src="v1-pir-bracket/images/step3_assembled.png" width="240"> | <img src="v2-asm20/images/step2_assembled.png" width="240"> | <img src="v3-compact-360/images/step8.png" width="240"> | <img src="v4-esp32-360/images/hero.png" width="200"> | <img src="v5-lowcost-360/images/hero.png" width="200"> | <img src="v6-hanging-360/images/hero.jpg" width="200"> |
 | What | 3-way PIR sensor bracket | ASM20 3-camera holder | enclosed 360° camera, everything inside | six fixed cameras on one ESP32, each with its own night light | five small camera boards that work as one, with one looking up | six small camera boards in a hanging tube, seeing every direction |
 | Camera | Ricoh Theta | 3 × IMX219-160 IR-CUT with IR flash | 3 × IMX219-160 IR-CUT with a separate IR light strip | 6 × Arducam Mega NoIR, no infrared filter | 5 × OV5640 160° night version | 6 × OV5640 160° night version |
 | Computer | Raspberry Pi, placed anywhere | Raspberry Pi + camera adapter | Raspberry Pi 4 + camera adapter, inside | ESP32-S3 on a round carrier board | 5 × ESP32-S3 camera boards on one ribbon | 6 × ESP32-S3 camera boards, wired by hand |

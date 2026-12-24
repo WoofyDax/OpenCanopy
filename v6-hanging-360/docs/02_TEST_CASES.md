@@ -50,7 +50,7 @@ Write results in [test_results.csv](test_results.csv).
 
 - **Covers:** R-23, R-28
 - **You need:** 5 coupon prints, real parts, scale
-- **Do:** Print coupons; fit the tube, a camera, lamp, motion sensor, board and the door; weigh the finished unit
+- **Do:** Pull the lens cup and the light sensor off one lamp and measure it; print coupons; fit the tube, a camera, lamp, motion sensor, board and the door; weigh the finished unit
 - **Passes if:** Parts go in by hand with under 0.6 mm play; 1.0 kg or less
 - **Status:** NOT RUN
 
@@ -66,8 +66,8 @@ Write results in [test_results.csv](test_results.csv).
 
 - **Covers:** R-11, R-12
 - **You need:** Bench supply, meter, thermometer
-- **Do:** Run at 3.3 V for 60 s in dark then in light; record current and temperature
-- **Passes if:** At most 0.9 A and 70 C; off in daylight
+- **Do:** Light sensor removed: run at 3.3 V for 60 s in dark, then in light; record current and temperature
+- **Passes if:** At most 0.9 A and 70 C; it lights both times
 - **Status:** NOT RUN
 
 ### TC-09: Motion sensor range and angle

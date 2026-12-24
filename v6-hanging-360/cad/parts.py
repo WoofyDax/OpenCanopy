@@ -28,8 +28,9 @@ H = 52.0                                                           # reference p
 PANE, LPANE, PANE_T, HOLE = 30.0, 26.0, 2.4, 12.8                  # [M] 0.093 in acrylic sheet, cut square; radius of the clear hole
 CAM = dict(front=3.5, h=10.0, waist=6.6, slot=7.2, plate=2.2)      # [M] OV5640 160 deg module: 8.5 holder, 10 rim, 10 tall; waist [P]; 'front' = depth behind the outer face of a cap
 FRONT, ZL, ZLAMP = 45.4, 146.0, 173.6                              # side cameras: distance of the lens front from the axis, height of the lenses and of the lamps
-LAMP_BACK, LAMP_HOLE, LAMP_X = 7.3, 20.0, 41.9                     # lamps: depth behind a cap's face; front of the side lamp boards
-SPOT = {4: ((15.5, 0.0), (-18.0, 0.0), (0.0, -31.0)), 5: ((15.5, 19.3), (-16.6, 18.2), (-38.0, 7.0))}      # lens, lamp and motion sensor in the caps, in the camera's own directions
+LAMP_BACK, LAMP_HOLE, LAMP_X = 9.0, 20.0, 40.4                     # lamps: depth behind a cap's face; front of the side lamp boards
+LAMP = dict(r=10.4, horn=18.2, led=4.0, tall=5.6)                  # [P] Waveshare lamp board, scaled from the seller photo: round end, two horns for the wires. Its black lens cup and light sensor are pulled off; bare LED height [E]
+SPOT = {4: ((15.5, 0.0), (-18.0, 0.0), (0.0, -31.0)), 5: ((15.5, 19.3), (-17.3, 18.2), (-38.0, 7.0))}      # lens, lamp and motion sensor in the caps, in the camera's own directions
 PIR_D, PIR_Z = 12.6, 206.5                                         # [E] AM312 body about 12 mm; height of the ring of eight
 BRD = dict(w=28.0, l=50.5, ant=6.5, antw=18.0, t=1.6, fpc=28.0)    # [P] ESP32-S3-CAM N16R8
 DECK, XB, YB, ZB13, ZB24 = (114.0, 117.0), 26.4, 22.3, 118.4, 126.0      # rack: its floor; back of the upright boards (1, 3), of the lying boards (2, 4); their lowest edges
@@ -99,13 +100,16 @@ def rack():                                                        # stands on t
         w = w.union(q).union(f.cut(cq.Workplane("YZ").polyline([(s*(YB + t + .1), top + 2.7), (s*(YB + t + 1.6), top + 2.7), (s*(YB + t + 1.6), top + 1.0)]).close().extrude(60, both=True)))
     for s in (1, -1): w = w.cut(cyl(1.7, 20, DECK[0] - 5, s*28.0, SLV["y1"] + 3.6)).cut(cyl(3.2, 20, DECK[1] - 1.2, s*28.0, SLV["y1"] + 3.6))
     return w
+def lamp_board(g=0.0, h=0.0):                                      # drawn on the +x side, front face at x = 0, LED in the middle; g = room around it, h = open space in front of it
+    r, e = LAMP["r"] + g, LAMP["horn"] + g; w = xcyl(r, -1.6, 1.6 + h, 0, 0).union(span(-1.6, h, 0, e, -r, r).edges("|X and >Y").fillet(2.8))
+    return w if g else w.cut(xcyl(3.6, -3, 9, e + 1.0, 0)).cut(xcyl(1.1, -3, 9, e - 2.6, 7.6)).cut(xcyl(1.1, -3, 9, e - 2.6, -7.6))
 def drum():                                                        # carries the four side cameras and their lamps; the collar keeps lamp light out of the lenses
     r1, r2, z0, z1 = DRUM; w = ring(r1, r2, z0, z1).union(cone(r2 - .1, BAF[0] - 2.4, 46.2, BAF[0]).cut(cyl(r1, 300, 0))).union(ring(r1, 46.2, BAF[0] - .01, BAF[1])); pad = cyl(r2, 40, ZLAMP - 18.4).cut(cyl(35.6, 60, ZLAMP - 14)).cut(cone(r1, ZLAMP - 18.41, 35.6, ZLAMP - 14))
     for k in range(4): w = w.union(pad.intersect(place(span(30, 41.4, -15.2, 15.2, ZLAMP - 18.4, ZLAMP + 13.8), k)))
     for k in range(4):
         n = CAM["slot"]/2; w = w.cut(place(xcyl(n, 30, 20, 0, ZL), k)).cut(place(span(30, 50, -n, n, z0 - 1, ZL), k))                 # slot open at the bottom: the four lenses are already on their boards and slip in as the drum comes down
         w = w.cut(place(cq.Workplane("YZ").workplane(offset=30).polyline([(-n - 4, z0 - .1), (n + 4, z0 - .1), (n, z0 + 5), (-n, z0 + 5)]).close().extrude(20), k))
-        w = w.cut(place(span(LAMP_X - 1.6, 60, -13.3, 13.3, ZLAMP - 13.3, ZLAMP + 13.3), k)).cut(place(span(30, 45, -8, 8, ZLAMP - 8, ZLAMP + 8), k))
+        w = w.cut(place(lamp_board(.5, 20).translate((LAMP_X, 0, ZLAMP)), k)).cut(place(span(30, 45, -7.5, 13.5, ZLAMP - 7.5, ZLAMP + 7.5), k))
     return w
 def board5_back(): return ZT - 18.7 - BRD["t"]
 def top_cap():
@@ -118,7 +122,7 @@ def top_cap():
         for y in (-18.6, 18.0): w = w.union(cyl(2.2, ZT - FLOOR + .1 - z, z, x, y))                                                    # four pegs, board 5 is glued against them
     return eye_holes(w)
 def lens_plate():                                                  # square plate whose slot slides into the groove of the lens barrel; two pieces, for the caps
-    s = 29.0; return box(0, 0, 0, s, s, CAM["plate"]).edges("|Z").chamfer(6.0).cut(cyl(CAM["slot"]/2, 9, -1)).cut(box(0, s/4 + 1, -1, CAM["slot"], s/2 + 2, 9))
+    s = 28.0; return box(0, 0, 0, s, s, CAM["plate"]).edges("|Z").chamfer(6.0).cut(cyl(CAM["slot"]/2, 9, -1)).cut(box(0, s/4 + 1, -1, CAM["slot"], s/2 + 2, 9))
 def gasket_door(h=None, z=None): D = DOOR; h = D["g"] if h is None else h; return door_shape(-.6, h, D["t"] if z is None else z).intersect(span(-99, 99, D["y0"] + .3, 99, -5, 99)).cut(span(-SLV["x"] - .4, SLV["x"] + .4, SLV["y0"] - .4, SLV["y1"] + .4, -9, 99)).cut(span(SDX + 3.1, SDX + 19.9, -9, SLV["y1"] + 1.9, -9, 99))
 
 # ------------------------------------------------------------------ bought parts
@@ -145,7 +149,7 @@ def cords(one_branch=True):                                        # four cords 
 def bought():
     c = {}
     for k in range(6):
-        c[f"cam_body_{k}"], c[f"cam_glass_{k}"] = cam_body(k); x, y, z = lamp_at(k); c[f"lamp_pcb_{k}"] = place(span(x - 1.6, x, y - 13, y + 13, z - 13, z + 13), k); c[f"lamp_led_{k}"] = place(xcyl(4.0, x, 3.6, y, z), k)
+        c[f"cam_body_{k}"], c[f"cam_glass_{k}"] = cam_body(k); x, y, z = lamp_at(k); c[f"lamp_pcb_{k}"] = place(lamp_board().translate((x, y, z)), k); c[f"lamp_led_{k}"] = place(xcyl(LAMP["led"], x, LAMP["tall"], y, z).faces(">X").edges().fillet(2.0), k)
         if k > 3:
             (y, z), (u, v), _ = SPOT[k]; q = H - .3 - PANE_T; c[f"pane_{k}"] = place(span(q, q + PANE_T, y - PANE/2, y + PANE/2, z - PANE/2, z + PANE/2), k); c[f"lamp_pane_{k}"] = place(span(q, q + PANE_T, u - LPANE/2, u + LPANE/2, v - LPANE/2, v + LPANE/2), k)
         for n, s in board().items(): c[f"node_{n}_{k}"] = put_board(s, k)

@@ -6,7 +6,7 @@ TC-04,"Governor, sway and stitching simulation",R-04 R-06 R-09 R-10,At least 80 
 TC-05,"Six virtual boards, then one real one",R-28 R-29,"All scenarios pass; boot line printed; missing parts reported, no crash loop in 10 min",,,"44 of 44 simulator checks pass; compiles, 524 kB. Never run on a board",partly run,
 TC-06,"Fit coupons, then weigh",R-23 R-28,Parts go in by hand with under 0.6 mm play; 1.0 kg or less,,,,,
 TC-07,One camera on the bench,R-02 R-03,20 good files; the remote's infrared light visible; at least 104 degrees wide,,,,,
-TC-08,Lamp board,R-11 R-12,At most 0.9 A and 70 C; off in daylight,,,,,
+TC-08,Lamp board,R-11 R-12,At most 0.9 A and 70 C; it lights both times,,,,,
 TC-09,Motion sensor range and angle,R-05,"Person at 4 m, bottle at 2 m, at least 80 degrees wide",,,,,
 TC-10,Stripboards,R-28,3.2 to 3.4 V with one lamp lit; lamp dark at start-up,,,,,
 TC-11,Six boards on the desk,R-13 R-29,"9,000 of 9,000 files decode; no board drops out",,,,,

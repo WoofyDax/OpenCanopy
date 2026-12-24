@@ -4,7 +4,7 @@
 
 A 360° night camera trap that hangs in a tree and sees **every** direction: around, up and down. Six small cameras in a clear tube, one trigger, one memory card, no custom circuit board.
 
-<img src="images/hero.png" width="430">
+<img src="images/hero.jpg" width="430">
 
 **Not built yet.** The CAD, wiring, firmware and stitching pass their computer checks, and the real firmware runs on six simulated boards. No picture has been taken with it, and it is not proven waterproof.
 
@@ -64,7 +64,7 @@ A motion sensor wakes all six boards through one shared wire. By day every camer
 
 | Exploded | Inside | Battery and card come out below |
 |---|---|---|
-| <img src="images/exploded.png" width="180"> | <img src="images/section.png" width="300"> | <img src="images/service.png" width="260"> |
+| <img src="images/exploded.jpg" width="180"> | <img src="images/section.jpg" width="300"> | <img src="images/service.jpg" width="260"> |
 
 ![Joined picture from the simulated forest](images/stitch_example.jpg)
 
@@ -99,7 +99,7 @@ ASA for outdoors, 0.2 mm layers, 4 walls, 30 % infill. Everything fits a 180 × 
 
 1. Flash the same firmware on all six camera boards (`cd code`, `pio run -t upload`, socket marked USB-UART). Type each one's number, 1 to 6, into the serial monitor. Test each alone with its camera and lamp.
 2. Build the two stripboards from the drawings in [wiring](docs/04_WIRING.md). Check every line with a meter.
-3. Seal sensors and panes into both caps with neutral-cure silicone, fix lamps and lens plates. Wait a day.
+3. Pull the black lens cup and the light sensor off each lamp board, down to the bare LED (see below). Seal sensors and panes into both caps with neutral-cure silicone, fix lamps and lens plates. Wait a day.
 4. Solder the wires to the boards. Boards 1 to 4 clip into the rack, 5 goes under the top cap, 6 beside the battery sleeve.
 5. Rack onto the sleeve, two screws. Plug everything into the hub and test all six together.
 6. Lower the black drum over the rack; the four lenses slip into its slots. A drop of glue locks each one.
@@ -125,6 +125,7 @@ cd code && pio run                  # builds the firmware
 ## Known weak spots
 
 - **The camera.** Sellers call it "850 nm night vision". I found nobody who tested one independently.
+- **The lamps.** The seller doesn't publish their size. Going by the photo, the board is about 28.5 × 21 mm and carries a lens cup and a light sensor that are too tall for the tube. Both have to come off. Do it with one lamp first, and check that it still lights (TC-06, TC-08).
 - **The power bank.** The trick that keeps it awake has to be tried on the exact model.
 - **Real wind.** The correction for swaying was tested on drawn scenes. Real leaves move too, each in its own way. Tie a guide line to one lower eye.
 - **Lamp light in the tube.** A black ring with foam keeps it away from the lenses. Whether that is enough has to be seen in a dark room.

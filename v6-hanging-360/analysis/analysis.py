@@ -27,7 +27,7 @@ for x, c, t in ((.20, PALE, "not seen"), (.38, MID, "seen by one camera"), (.64,
 fig.tight_layout(rect=(0, .055, 1, 1)); fig.savefig(os.path.join(IMG, "chart_coverage_map.png"), dpi=220); plt.close(fig)
 
 # ------------------------------------------------------------------ 2. infrared light
-I = 3*.40/(2*math.pi*(1 - math.cos(rad(50)))); beam = lambda a: math.cos(rad(a))**1.57                                                  # one 3 W board [M] at 40 % [E], half strength 50 degrees off axis [M]
+I = 3*.40/math.pi; beam = lambda a: math.cos(rad(a))                                                  # one 3 W board [M] at 40 % [E], bare LED without its lens cup: half strength 60 degrees off axis [E]
 def electrons(d, off=0, t=.056, qe=.25, rho=.4, N=2.0, px=1.4e-6): E_ = I*beam(off)/d**2; L = rho*E_/math.pi; return math.pi*L*.85/(4*N*N)*px*px*t/(6.626e-34*3e8/850e-9)*qe     # [E]: 40 % fur, F2.0 [M], 25 % at 850 nm [E], 56 ms
 R["ir"] = dict(lamp_W_sr=round(I, 2), eye_limit_W_sr=4.0, eye_margin=round(4/I, 1), electrons={str(d): round(electrons(d)) for d in (1, 2, 3, 4, 5)}, snr={str(d): round(electrons(d)/math.sqrt(electrons(d) + 25), 1) for d in (.75, 1, 2, 3, 4, 5)}, good_m=3.0, good_at_seam_m=round(3*math.sqrt(beam(45)), 1))
 

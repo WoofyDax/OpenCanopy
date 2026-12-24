@@ -128,26 +128,26 @@
   ]
  },
  "ir": {
-  "lamp_W_sr": 0.53,
+  "lamp_W_sr": 0.38,
   "eye_limit_W_sr": 4.0,
-  "eye_margin": 7.5,
+  "eye_margin": 10.5,
   "electrons": {
-   "1": 1333,
-   "2": 333,
-   "3": 148,
-   "4": 83,
-   "5": 53
+   "1": 952,
+   "2": 238,
+   "3": 106,
+   "4": 60,
+   "5": 38
   },
   "snr": {
-   "0.75": 48.4,
-   "1": 36.2,
-   "2": 17.6,
-   "3": 11.3,
-   "4": 8.0,
-   "5": 6.0
+   "0.75": 40.8,
+   "1": 30.5,
+   "2": 14.7,
+   "3": 9.3,
+   "4": 6.5,
+   "5": 4.8
   },
   "good_m": 3.0,
-  "good_at_seam_m": 2.3
+  "good_at_seam_m": 2.5
  },
  "sim_seconds": {
   "idle_hour": {
@@ -501,7 +501,7 @@
   ]
  },
  "mass": {
-  "printed parts": 293,
+  "printed parts": 292,
   "clear tube": 203,
   "power bank": 120,
   "six boards and cameras": 66,
@@ -539,7 +539,7 @@
   "dia_eyes": 132.8,
   "tube_len": 187.0,
   "lens_up": 146.0,
-  "print_vol": 322.2,
+  "print_vol": 321.6,
   "ZLO": 0,
   "ZHI": 217.5
  },

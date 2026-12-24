@@ -68,7 +68,7 @@ def main():
     for nm, key, half in (("lamp", "lamp_led_", 50), ("motion sensor", "pir_", 50)):
         b = tot = 0; who = {}
         for k in range(6 if nm == "lamp" else 10):
-            if nm == "lamp": x, y, z = lamp_at(k); ax = M(k)[:, 0]; O = pt(k, x + 3.7, y, z)
+            if nm == "lamp": x, y, z = lamp_at(k); ax = M(k)[:, 0]; O = pt(k, x + LAMP["tall"] + .1, y, z)
             elif k < 8: a = math.radians(90*A8[k][0] + 22.5*A8[k][1]); ax = np.array([math.cos(a), math.sin(a), 0]); O = ax*(RC + 5.8) + np.array([0, 0, PIR_Z])
             else: ax = M(k - 4)[:, 0]; O = pt(k - 4, H + 4.6, *SPOT[k - 4][2])
             e1 = np.cross(ax, [.1, .2, .97] if abs(ax[2]) < .5 else [1, .1, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(ax, e1); R = np.array([ax*math.cos(math.radians(h)) + (e1*math.cos(p) + e2*math.sin(p))*math.sin(math.radians(h)) for h in np.linspace(0, half, 7) for p in np.linspace(0, 2*math.pi, 24, endpoint=False)]); z_ = Rays({n: t for n, t in T.items() if n != key + str(k)}); h = z_.hit(O, R)
@@ -78,8 +78,8 @@ def main():
 
     # ---- windows, light leaks, assembly
     edge = 5.0 + .8*math.tan(math.radians(80)) + PANE_T*math.tan(math.asin(math.sin(math.radians(80))/1.49)); line(f"Widest ray leaves a cap window {edge:.1f} mm from its centre; clear hole {HOLE:.1f} mm", edge < HOLE)
-    ghost = math.degrees(math.atan2(ZLAMP - ZL, 2*RI - FRONT - LAMP_X - 3.6)); line(f"Mirror image of a lamp in the tube wall lies {ghost:.0f} degrees off the lens axis, outside the picture (64); the baffle between them is {BAF[1] - BAF[0]:.0f} mm tall", ghost > 64)
-    inside = [n for n in allp if n.startswith(("3_", "4_", "node_", "hub", "clk", "lamp_", "cam_", "pack")) and allp[n].val().BoundingBox().zmin > SK0 and allp[n].val().BoundingBox().zmax < SK1 + 5]; far = {n: np.hypot(*tri(allp[n]).reshape(-1, 3)[:, :2].T).max() for n in inside}; w = max(far, key=far.get); line(f"Largest radius of anything inside the tube: {far[w]:.2f} mm ({w}); the tube is {RI:.1f} mm inside", far[w] < RI - .4)
+    ghost = math.degrees(math.atan2(ZLAMP - ZL, 2*RI - FRONT - LAMP_X - LAMP["tall"])); line(f"Mirror image of a lamp in the tube wall lies {ghost:.0f} degrees off the lens axis, outside the picture (64); the baffle between them is {BAF[1] - BAF[0]:.0f} mm tall", ghost > 64)
+    inside = [n for n in allp if n.startswith(("3_", "4_", "node_", "hub", "clk", "lamp_", "cam_", "pack")) and allp[n].val().BoundingBox().zmin > SK0 and allp[n].val().BoundingBox().zmax < SK1 + 5]; far = {n: np.hypot(*tri(allp[n]).reshape(-1, 3)[:, :2].T).max() for n in inside}; w = max(far, key=far.get); line(f"Largest radius of anything inside the tube: {far[w]:.2f} mm ({w}); the tube is {RI:.1f} mm inside", far[w] < RI - .4); wide = max(np.hypot(*tri(allp[f"{q}_{k}"]).reshape(-1, 3)[:, :2].T).max() for q in ("lamp_pcb", "lamp_led") for k in range(4)); line(f"Side lamps, cup removed: the board and its bare LED reach {wide:.1f} mm from the axis, {RI - wide:.1f} mm short of the tube", wide < RI - .5)
     slide = max(hit(placed["4_camera_drum"].translate((0, 0, float(dz))), s) for dz in (8, 20, 35, 50, 65) for n, s in allp.items() if n.startswith("3_") or n.startswith("node_") and n[-1] in "0123"); line(f"The camera drum goes over the loaded rack from above: largest overlap on the way {slide:.2f} mm3", slide < .5)
     bk = max(hit(allp[n].translate((0, 0, -float(dz))), placed["1_bottom_cap"]) for n in ("pack_0", "pack_1") for dz in np.arange(10, 111, 20)); line(f"The power bank slides out downwards: largest overlap {bk:.2f} mm3", bk < .5)
     d, b = placed["2_door"], placed["1_bottom_cap"]; tip = d.rotate((0, DOOR["y1"] + 2, 2.2), (1, DOOR["y1"] + 2, 2.2), 20); off = min(hit(tip.translate((0, -dy, -dz)), b) for dy in (2, 3, 4) for dz in (0, .5, 1, 2)); hold = hit(d.translate((0, 0, -2.5)), b)
@@ -89,7 +89,7 @@ def main():
 
     vol = sum(res["parts"][n]["vol"]*(int(n.split("print_")[1]) if "print_" in n else 1) for n in raw)
     res["dims"] = dict(height=ZT, dia_tube=2*RO, dia_cap=2*RC, dia_hat=2*RH, dia_eyes=2*(EYE_R + EYE), tube_len=TUBE[1] - TUBE[0], lens_up=ZL, print_vol=vol, ZLO=0, ZHI=ZT); res["lens"] = [[round(float(v), 2) for v in lens_pos(k)] for k in range(6)]; res["axes"] = [lens_axes(k).round(4).tolist() for k in range(6)]; res["lens_z"] = ZL
-    res["lamps"] = [[((pt(k, lamp_at(k)[0] + 3.7, *lamp_at(k)[1:]) - [0, 0, ZL])/1000).round(5).tolist(), M(k)[:, 0].round(4).tolist()] for k in range(6)]          # metres from the middle of the side lenses
+    res["lamps"] = [[((pt(k, lamp_at(k)[0] + LAMP["tall"] + .1, *lamp_at(k)[1:]) - [0, 0, ZL])/1000).round(5).tolist(), M(k)[:, 0].round(4).tolist()] for k in range(6)]          # metres from the middle of the side lenses
     at = lambda k, p: np.array(put_board(cq.Workplane("XY").box(.1, .1, .1).translate(p), k).val().Center().toTuple()); res["board_matrix"] = [[(at(k, e) - at(k, (0, 0, 0))).round(5).tolist() for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))] + [at(k, (0, 0, 0)).round(3).tolist()] for k in range(6)]     # for the renderings
     line("\n" + "\n".join(f"{k:14s} {v:8.2f}" for k, v in res["dims"].items())); line("\nRESULT: " + ("ALL CHECKS PASS (model against published, photo-scaled and estimated part sizes)" if res["ok"] else "PROBLEMS FOUND"))
     open(os.path.join(HERE, "fit_report.txt"), "w", encoding="utf-8").write("\n".join(rep) + "\n"); json.dump(res, open(os.path.join(HERE, "dims.json"), "w"), indent=1)
