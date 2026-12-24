@@ -9,3 +9,7 @@ v4-esp32-360/cad/model_parts/
 *.log
 v5-lowcost-360/code/test/out/
 v5-lowcost-360/cad/model_parts/
+v6-hanging-360/code/test/out/
+v6-hanging-360/code/test/sim/work/
+v6-hanging-360/cad/model_parts/
+v6-hanging-360/tools/test_output/scene3d/

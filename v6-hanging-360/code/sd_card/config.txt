@@ -1,0 +1,24 @@
+# OpenCanopy v6 settings.  Copy to the top folder of the microSD card.  Lines starting with # are ignored.
+site=SITE01              # letters, digits, - and _ (max 16)
+lens_height_m=1.2        # ground to the middle of the side cameras, metres (measure it after hanging, the distance limits depend on it)
+min_range_m=0.5          # governing window: nearest useful distance from the lens
+max_range_m=5.0          # farthest distance along the ground that still counts
+min_cells=14             # smallest moving blob that counts (raise it if leaves trigger too often)
+burst=3                  # 360 degree photo sets per event
+clip_seconds=0           # 1 to 8 = also record a short 720p clip from the camera that triggered
+cooldown_s=10            # pause after an event
+max_events_per_hour=25   # 25 keeps even the worst-case battery estimate above 10 hours on a 5,000 mAh bank
+quiet_from=-1            # e.g. 9 and 16 = do not record from 09:00 to 16:00;  -1 = always on
+quiet_to=-1
+lamps=1                  # 1 = infrared lamps on for night photos
+lamps_at_once=1          # 2 = two opposite lamps together: twice as fast, but the power bank must give 3 A
+check_min=5              # every 5 minutes compare the view with the last one (finds lizards, frogs and slow animals that motion sensors miss)
+check_save=1             # keep what a check finds: 0 = never, 1 = at night only, 2 = always
+keep_awake_s=15          # short load pulse so a power bank does not switch itself off; 0 = off (Voltaic packs do not need it)
+keep_rejected=1          # keep the first photo of a rejected trigger (file name has _R_)
+canopy=0                 # 1 = hung high in a tree: no ground in reach, so motion alone decides and nothing is rejected for its distance
+steady=1                 # 1 = undo sway and twist of the hanging camera before looking for motion
+accept_above=1           # 1 = also keep climbing and flying animals above the horizon, whose distance cannot be judged
+upside_down=0            # only used if the tilt sensor is missing: 1 = the camera hangs upside down
+tilt_turn=0              # how the tilt sensor board is turned: 0, 90, 180 or 270 (test TC-31 tells you)
+min_free_mb=200

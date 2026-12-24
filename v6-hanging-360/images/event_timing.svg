@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380"><defs><marker id="a24302a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#24302a"/></marker><marker id="a2f6b4f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#2f6b4f"/></marker><marker id="ac96f1e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#c96f1e"/></marker><marker id="a33589a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#33589a"/></marker><marker id="ab5382a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#b5382a"/></marker><marker id="a6d7a72" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#6d7a72"/></marker></defs><rect width="1000" height="380" fill="#ffffff"/><text x="156.0" y="63.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Motion sensor</text>
+<rect x="170" y="46" width="800" height="24" fill="#f4f7f4"/>
+<rect x="170.0" y="46" width="92.0" height="24" rx="2" fill="#33589a"/>
+<text x="156.0" y="107.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Lamps, one by one</text>
+<rect x="170" y="90" width="800" height="24" fill="#f4f7f4"/>
+<rect x="182.0" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="191.4" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="200.8" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="210.2" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="219.6" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="229.0" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="280.0" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="289.4" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="298.8" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="308.2" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="317.6" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="327.0" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="336.4" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="345.8" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="355.2" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="364.6" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="374.0" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<rect x="383.4" y="90" width="8.0" height="24" rx="2" fill="#c96f1e"/>
+<text x="156.0" y="151.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Shutters</text>
+<rect x="170" y="134" width="800" height="24" fill="#f4f7f4"/>
+<rect x="184.4" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="193.8" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="203.2" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="212.6" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="222.0" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="231.4" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="282.4" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="291.8" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="301.2" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="310.6" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="320.0" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="329.4" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="338.8" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="348.2" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="357.6" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="367.0" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="376.4" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<rect x="385.8" y="134" width="5.6" height="24" rx="2" fill="#b5382a"/>
+<text x="156.0" y="195.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Judging</text>
+<rect x="170" y="178" width="800" height="24" fill="#f4f7f4"/>
+<rect x="240.0" y="178" width="32.0" height="24" rx="2" fill="#6d7a72"/>
+<text x="156.0" y="239.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Wire to card</text>
+<rect x="170" y="222" width="800" height="24" fill="#f4f7f4"/>
+<rect x="400.0" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="428.8" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="457.6" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="486.4" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="515.2" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="544.0" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="572.8" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="601.6" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="630.4" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="659.2" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="688.0" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="716.8" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="745.6" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="774.4" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<rect x="803.2" y="222" width="24.0" height="24" rx="2" fill="#2f6b4f"/>
+<text x="156.0" y="283.0" font-family="Bahnschrift, Arial, sans-serif" font-size="14" fill="#24302a" text-anchor="end" font-weight="600">Asleep again</text>
+<rect x="170" y="266" width="800" height="24" fill="#f4f7f4"/>
+<rect x="850.0" y="266" width="120.0" height="24" rx="2" fill="#aebbb2"/>
+<polyline points="170.0,308.0 170.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="170.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">0 s</text>
+<polyline points="250.0,308.0 250.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="250.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">2 s</text>
+<polyline points="330.0,308.0 330.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="330.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">4 s</text>
+<polyline points="410.0,308.0 410.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="410.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">6 s</text>
+<polyline points="490.0,308.0 490.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="490.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">8 s</text>
+<polyline points="570.0,308.0 570.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="570.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">10 s</text>
+<polyline points="650.0,308.0 650.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="650.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">12 s</text>
+<polyline points="730.0,308.0 730.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="730.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">14 s</text>
+<polyline points="810.0,308.0 810.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="810.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">16 s</text>
+<polyline points="890.0,308.0 890.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="890.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">18 s</text>
+<polyline points="970.0,308.0 970.0,316.0" fill="none" stroke="#6d7a72" stroke-width="1.2"/>
+<text x="970.0" y="332.0" font-family="Bahnschrift, Arial, sans-serif" font-size="12.5" fill="#6d7a72" text-anchor="middle" font-weight="400">20 s</text>
+<polyline points="172.0,350.0 274.0,350.0" fill="none" stroke="#24302a" stroke-width="1.4" marker-end="url(#a24302a)" marker-start="url(#a24302a)"/>
+<text x="223.0" y="369.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="middle" font-weight="400">set 1</text>
+<polyline points="280.0,350.0 392.0,350.0" fill="none" stroke="#24302a" stroke-width="1.4" marker-end="url(#a24302a)" marker-start="url(#a24302a)"/>
+<text x="336.0" y="369.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="middle" font-weight="400">sets 2, 3</text>
+<polyline points="400.0,350.0 844.0,350.0" fill="none" stroke="#24302a" stroke-width="1.4" marker-end="url(#a24302a)" marker-start="url(#a24302a)"/>
+<text x="622.0" y="369.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13" fill="#24302a" text-anchor="middle" font-weight="400">18 photos go to the card, one at a time</text>
+<text x="170.0" y="26.0" font-family="Bahnschrift, Arial, sans-serif" font-size="13.5" fill="#6d7a72" text-anchor="start" font-weight="400">All six directions are photographed within 1.8 s; by day, all together. Simulated times, to be checked by test TC-14.</text></svg>

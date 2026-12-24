@@ -1,0 +1,36 @@
+OpenCanopy v6 geometric check (computer model only, nothing printed)
+
+1_bottom_cap            112.0 cm3    110.1 x  110.1 x  114.0 mm   solids=1   PASS
+2_door                    8.9 cm3     72.9 x   48.7 x    3.3 mm   solids=1   PASS
+3_board_rack             23.1 cm3     92.4 x   92.4 x   42.6 mm   solids=1   PASS
+4_camera_drum            59.1 cm3     92.5 x   92.5 x   73.9 mm   solids=1   PASS
+5_top_cap               116.2 cm3    118.1 x  118.1 x   30.6 mm   solids=1   PASS
+6_lens_plate_print_2      1.4 cm3     29.0 x   29.0 x    2.2 mm   solids=1   PASS
+
+Overlapping pairs over 0.5 mm3 among 109 bodies: 0   PASS
+Directions seen by at least one lens, strung between two branches: 100.00 % at 0.5 m, 100.00 % at 1 m, 100.00 % at 2 m, 100.00 % at 5 m, 100.00 % at 30 m   PASS
+Directions seen by at least one lens, hanging from one branch: 99.70 % at 0.5 m, 99.72 % at 1 m, 99.73 % at 2 m, 99.74 % at 5 m, 99.74 % at 30 m   PASS
+   seen by two or more: 29 % at 0.5 m, 41 % at 1 m, 47 % at 2 m, 50 % at 5 m, 52 % at 30 m
+Rays inside every lamp cone of +-50 degrees that hit something: 5 of 1008 {'cord_up_2': 1, 'cord_up_3': 2, 'cord_up_0': 2}   PASS
+Rays inside every motion sensor cone of +-50 degrees that hit something: 7 of 1680 {'cord_up_3': 1, 'cord_up_0': 3, 'cord_up_2': 1, 'cord_up_1': 2}   PASS
+Widest ray leaves a cap window 11.7 mm from its centre; clear hole 12.8 mm   PASS
+Mirror image of a lamp in the tube wall lies 84 degrees off the lens axis, outside the picture (64); the baffle between them is 7 mm tall   PASS
+Largest radius of anything inside the tube: 46.20 mm (3_board_rack); the tube is 47.0 mm inside   PASS
+The camera drum goes over the loaded rack from above: largest overlap on the way 0.00 mm3   PASS
+The power bank slides out downwards: largest overlap 0.00 mm3   PASS
+Door: overlap closed 0.00 mm3; without the screw the tongue still holds its other side: True; swung down and pulled back it comes free: 0.00 mm3   PASS
+Door seal faces unbroken all the way round: 100.0 %, 100.0 %   PASS
+Floor of the tube grooves unbroken: 100.0 %, 100.0 %   PASS
+
+height           217.50
+dia_tube         100.00
+dia_cap          110.00
+dia_hat          118.00
+dia_eyes         132.80
+tube_len         187.00
+lens_up          146.00
+print_vol        322.16
+ZLO                0.00
+ZHI              217.50
+
+RESULT: ALL CHECKS PASS (model against published, photo-scaled and estimated part sizes)

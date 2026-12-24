@@ -1,0 +1,191 @@
+From,Pin or hole,Connection,To
+Camera board 1,5V,5V,hub plug pin 1
+Camera board 1,GND,GND,"hub plug pin 2, and the GND pin of its motion sensors"
+Camera board 1,21,TRIG,hub plug pin 3
+Camera board 1,42,BUS_A,hub plug pin 4
+Camera board 1,41,BUS_B,hub plug pin 5
+Camera board 1,47,GATE1,hub plug pin 6
+Camera board 1,3V3,3V3,+ pin of its motion sensors
+Camera board 1,1,MOTION_A,signal pin of the first motion sensor
+Camera board 1,14,MOTION_B,signal pin of the second motion sensor (boards 1 to 4)
+Camera board 2,5V,5V,hub plug pin 1
+Camera board 2,GND,GND,"hub plug pin 2, and the GND pin of its motion sensors"
+Camera board 2,21,TRIG,hub plug pin 3
+Camera board 2,42,BUS_A,hub plug pin 4
+Camera board 2,41,BUS_B,hub plug pin 5
+Camera board 2,47,GATE2,hub plug pin 6
+Camera board 2,3V3,3V3,+ pin of its motion sensors
+Camera board 2,1,MOTION_A,signal pin of the first motion sensor
+Camera board 2,14,MOTION_B,signal pin of the second motion sensor (boards 1 to 4)
+Camera board 3,5V,5V,hub plug pin 1
+Camera board 3,GND,GND,"hub plug pin 2, and the GND pin of its motion sensors"
+Camera board 3,21,TRIG,hub plug pin 3
+Camera board 3,42,BUS_A,hub plug pin 4
+Camera board 3,41,BUS_B,hub plug pin 5
+Camera board 3,47,GATE3,hub plug pin 6
+Camera board 3,3V3,3V3,+ pin of its motion sensors
+Camera board 3,1,MOTION_A,signal pin of the first motion sensor
+Camera board 3,14,MOTION_B,signal pin of the second motion sensor (boards 1 to 4)
+Camera board 4,5V,5V,hub plug pin 1
+Camera board 4,GND,GND,"hub plug pin 2, and the GND pin of its motion sensors"
+Camera board 4,21,TRIG,hub plug pin 3
+Camera board 4,42,BUS_A,hub plug pin 4
+Camera board 4,41,BUS_B,hub plug pin 5
+Camera board 4,47,GATE4,hub plug pin 6
+Camera board 4,3V3,3V3,+ pin of its motion sensors
+Camera board 4,1,MOTION_A,signal pin of the first motion sensor
+Camera board 4,14,MOTION_B,signal pin of the second motion sensor (boards 1 to 4)
+Camera board 5,5V,5V,hub plug pin 1
+Camera board 5,GND,GND,"hub plug pin 2, and the GND pin of its motion sensor"
+Camera board 5,21,TRIG,hub plug pin 3
+Camera board 5,42,BUS_A,hub plug pin 4
+Camera board 5,41,BUS_B,hub plug pin 5
+Camera board 5,47,GATE5,hub plug pin 6
+Camera board 5,3V3,3V3,+ pin of its motion sensor
+Camera board 5,1,MOTION_A,signal pin of the first motion sensor
+Camera board 6,5V,5V,hub plug pin 1
+Camera board 6,GND,GND,"hub plug pin 2, and the GND pin of its motion sensor"
+Camera board 6,21,TRIG,hub plug pin 3
+Camera board 6,42,BUS_A,hub plug pin 4
+Camera board 6,41,BUS_B,hub plug pin 5
+Camera board 6,47,GATE6,hub plug pin 6
+Camera board 6,3V3,3V3,+ pin of its motion sensor
+Camera board 6,1,MOTION_A,signal pin of the first motion sensor
+Camera board 6,3V3,3V3,clock board plug pin 1
+Camera board 6,19,SDA,clock board plug pin 2
+Camera board 6,20,SCL,clock board plug pin 3
+Camera board 6,GND,GND,clock board plug pin 5
+Camera board 6,39,SD_CLK,clock board plug pin 6
+Camera board 6,40,SD_D0,clock board plug pin 7
+Camera board 6,38,SD_CMD,clock board plug pin 8
+"hub board, P1 (BOARD 1)",5V,5V,"strip 1, hole 9"
+"hub board, P1 (BOARD 1)",GND,GND,"strip 2, hole 9"
+"hub board, P1 (BOARD 1)",21,TRIG,"strip 3, hole 9"
+"hub board, P1 (BOARD 1)",42,BUS_A,"strip 4, hole 9"
+"hub board, P1 (BOARD 1)",41,BUS_B,"strip 5, hole 9"
+"hub board, P1 (BOARD 1)",47,GATE1,"strip 6, hole 9"
+"hub board, R1 (10k)",1,GATE1,"strip 6, hole 10"
+"hub board, R1 (10k)",2,GND,"strip 8, hole 10"
+"hub board, Q1 (IRLZ44N)",G,GATE1,"strip 6, hole 12"
+"hub board, Q1 (IRLZ44N)",D,LAMP1-,"strip 7, hole 12"
+"hub board, Q1 (IRLZ44N)",S,GND,"strip 8, hole 12"
+"hub board, L1 (LAMP 1)",-,LAMP1-,"strip 7, hole 14"
+"hub board, L1 (LAMP 1)",empty,GND,"strip 8, hole 14"
+"hub board, L1 (LAMP 1)",+,3V3_LAMP,"strip 9, hole 14"
+"hub board, P2 (BOARD 2)",5V,5V,"strip 1, hole 15"
+"hub board, P2 (BOARD 2)",GND,GND,"strip 2, hole 15"
+"hub board, P2 (BOARD 2)",21,TRIG,"strip 3, hole 15"
+"hub board, P2 (BOARD 2)",42,BUS_A,"strip 4, hole 15"
+"hub board, P2 (BOARD 2)",41,BUS_B,"strip 5, hole 15"
+"hub board, P2 (BOARD 2)",47,GATE2,"strip 6, hole 15"
+"hub board, R2 (10k)",1,GATE2,"strip 6, hole 16"
+"hub board, R2 (10k)",2,GND,"strip 8, hole 16"
+"hub board, Q2 (IRLZ44N)",G,GATE2,"strip 6, hole 18"
+"hub board, Q2 (IRLZ44N)",D,LAMP2-,"strip 7, hole 18"
+"hub board, Q2 (IRLZ44N)",S,GND,"strip 8, hole 18"
+"hub board, L2 (LAMP 2)",-,LAMP2-,"strip 7, hole 20"
+"hub board, L2 (LAMP 2)",empty,GND,"strip 8, hole 20"
+"hub board, L2 (LAMP 2)",+,3V3_LAMP,"strip 9, hole 20"
+"hub board, P3 (BOARD 3)",5V,5V,"strip 1, hole 21"
+"hub board, P3 (BOARD 3)",GND,GND,"strip 2, hole 21"
+"hub board, P3 (BOARD 3)",21,TRIG,"strip 3, hole 21"
+"hub board, P3 (BOARD 3)",42,BUS_A,"strip 4, hole 21"
+"hub board, P3 (BOARD 3)",41,BUS_B,"strip 5, hole 21"
+"hub board, P3 (BOARD 3)",47,GATE3,"strip 6, hole 21"
+"hub board, R3 (10k)",1,GATE3,"strip 6, hole 22"
+"hub board, R3 (10k)",2,GND,"strip 8, hole 22"
+"hub board, Q3 (IRLZ44N)",G,GATE3,"strip 6, hole 24"
+"hub board, Q3 (IRLZ44N)",D,LAMP3-,"strip 7, hole 24"
+"hub board, Q3 (IRLZ44N)",S,GND,"strip 8, hole 24"
+"hub board, L3 (LAMP 3)",-,LAMP3-,"strip 7, hole 26"
+"hub board, L3 (LAMP 3)",empty,GND,"strip 8, hole 26"
+"hub board, L3 (LAMP 3)",+,3V3_LAMP,"strip 9, hole 26"
+"hub board, P4 (BOARD 4)",5V,5V,"strip 18, hole 9"
+"hub board, P4 (BOARD 4)",GND,GND,"strip 17, hole 9"
+"hub board, P4 (BOARD 4)",21,TRIG,"strip 16, hole 9"
+"hub board, P4 (BOARD 4)",42,BUS_A,"strip 15, hole 9"
+"hub board, P4 (BOARD 4)",41,BUS_B,"strip 14, hole 9"
+"hub board, P4 (BOARD 4)",47,GATE4,"strip 13, hole 9"
+"hub board, R4 (10k)",1,GATE4,"strip 13, hole 10"
+"hub board, R4 (10k)",2,GND,"strip 11, hole 10"
+"hub board, Q4 (IRLZ44N)",G,GATE4,"strip 13, hole 12"
+"hub board, Q4 (IRLZ44N)",D,LAMP4-,"strip 12, hole 12"
+"hub board, Q4 (IRLZ44N)",S,GND,"strip 11, hole 12"
+"hub board, L4 (LAMP 4)",-,LAMP4-,"strip 12, hole 14"
+"hub board, L4 (LAMP 4)",empty,GND,"strip 11, hole 14"
+"hub board, L4 (LAMP 4)",+,3V3_LAMP,"strip 10, hole 14"
+"hub board, P5 (BOARD 5)",5V,5V,"strip 18, hole 15"
+"hub board, P5 (BOARD 5)",GND,GND,"strip 17, hole 15"
+"hub board, P5 (BOARD 5)",21,TRIG,"strip 16, hole 15"
+"hub board, P5 (BOARD 5)",42,BUS_A,"strip 15, hole 15"
+"hub board, P5 (BOARD 5)",41,BUS_B,"strip 14, hole 15"
+"hub board, P5 (BOARD 5)",47,GATE5,"strip 13, hole 15"
+"hub board, R5 (10k)",1,GATE5,"strip 13, hole 16"
+"hub board, R5 (10k)",2,GND,"strip 11, hole 16"
+"hub board, Q5 (IRLZ44N)",G,GATE5,"strip 13, hole 18"
+"hub board, Q5 (IRLZ44N)",D,LAMP5-,"strip 12, hole 18"
+"hub board, Q5 (IRLZ44N)",S,GND,"strip 11, hole 18"
+"hub board, L5 (LAMP 5)",-,LAMP5-,"strip 12, hole 20"
+"hub board, L5 (LAMP 5)",empty,GND,"strip 11, hole 20"
+"hub board, L5 (LAMP 5)",+,3V3_LAMP,"strip 10, hole 20"
+"hub board, P6 (BOARD 6)",5V,5V,"strip 18, hole 21"
+"hub board, P6 (BOARD 6)",GND,GND,"strip 17, hole 21"
+"hub board, P6 (BOARD 6)",21,TRIG,"strip 16, hole 21"
+"hub board, P6 (BOARD 6)",42,BUS_A,"strip 15, hole 21"
+"hub board, P6 (BOARD 6)",41,BUS_B,"strip 14, hole 21"
+"hub board, P6 (BOARD 6)",47,GATE6,"strip 13, hole 21"
+"hub board, R6 (10k)",1,GATE6,"strip 13, hole 22"
+"hub board, R6 (10k)",2,GND,"strip 11, hole 22"
+"hub board, Q6 (IRLZ44N)",G,GATE6,"strip 13, hole 24"
+"hub board, Q6 (IRLZ44N)",D,LAMP6-,"strip 12, hole 24"
+"hub board, Q6 (IRLZ44N)",S,GND,"strip 11, hole 24"
+"hub board, L6 (LAMP 6)",-,LAMP6-,"strip 12, hole 26"
+"hub board, L6 (LAMP 6)",empty,GND,"strip 11, hole 26"
+"hub board, L6 (LAMP 6)",+,3V3_LAMP,"strip 10, hole 26"
+"hub board, J1 (5 V IN)",+,5V_IN,"strip 1, hole 1"
+"hub board, J1 (5 V IN)",-,GND,"strip 2, hole 1"
+"hub board, F1 (2.5 A fuse)",1,5V_IN,"strip 1, hole 2"
+"hub board, F1 (2.5 A fuse)",2,5V,"strip 1, hole 4"
+"hub board, C1 (470 uF)",+,5V,"strip 1, hole 5"
+"hub board, C1 (470 uF)",-,GND,"strip 2, hole 5"
+"hub board, U1 (3.3 V converter)",EN,5V,"strip 8, hole 6"
+"hub board, U1 (3.3 V converter)",VIN,5V,"strip 9, hole 6"
+"hub board, U1 (3.3 V converter)",3V3,3V3_LAMP,"strip 10, hole 6"
+"hub board, U1 (3.3 V converter)",GND,GND,"strip 11, hole 6"
+"hub board, R7 (10k)",1,3V3_LAMP,"strip 10, hole 32"
+"hub board, R7 (10k)",2,TRIG,"strip 16, hole 32"
+"hub board, R8 (10k)",1,3V3_LAMP,"strip 10, hole 8"
+"hub board, R8 (10k)",2,BUS_B,"strip 14, hole 8"
+"clock board, U2 (DS3231 clock)",+,3V3,"strip 1, hole 2"
+"clock board, U2 (DS3231 clock)",D,SDA,"strip 2, hole 2"
+"clock board, U2 (DS3231 clock)",C,SCL,"strip 3, hole 2"
+"clock board, U2 (DS3231 clock)",NC,not connected,"strip 4, hole 2"
+"clock board, U2 (DS3231 clock)",-,GND,"strip 5, hole 2"
+"clock board, P7 (BOARD 6, second plug)",3V3,3V3,"strip 1, hole 7"
+"clock board, P7 (BOARD 6, second plug)",19,SDA,"strip 2, hole 7"
+"clock board, P7 (BOARD 6, second plug)",20,SCL,"strip 3, hole 7"
+"clock board, P7 (BOARD 6, second plug)",empty,not connected,"strip 4, hole 7"
+"clock board, P7 (BOARD 6, second plug)",GND,GND,"strip 5, hole 7"
+"clock board, P7 (BOARD 6, second plug)",39,SD_CLK,"strip 6, hole 7"
+"clock board, P7 (BOARD 6, second plug)",40,SD_D0,"strip 7, hole 7"
+"clock board, P7 (BOARD 6, second plug)",38,SD_CMD,"strip 8, hole 7"
+"clock board, J2 (CARD READER)",3V,3V3,"strip 1, hole 10"
+"clock board, J2 (CARD READER)",GND,GND,"strip 5, hole 10"
+"clock board, J2 (CARD READER)",CLK,SD_CLK,"strip 6, hole 10"
+"clock board, J2 (CARD READER)",SO,SD_D0,"strip 7, hole 10"
+"clock board, J2 (CARD READER)",SI,SD_CMD,"strip 8, hole 10"
+"clock board, J2 (CARD READER)",CS,SD_D3,"strip 9, hole 10"
+"clock board, R9 (10k)",1,3V3,"strip 1, hole 11"
+"clock board, R9 (10k)",2,SD_D3,"strip 9, hole 11"
+"clock board, R10 (10k)",1,3V3,"strip 1, hole 12"
+"clock board, R10 (10k)",2,SD_CMD,"strip 8, hole 12"
+"clock board, R11 (10k)",1,3V3,"strip 1, hole 13"
+"clock board, R11 (10k)",2,SD_D0,"strip 7, hole 13"
+"clock board, U3 (ADXL345 tilt sensor)",GND,GND,"strip 2, hole 22"
+"clock board, U3 (ADXL345 tilt sensor)",VCC,3V3,"strip 3, hole 22"
+"clock board, U3 (ADXL345 tilt sensor)",CS,3V3,"strip 4, hole 22"
+"clock board, U3 (ADXL345 tilt sensor)",INT1,not connected,"strip 5, hole 22"
+"clock board, U3 (ADXL345 tilt sensor)",INT2,not connected,"strip 6, hole 22"
+"clock board, U3 (ADXL345 tilt sensor)",SDO,GND,"strip 7, hole 22"
+"clock board, U3 (ADXL345 tilt sensor)",SDA,SDA,"strip 8, hole 22"
+"clock board, U3 (ADXL345 tilt sensor)",SCL,SCL,"strip 9, hole 22"

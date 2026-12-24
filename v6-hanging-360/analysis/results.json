@@ -1,0 +1,564 @@
+{
+ "layouts": {
+  "v4": {
+   "sphere_pct": 48.2,
+   "band_deg": [
+    -26,
+    26
+   ],
+   "px_per_deg": 23.3,
+   "animal_30cm_px": {
+    "0.6": 654,
+    "1": 397,
+    "2": 200,
+    "3": 133,
+    "4": 100,
+    "5": 80
+   }
+  },
+  "v5": {
+   "sphere_pct": 86.4,
+   "band_deg": [
+    -44,
+    90
+   ],
+   "px_per_deg": 16.0,
+   "animal_30cm_px": {
+    "0.6": 449,
+    "1": 273,
+    "2": 137,
+    "3": 92,
+    "4": 69,
+    "5": 55
+   }
+  },
+  "v6": {
+   "sphere_pct": 100.0,
+   "band_deg": [
+    -90,
+    90
+   ],
+   "px_per_deg": 16.0,
+   "animal_30cm_px": {
+    "0.6": 449,
+    "1": 273,
+    "2": 137,
+    "3": 92,
+    "4": 69,
+    "5": 55
+   }
+  },
+  "v6_143": {
+   "sphere_pct": 100.0,
+   "band_deg": [
+    -90,
+    90
+   ],
+   "px_per_deg": 17.9,
+   "animal_30cm_px": {
+    "0.6": 503,
+    "1": 305,
+    "2": 154,
+    "3": 102,
+    "4": 77,
+    "5": 62
+   }
+  },
+  "v6_130": {
+   "sphere_pct": 100.0,
+   "band_deg": [
+    -90,
+    90
+   ],
+   "px_per_deg": 19.7,
+   "animal_30cm_px": {
+    "0.6": 553,
+    "1": 336,
+    "2": 169,
+    "3": 113,
+    "4": 85,
+    "5": 68
+   }
+  },
+  "v6_five": {
+   "sphere_pct": 92.1,
+   "band_deg": [
+    -90,
+    47
+   ],
+   "px_per_deg": 16.0,
+   "animal_30cm_px": {
+    "0.6": 449,
+    "1": 273,
+    "2": 137,
+    "3": 92,
+    "4": 69,
+    "5": 55
+   }
+  }
+ },
+ "coverage": {
+  "hfov": 128,
+  "vfov": 96,
+  "seam_overlap_deg": 22,
+  "least_diag": 129,
+  "least_wide": 103,
+  "sphere": {
+   "500": 99.9995,
+   "1000": 99.9995,
+   "2000": 100.0,
+   "5000": 100.0,
+   "30000": 100.0
+  },
+  "sphere_one_branch": {
+   "500": 99.7025,
+   "1000": 99.72,
+   "2000": 99.73349999999999,
+   "5000": 99.737,
+   "30000": 99.7435
+  },
+  "two_or_more_1m": 41,
+  "spacing_mm": [
+   65,
+   158
+  ],
+  "down_view_radius_m": [
+   1.33,
+   2.46
+  ]
+ },
+ "ir": {
+  "lamp_W_sr": 0.53,
+  "eye_limit_W_sr": 4.0,
+  "eye_margin": 7.5,
+  "electrons": {
+   "1": 1333,
+   "2": 333,
+   "3": 148,
+   "4": 83,
+   "5": 53
+  },
+  "snr": {
+   "0.75": 48.4,
+   "1": 36.2,
+   "2": 17.6,
+   "3": 11.3,
+   "4": 8.0,
+   "5": 6.0
+  },
+  "good_m": 3.0,
+  "good_at_seam_m": 2.3
+ },
+ "sim_seconds": {
+  "idle_hour": {
+   "cpu": 661.2,
+   "sensor": 223.3,
+   "lamp": 8.6
+  },
+  "per_event": {
+   "cpu": 63.2,
+   "sensor": 19.7,
+   "lamp": 2.0
+  }
+ },
+ "power": {
+  "best": {
+   "idle_W": 0.24,
+   "event_J": 20,
+   "avg_W_10": 0.29,
+   "usable_Wh": 16.3
+  },
+  "typical": {
+   "idle_W": 0.44,
+   "event_J": 27,
+   "avg_W_10": 0.51,
+   "usable_Wh": 14.8
+  },
+  "worst": {
+   "idle_W": 0.89,
+   "event_J": 53,
+   "avg_W_10": 1.04,
+   "usable_Wh": 12.9
+  }
+ },
+ "battery": {
+  "best_0": 68.6,
+  "best_5": 61.4,
+  "best_10": 55.5,
+  "best_20": 46.7,
+  "best_25": 43.2,
+  "best_60": 28.5,
+  "typical_0": 33.8,
+  "typical_5": 31.1,
+  "typical_10": 28.8,
+  "typical_20": 25.1,
+  "typical_25": 23.6,
+  "typical_60": 16.5,
+  "worst_0": 14.5,
+  "worst_5": 13.4,
+  "worst_10": 12.4,
+  "worst_20": 10.9,
+  "worst_25": 10.2,
+  "worst_60": 7.3
+ },
+ "battery_v25_24Wh": {
+  "best": 72.1,
+  "typical": 37.4,
+  "worst": 16.1
+ },
+ "battery_10Ah_37Wh": {
+  "best": 111.1,
+  "typical": 57.6,
+  "worst": 24.8
+ },
+ "limit_events": 25,
+ "battery_mod_33V": {
+  "h_10": 67.0,
+  "h_10_37Wh": 133.9
+ },
+ "peak": {
+  "items": {
+   "six boards photographing": 7.5,
+   "one lamp at 3 W": 3.53
+  },
+  "A": 2.21,
+  "limit_A": 2.4,
+  "A_two_lamps": 2.91
+ },
+ "power_split": {
+  "Six boards asleep": 0.36,
+  "Ten events": 0.076,
+  "Checks and power-bank pulses": 0.076
+ },
+ "storage": {
+  "jpeg_kb": 350,
+  "jpeg_range_kb": [
+   200,
+   629
+  ],
+  "event_MB": 6.2,
+  "day8h_10_GB": 0.48,
+  "worst8h_GB": 2.2,
+  "card_GB": 32,
+  "events_on_card": 4762
+ },
+ "timing": {
+  "set_day_s": 0.95,
+  "set_night_s": 2.44,
+  "shutter_day_s": 0.76,
+  "set_night_two_lamps_s": 1.05,
+  "event_day_s": 22,
+  "event_night_s": 15,
+  "rejected_s": 2.6,
+  "wire_MB_s": 0.39,
+  "checks": 44,
+  "failed": 0
+ },
+ "governor": {
+  "scenes": 4000,
+  "accept_1_4m": 89.7,
+  "accept_1_4m_wind": 83.9,
+  "accept_in": 85.5,
+  "reject_far": 100.0,
+  "reject_empty": 99.8,
+  "accept_air": 92.5,
+  "accept_in_wind": 76.5,
+  "reject_far_wind": 99.8,
+  "reject_empty_wind": 99.0,
+  "accept_air_wind": 92.5,
+  "reject_far_wind_off": 8.0,
+  "reject_empty_wind_off": 6.0,
+  "range_rms_pct": 12.1,
+  "day": [
+   99,
+   100,
+   93,
+   76,
+   72
+  ],
+  "night": [
+   94,
+   99,
+   96,
+   78,
+   54
+  ],
+  "bands": [
+   [
+    0.1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "lean_max": 5,
+  "twist_max": 10,
+  "swing_max": 2,
+  "shift_cm": 3
+ },
+ "parallax": {
+  "lens_spacing_mm": [
+   65,
+   158
+  ],
+  "fixed_4m_deg": {
+   "0.6": 12.82,
+   "1": 6.79,
+   "2": 2.26,
+   "3": 0.75,
+   "6": 0.75,
+   "20": 1.81
+  }
+ },
+ "calibration": {
+  "units": 6,
+  "before_p95_deg": 8.2,
+  "after_p95_worst_deg": 0.23,
+  "after_rms_mean_deg": 0.1,
+  "after_p95_worst_px": 3.6,
+  "after_p95_median_deg": 0.18
+ },
+ "scene3d": {
+  "before_p95": 9.288442059326359,
+  "after_p95": 0.38871188688851604,
+  "after_rms": 0.17497596641286725,
+  "points": 14838,
+  "seen_day_uncalibrated": 100.0,
+  "drift_day_uncalibrated": {
+   "patches": 993,
+   "whole_turn": 1.4491709092840386,
+   "median": 1.6272224543554892,
+   "p90": 3.3098217638366387,
+   "p95": 4.239640052556761,
+   "under_half": 12.084592145015106
+  },
+  "seen_day": 100.0,
+  "drift_day": {
+   "patches": 1294,
+   "whole_turn": 1.329600647369598,
+   "median": 0.1084768325322158,
+   "p90": 0.29686449523427505,
+   "p95": 0.500720114008262,
+   "under_half": 94.89953632148377
+  },
+  "own_parts_pct": 0.6431727409362793,
+  "seen_night": 100.0
+ },
+ "ai": {
+  "model": "MegaDetector v5a, confidence 0.2",
+  "photos": 64,
+  "night_photos": 41,
+  "species": 12,
+  "grain_sd": 9,
+  "rows": [
+   {
+    "zoom": 1,
+    "px": 18,
+    "found": 0,
+    "of": 64,
+    "found_pct": 0.0
+   },
+   {
+    "zoom": 1,
+    "px": 27,
+    "found": 0,
+    "of": 64,
+    "found_pct": 0.0
+   },
+   {
+    "zoom": 1,
+    "px": 39,
+    "found": 6,
+    "of": 64,
+    "found_pct": 9.4
+   },
+   {
+    "zoom": 1,
+    "px": 55,
+    "found": 13,
+    "of": 64,
+    "found_pct": 20.3
+   },
+   {
+    "zoom": 1,
+    "px": 69,
+    "found": 22,
+    "of": 64,
+    "found_pct": 34.4
+   },
+   {
+    "zoom": 1,
+    "px": 92,
+    "found": 43,
+    "of": 64,
+    "found_pct": 67.2
+   },
+   {
+    "zoom": 1,
+    "px": 137,
+    "found": 62,
+    "of": 64,
+    "found_pct": 96.9
+   },
+   {
+    "zoom": 2,
+    "px": 18,
+    "found": 4,
+    "of": 64,
+    "found_pct": 6.2
+   },
+   {
+    "zoom": 2,
+    "px": 27,
+    "found": 7,
+    "of": 64,
+    "found_pct": 10.9
+   },
+   {
+    "zoom": 2,
+    "px": 39,
+    "found": 14,
+    "of": 64,
+    "found_pct": 21.9
+   },
+   {
+    "zoom": 2,
+    "px": 55,
+    "found": 30,
+    "of": 64,
+    "found_pct": 46.9
+   },
+   {
+    "zoom": 2,
+    "px": 69,
+    "found": 39,
+    "of": 64,
+    "found_pct": 60.9
+   },
+   {
+    "zoom": 2,
+    "px": 92,
+    "found": 51,
+    "of": 64,
+    "found_pct": 79.7
+   },
+   {
+    "zoom": 3,
+    "px": 18,
+    "found": 5,
+    "of": 64,
+    "found_pct": 7.8
+   },
+   {
+    "zoom": 3,
+    "px": 27,
+    "found": 10,
+    "of": 64,
+    "found_pct": 15.6
+   },
+   {
+    "zoom": 3,
+    "px": 39,
+    "found": 22,
+    "of": 64,
+    "found_pct": 34.4
+   },
+   {
+    "zoom": 3,
+    "px": 55,
+    "found": 36,
+    "of": 64,
+    "found_pct": 56.2
+   },
+   {
+    "zoom": 3,
+    "px": 69,
+    "found": 47,
+    "of": 64,
+    "found_pct": 73.4
+   },
+   {
+    "zoom": 3,
+    "px": 92,
+    "found": 54,
+    "of": 64,
+    "found_pct": 84.4
+   }
+  ]
+ },
+ "mass": {
+  "printed parts": 293,
+  "clear tube": 203,
+  "power bank": 120,
+  "six boards and cameras": 66,
+  "wiring boards, lamps, sensors, wire": 120,
+  "panes, screw, silicone": 40,
+  "total": 842
+ },
+ "cord": {
+  "load_N": 8.3,
+  "per_cord_N": 2.1
+ },
+ "wind": {
+  "2": {
+   "force_N": 0.07,
+   "lean_deg": 0.5
+  },
+  "5": {
+   "force_N": 0.42,
+   "lean_deg": 2.9
+  },
+  "10": {
+   "force_N": 1.69,
+   "lean_deg": 11.6
+  }
+ },
+ "heat": {
+  "avg_W": 0.51,
+  "rise_C": 0.7
+ },
+ "dims": {
+  "height": 217.5,
+  "dia_tube": 100.0,
+  "dia_cap": 110.0,
+  "dia_hat": 118.0,
+  "dia_eyes": 132.8,
+  "tube_len": 187.0,
+  "lens_up": 146.0,
+  "print_vol": 322.2,
+  "ZLO": 0,
+  "ZHI": 217.5
+ },
+ "cost": {
+  "Camera boards": 109.2,
+  "Night light": 22.86,
+  "Motion": 9.5,
+  "Power": 29.94,
+  "Card and clock": 15.06,
+  "Wiring": 23.64,
+  "Housing": 59.72,
+  "total": 269.92,
+  "later": 241,
+  "low": 233,
+  "low_later": 204,
+  "without_up": 248,
+  "one_node": 22.01,
+  "read_pct": 57,
+  "v4_total": 485.06,
+  "v5_total": 228.25
+ }
+}

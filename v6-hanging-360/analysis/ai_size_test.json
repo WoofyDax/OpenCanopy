@@ -1,0 +1,142 @@
+{
+ "model": "MegaDetector v5a, confidence 0.2",
+ "photos": 64,
+ "night_photos": 41,
+ "species": 12,
+ "grain_sd": 9,
+ "rows": [
+  {
+   "zoom": 1,
+   "px": 18,
+   "found": 0,
+   "of": 64,
+   "found_pct": 0.0
+  },
+  {
+   "zoom": 1,
+   "px": 27,
+   "found": 0,
+   "of": 64,
+   "found_pct": 0.0
+  },
+  {
+   "zoom": 1,
+   "px": 39,
+   "found": 6,
+   "of": 64,
+   "found_pct": 9.4
+  },
+  {
+   "zoom": 1,
+   "px": 55,
+   "found": 13,
+   "of": 64,
+   "found_pct": 20.3
+  },
+  {
+   "zoom": 1,
+   "px": 69,
+   "found": 22,
+   "of": 64,
+   "found_pct": 34.4
+  },
+  {
+   "zoom": 1,
+   "px": 92,
+   "found": 43,
+   "of": 64,
+   "found_pct": 67.2
+  },
+  {
+   "zoom": 1,
+   "px": 137,
+   "found": 62,
+   "of": 64,
+   "found_pct": 96.9
+  },
+  {
+   "zoom": 2,
+   "px": 18,
+   "found": 4,
+   "of": 64,
+   "found_pct": 6.2
+  },
+  {
+   "zoom": 2,
+   "px": 27,
+   "found": 7,
+   "of": 64,
+   "found_pct": 10.9
+  },
+  {
+   "zoom": 2,
+   "px": 39,
+   "found": 14,
+   "of": 64,
+   "found_pct": 21.9
+  },
+  {
+   "zoom": 2,
+   "px": 55,
+   "found": 30,
+   "of": 64,
+   "found_pct": 46.9
+  },
+  {
+   "zoom": 2,
+   "px": 69,
+   "found": 39,
+   "of": 64,
+   "found_pct": 60.9
+  },
+  {
+   "zoom": 2,
+   "px": 92,
+   "found": 51,
+   "of": 64,
+   "found_pct": 79.7
+  },
+  {
+   "zoom": 3,
+   "px": 18,
+   "found": 5,
+   "of": 64,
+   "found_pct": 7.8
+  },
+  {
+   "zoom": 3,
+   "px": 27,
+   "found": 10,
+   "of": 64,
+   "found_pct": 15.6
+  },
+  {
+   "zoom": 3,
+   "px": 39,
+   "found": 22,
+   "of": 64,
+   "found_pct": 34.4
+  },
+  {
+   "zoom": 3,
+   "px": 55,
+   "found": 36,
+   "of": 64,
+   "found_pct": 56.2
+  },
+  {
+   "zoom": 3,
+   "px": 69,
+   "found": 47,
+   "of": 64,
+   "found_pct": 73.4
+  },
+  {
+   "zoom": 3,
+   "px": 92,
+   "found": 54,
+   "of": 64,
+   "found_pct": 84.4
+  }
+ ]
+}
