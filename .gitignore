@@ -13,3 +13,6 @@ v6-hanging-360/code/test/out/
 v6-hanging-360/code/test/sim/work/
 v6-hanging-360/cad/model_parts/
 v6-hanging-360/tools/test_output/scene3d/
+v6-hanging-360/tools/test_output/day_*
+v6-hanging-360/tools/test_output/night_*
+v6-hanging-360/tools/test_output/*.json
