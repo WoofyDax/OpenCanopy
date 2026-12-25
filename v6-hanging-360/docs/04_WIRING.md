@@ -70,7 +70,7 @@ Measured along its way through the CAD model by `wiring/harness.py`, with some r
 
 ## Hub board (46 x 81 mm)
 
-![Hub board](../images/hub_board.jpg)
+<img src="../images/hub_board.jpg" width="340" alt="Hub board, drawn from its production files">
 
 It arrives with every part on it. [How to order it](../pcb/README.md) takes about ten minutes. Then you only plug things in:
 

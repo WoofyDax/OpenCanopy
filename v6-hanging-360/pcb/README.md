@@ -2,7 +2,7 @@
 
 One board, 46 x 81 mm, two layers. It joins the six camera boards, six lamps, the battery and the clock, and it carries the fuse, the lamp converter and the tilt sensor. You order it **with all parts on it**; there is nothing to solder on it.
 
-![Hub board](../images/hub_board.jpg)
+<img src="../images/hub_board.jpg" width="340" alt="Hub board, drawn from its production files">
 
 It has not been made yet. KiCad finds no errors, and every part was compared with the part library of the factory, but the first boards are test pieces. Measure them before you plug anything in: [TC-10](../docs/02_TEST_CASES.md).
 
