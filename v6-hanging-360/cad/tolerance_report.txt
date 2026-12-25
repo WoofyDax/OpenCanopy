@@ -1,0 +1,31 @@
+OpenCanopy v6: what if parts are not exactly as drawn (computer model only)
+
+metric tube 100 x 94: outside of the tube in the groove                worst  0.80  usual  1.40 mm   goes together in 100.00 %   PASS
+metric tube 100 x 94: inside of the tube over the groove's inner wall  worst  0.00  usual  0.60 mm   goes together in 100.00 %   PASS
+metric tube 100 x 94: baffle passes through the tube                   worst  0.20  usual  0.80 mm   goes together in 100.00 %   PASS
+metric tube 100 x 94: lens front clear of the tube                     worst  0.51  usual  1.30 mm   goes together in 100.00 %   PASS
+US tube 4 x 3.75 in: outside of the tube in the groove                 worst  0.10  usual  0.60 mm   goes together in 100.00 %   PASS
+US tube 4 x 3.75 in: inside of the tube over the groove's inner wall   worst  0.76  usual  1.25 mm   goes together in 100.00 %   PASS
+US tube 4 x 3.75 in: baffle passes through the tube                    worst  0.95  usual  1.45 mm   goes together in 100.00 %   PASS
+US tube 4 x 3.75 in: lens front clear of the tube                      worst  1.26  usual  1.95 mm   goes together in 100.00 %   PASS
+camera barrel in its slot                                              worst  0.00  usual  0.60 mm   goes together in 100.00 %   PASS
+camera rim cannot fall through its slot                                worst  2.20  usual  2.95 mm   goes together in 100.00 %   PASS
+lamp board 27.7 x 19.5 in its pocket, across                           worst  1.10  usual  2.05 mm   goes together in 100.00 %   PASS
+lamp board in its pocket, along                                        worst  1.00  usual  1.80 mm   goes together in 100.00 %   PASS
+bare LED of a side lamp clear of the metric tube                       worst  0.10  usual  1.00 mm   goes together in 100.00 %   PASS
+motion sensor in its hole                                              worst -0.10  usual  0.55 mm   goes together in  99.88 %   PASS
+camera board between the clips                                         worst -0.10  usual  0.60 mm   goes together in  99.88 %   PASS
+Walmart onn power bank, width                                          worst  0.70  usual  1.65 mm   goes together in 100.00 %   PASS
+Walmart onn power bank with a 14 mm plug, height                       worst  0.30  usual  1.25 mm   goes together in 100.00 %   PASS
+Walmart onn power bank, thickness                                      worst 11.40  usual 12.35 mm   goes together in 100.00 %   PASS
+Miady power bank, width                                                worst  2.70  usual  3.65 mm   goes together in 100.00 %   PASS
+Miady power bank with a 14 mm plug, height                             worst  4.91  usual  5.85 mm   goes together in 100.00 %   PASS
+Miady power bank, thickness                                            worst 12.40  usual 13.35 mm   goes together in 100.00 %   PASS
+pane in its recess                                                     worst -0.09  usual  0.60 mm   goes together in  99.90 %   PASS
+lens behind its pane in a cap                                          worst  0.25  usual  0.80 mm   goes together in 100.00 %   PASS
+card reader in its slot                                                worst  0.20  usual  0.75 mm   goes together in 100.00 %   PASS
+lenses see 160 degrees corner to corner and sit up to 0 degrees crooked: 100.00 % of all directions seen, worst unit 100.00 %   PASS
+lenses see 155 degrees corner to corner and sit up to 3 degrees crooked: 100.00 % of all directions seen, worst unit 100.00 %   PASS
+lenses see 145 degrees corner to corner and sit up to 4 degrees crooked: 100.00 % of all directions seen, worst unit 100.00 %   PASS
+lenses see 135 degrees corner to corner and sit up to 4 degrees crooked:  99.67 % of all directions seen, worst unit  99.25 %   for information
+lenses see 130 degrees corner to corner and sit up to 5 degrees crooked:  97.84 % of all directions seen, worst unit  95.99 %   for information

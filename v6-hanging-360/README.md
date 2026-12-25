@@ -18,8 +18,8 @@ A 360° night camera trap that hangs in a tree and sees **every** direction: aro
 | Shape | clear tube | box with flat windows on a stake | **clear tube on four cords** |
 | Custom circuit board | yes | yes, five small ones | **none** |
 | Parts, first camera | $485 | **$228** | $270 |
-| Each one after that | about $392 | **about $201** | about $241, or $204 at the lowest prices seen |
-| Run time, 10 events an hour | 14 h on a $45 pack | 28 h on a $9 power bank | **29 h on a $9 power bank** |
+| Each one after that | about $392 | **about $201** | about $235 |
+| Run time, 10 events an hour | 14 h on a $45 pack | 28 h on a $9 power bank | **27 h on an $8 power bank** |
 | Works while the wind moves it | no | no | **yes, in simulation** |
 | Knows when it hangs crooked | no | no | **yes, tilt sensor** |
 
@@ -29,17 +29,17 @@ If you only need to look around and up, version 5 is cheaper. If it goes into a 
 
 | | Min | Typical | Max | How I know |
 |---|---|---|---|---|
-| Battery life, 10 events an hour | 12.4 h | 28.8 h | 55.5 h | calculated |
-| Battery life at the 25 per hour limit | 10.2 h | 23.6 h | 43.2 h | calculated |
-| Height | | 218 mm | 240 mm limit | CAD |
+| Battery life, 10 events an hour | 11.7 h | 27.3 h | 52.2 h | calculated |
+| Battery life at the 25 per hour limit | 9.4 h | 21.9 h | 39.8 h | calculated |
+| Height | | 224 mm | 240 mm limit | CAD |
 | Width: tube, rain hat, cord eyes | 100 mm | 118 mm | 133 mm | CAD |
-| Weight with battery | | 0.84 kg | 1.0 kg limit | estimated |
+| Weight with battery | | 0.88 kg | 1.0 kg limit | estimated |
 | All six directions photographed | together, by day | 1.8 s at night | 2.0 s limit | simulator |
 | Range it keeps | 0.5 m | | 5 m, 4 m at night | simulated |
-| A 30 cm animal in the picture | 55 px at 5 m | 92 px at 3 m | 273 px at 1 m | calculated |
+| A 30 cm animal in the picture | 43 px at 5 m | 72 px at 3 m | 213 px at 1 m | calculated |
 | Peak current | | | 2.2 A of 2.4 A | calculated |
 
-Prices don't include shipping, duty or tax. A bit more than half of the total was read on seller pages; the rest is from search results or estimates. [Parts list](parts_list.csv).
+Prices don't include shipping, duty or tax. Nearly all of them were read on the seller's page on 24 December 2026. **[Parts list with links](parts_list.csv)**: it also names the option to pick, because the first price a listing shows is often for another version.
 
 ## What's in this folder
 
@@ -72,12 +72,13 @@ A motion sensor wakes all six boards through one shared wire. By day every camer
 
 ## Before you buy six of anything
 
-Buy **one** camera, one board, one lamp and the power bank, about $40 before shipping. Then:
+Buy **one** camera, one board, one lamp and the power bank, about $36 before shipping. Then:
 
 1. Point a TV remote at the lens and press a button. If you don't see a bright dot, you were sent the daylight version.
 2. Photograph something 30 cm tall, 3 m away, in a completely dark room.
-3. Measure how wide the lens really sees. It has to be at least 104° across.
-4. Leave the power bank running the board for three days. It must not switch itself off.
+3. Hold the camera with its ribbon pointing down and take a photo. If it comes out upside down, set `camera_flip=1` in `config.txt`.
+4. Measure how wide the lens really sees. From 116° across, nothing is missed even if the lenses end up a little crooked. Below 104°, send it back.
+5. Leave the power bank running the board for three days. It must not switch itself off.
 
 If step 1 or 2 fails, stop there. Nothing else in the design matters without it.
 
@@ -89,7 +90,7 @@ If step 1 or 2 fails, stop there. Nothing else in the design matters without it.
 | `1_bottom_cap.stl` | as exported, supports under the four eyes and the door recess |
 | `2_door.stl` | flat |
 | `3_board_rack.stl` | floor down, no supports |
-| `4_camera_drum.stl` | slots down, no supports, **black** |
+| `4_camera_drum.stl` | slots down, **black**. No supports needed, but the underside of the ring is steep (58°): print it slowly, or allow supports outside the wall |
 | `5_top_cap.stl` | as exported (upper face on the bed), supports under the sensor ring and eyes |
 | `6_lens_plate_print_2.stl` | print two |
 
@@ -103,7 +104,7 @@ ASA for outdoors, 0.2 mm layers, 4 walls, 30 % infill. Everything fits a 180 × 
 4. Solder the wires to the boards. Boards 1 to 4 clip into the rack, 5 goes under the top cap, 6 beside the battery sleeve.
 5. Rack onto the sleeve, two screws. Plug everything into the hub and test all six together.
 6. Lower the black drum over the rack; the four lenses slip into its slots. A drop of glue locks each one.
-7. Cut the tube to 187 mm. Silicone in the lower groove, tube on, drying packs in, top cap on.
+7. Cut the tube to 193 mm. Silicone in the lower groove, tube on, drying packs in, top cap on.
 8. Thread the four cords from below and hang it up for a day. Its own weight presses the joints together.
 9. Hang it still once with an empty `setlevel.txt` on the card, then [calibrate once](docs/06_ONE_PICTURE.md) outdoors.
 
@@ -111,8 +112,9 @@ ASA for outdoors, 0.2 mm layers, 4 walls, 30 % infill. Everything fits a 180 × 
 
 ```
 python cad/build.py                 # rebuilds every part, checks fit and traces 200,000 directions
+python cad/tolerance.py             # what if parts are a little off-size and lenses sit crooked?
 python wiring/stripboard.py         # draws and checks both stripboards
-python code/test/run_tests.py       # 12,000 checks and 4,000 simulated scenes, half of them in wind
+python code/test/run_tests.py       # 12,000 checks, 4,000 simulated scenes, half of them in wind, and junk data
 python code/test/check_pins.py      # pins and directions: firmware, wiring list and CAD
 python code/test/sim/run_sim.py     # the real firmware on six simulated boards (slow the first time)
 python tools/test_stitch.py         # six crooked cameras, calibrated and joined (slow, about 40 minutes)
@@ -124,12 +126,12 @@ cd code && pio run                  # builds the firmware
 
 ## Known weak spots
 
-- **The camera.** Sellers call it "850 nm night vision". I found nobody who tested one independently.
-- **The lamps.** The seller doesn't publish their size. Going by the photo, the board is about 28.5 × 21 mm and carries a lens cup and a light sensor that are too tall for the tube. Both have to come off. Do it with one lamp first, and check that it still lights (TC-06, TC-08).
+- **The camera.** Sellers call it "850 nm night vision". I found nobody who tested one independently. It has 2 megapixels. The sharper OV5640 works with the same firmware and fits the same slots, but its night version cost $45 each when I looked.
+- **The lamps.** The board carries a lens cup and a light sensor that are too tall for the tube. Both have to come off. Do it with one lamp first, and check that it still lights (TC-06, TC-08).
 - **The power bank.** The trick that keeps it awake has to be tried on the exact model.
 - **Real wind.** The correction for swaying was tested on drawn scenes. Real leaves move too, each in its own way. Tie a guide line to one lower eye.
 - **Lamp light in the tube.** A black ring with foam keeps it away from the lenses. Whether that is enough has to be seen in a dark room.
 - **Board 6.** If one of the others dies, the rest carry on. If board 6 dies, nothing is saved.
-- **Small, far animals.** Wildlife software finds a 30 cm animal reliably only up to about 2 m. A person sees more.
+- **Small, far animals.** Wildlife software finds a 30 cm animal reliably only up to about 1.5 m, or 2 m with the enlarging option. A person sees more.
 - An animal closer than about 0.6 m right on a seam can look doubled in the joined picture.
 - Three cheap trail cameras cost about the same and run for months. What they can't do is fire together and give you one picture of everything.

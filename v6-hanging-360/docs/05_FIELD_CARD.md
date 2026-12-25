@@ -15,7 +15,7 @@ Print this page and keep it in the case.
 | Light at start-up | Meaning |
 |---|---|
 | green, 6 times | everything works |
-| red | no card |
+| red | no card. Put one in: it starts by itself within 20 seconds |
 | blue | clock is not set |
 | amber | two or more cameras missing. The others still record |
 
@@ -36,7 +36,7 @@ Print this page and keep it in the case.
 
 | | |
 |---|---|
-| Battery | 12 to 56 h at 10 events an hour (calculated) |
+| Battery | 12 to 52 h at 10 events an hour (calculated) |
 | Best distance | 0.7 to 4 m; at night plan for 3 m straight ahead of a camera, 2 m between two |
 | Not seen | nothing, except a thin line behind the cords |
 | Wind | corrected for up to about 10 degrees of twist. In a 3 degree lean (about 5 m/s, 18 km/h) use the second line |

@@ -20,28 +20,28 @@ def along(w, d, p):                                                # shape drawn
     return (w.rotate((0, 0, 0), (ax.x, ax.y, ax.z), an) if ax.Length > 1e-9 else w).translate(p)
 
 # ------------------------------------------------------------------ parameters
-RI, RO, TUBE = 47.0, 50.0, (10.5, 197.5)                           # clear acrylic tube 100 x 94 mm [M], where it starts and ends (187 mm, cut from a 10 in length)
-RC, RH, ZT = 55.0, 59.0, 217.5                                     # outside of the caps, rain hat, upper face
-GR, SK0, SK1, LIP = (46.4, 50.6), 21.0, 187.0, 43.4                # groove for the tube, edge of the lower and upper skirt, inside of the inner lip
+RI, RO, TUBE = 47.0, 50.0, (10.5, 203.5)                           # clear acrylic tube 100 x 94 mm [M], where it starts and ends (193 mm, cut from a 10 in length).  The US size 4 x 3.75 in (101.6 x 95.25 mm) fits the same groove
+RC, RH, ZT = 55.0, 59.0, 223.5                                     # outside of the caps, rain hat, upper face
+GR, SK0, SK1, LIP = (46.4, 51.4), 21.0, 193.0, 43.4                # groove for the tube, edge of the lower and upper skirt, inside of the inner lip
 FLOOR = 3.4
 H = 52.0                                                           # reference plane of 'place': the outer face of a cap lies here in its own drawing
 PANE, LPANE, PANE_T, HOLE = 30.0, 26.0, 2.4, 12.8                  # [M] 0.093 in acrylic sheet, cut square; radius of the clear hole
-CAM = dict(front=3.5, h=10.0, waist=6.6, slot=7.2, plate=2.2)      # [M] OV5640 160 deg module: 8.5 holder, 10 rim, 10 tall; waist [P]; 'front' = depth behind the outer face of a cap
-FRONT, ZL, ZLAMP = 45.4, 146.0, 173.6                              # side cameras: distance of the lens front from the axis, height of the lenses and of the lamps
+CAM = dict(front=3.5, h=10.0, waist=6.6, slot=7.2, plate=2.2)      # 160 degree module with 75 mm ribbon: 8.5 holder, 10 rim, 10 tall ([M] drawing of the OV5640 one; the OV2640 one scaled from its photo: holder 8 to 8.5, rim 10 to 10.5 [P]); waist [P]; 'front' = depth behind the outer face of a cap
+FRONT, ZL, ZLAMP = 45.4, 152.0, 179.6                              # side cameras: distance of the lens front from the axis, height of the lenses and of the lamps
 LAMP_BACK, LAMP_HOLE, LAMP_X = 9.0, 20.0, 40.4                     # lamps: depth behind a cap's face; front of the side lamp boards
-LAMP = dict(r=10.4, horn=18.2, led=4.0, tall=5.6)                  # [P] Waveshare lamp board, scaled from the seller photo: round end, two horns for the wires. Its black lens cup and light sensor are pulled off; bare LED height [E]
+LAMP = dict(r=10.4, horn=18.2, led=4.0, tall=5.6)                  # lamp board 27.7 x 19.5 mm [M seller drawing]: round end, two horns for the wires; the pocket leaves about 1 mm of play. Its black lens cup and light sensor are pulled off; bare LED height [E]
 SPOT = {4: ((15.5, 0.0), (-18.0, 0.0), (0.0, -31.0)), 5: ((15.5, 19.3), (-17.3, 18.2), (-38.0, 7.0))}      # lens, lamp and motion sensor in the caps, in the camera's own directions
-PIR_D, PIR_Z = 12.6, 206.5                                         # [E] AM312 body about 12 mm; height of the ring of eight
+PIR_D, PIR_Z = 12.6, 212.5                                         # [E] AM312 body about 12 mm; height of the ring of eight
 BRD = dict(w=28.0, l=50.5, ant=6.5, antw=18.0, t=1.6, fpc=28.0)    # [P] ESP32-S3-CAM N16R8
-DECK, XB, YB, ZB13, ZB24 = (114.0, 117.0), 26.4, 22.3, 118.4, 126.0      # rack: its floor; back of the upright boards (1, 3), of the lying boards (2, 4); their lowest edges
-SLV = dict(x=31.75, y0=-30.4, y1=-3.9, t=1.6, z0=5.2, z1=110.6)    # battery sleeve, inside
-PACK = (91.4, 61.0, 26.0); PACK_MAX = "92 x 62 x 26"               # up to two 5,000 mAh banks [M listing 91 x 61 x 13], or one 92 x 60 x 22 10,000 mAh bank
+DECK, XB, YB, ZB13, ZB24 = (120.0, 123.0), 26.4, 22.3, 124.4, 132.0      # rack: its floor; back of the upright boards (1, 3), of the lying boards (2, 4); their lowest edges
+SLV = dict(x=32.4, y0=-30.4, y1=-3.9, t=1.6, z0=5.2, z1=116.6)    # battery sleeve, inside
+PACK = (96.0, 63.0, 26.0); PACK_MAX = "97 x 64 x 26"; PLUG = 14.0      # room for: Walmart onn 5,000 mAh 96 x 63 x 14 [M], Miady 5,000 mAh 91 x 61 x 13 [M listing] (even two of them), or one 10,000 mAh bank up to 22 thick; and for the USB plug under it
 DOOR = dict(x=36.6, y0=-35.2, y1=1.0, t=3.3, g=1.9)                # flush door in the lower face, g = squeezed sponge
 SCREW = (0.0, -39.6)
 SD, SDX = (25.4, 22.8, 3.5), 5.0                                   # card reader board, upright in the sleeve wall, card comes out downwards
 HUB = dict(x=45.72, y=9.4, z0=30.0, z1=110.0, t=1.6)               # stripboard 18 x 32 holes, upright in front of the sleeve
 CLK = dict(x=27.0, y0=2.9, y1=30.84, z0=26.0, z1=84.42)            # second stripboard, 11 x 23 holes
-DRUM, BAF = (40.0, 42.4, 117.2, 191.0), (153.6, 160.2)             # black drum that carries side cameras and lamps; light baffle between them
+DRUM, BAF = (40.0, 42.4, 123.2, 197.0), (159.6, 166.2)             # black drum that carries side cameras and lamps; light baffle between them
 EYE_R, EYE = 61.0, 5.4                                             # cord eyes at 45, 135, 225 and 315 degrees
 CORD, KNOT = 2.0, 250.0                                            # cord thickness; height of the knot above the camera when it hangs from one branch
 A8 = [(k, s) for k in range(4) for s in (1, -1)]                   # the eight sensors around: camera k, +22.5 or -22.5 degrees
@@ -161,9 +161,9 @@ def bought():
     x = CLK["x"]; c["clk_pcb"] = span(x, x + 1.6, CLK["y0"], CLK["y1"], CLK["z0"], CLK["z1"]); x += 1.6; c["clk_parts"] = span(x, x + 8.5, 4, 17, CLK["z0"] + 1, CLK["z0"] + 14).union(span(x, x + 5, 4.5, 25.5, CLK["z0"] + 41, CLK["z0"] + 56))
     S = SLV; zb = S["z1"] - .6 - PACK[0]; ym = (S["y0"] + S["y1"])/2
     for i in (0, 1): c[f"pack_{i}"] = span(-PACK[1]/2, PACK[1]/2, ym - 13 + 13.1*i, ym - .2 + 13.1*i, zb, zb + PACK[0]).edges("|Y").fillet(6)
-    c["usb_plug"] = span(-26, -8, ym - 11, ym - 2.5, zb - 11.0, zb - .1); y = S["y1"] + 1.4; c["sd_board"] = span(SDX + .4, SDX + .4 + SD[1], y, y + SD[2], 9.4, 9.4 + SD[0]); c["sd_card"] = span(SDX + 6, SDX + 17, y - 1.1, y, 7.4, 22.0)
+    c["usb_plug"] = span(-26, -8, ym - 11, ym - 2.5, zb - PLUG, zb - .1); y = S["y1"] + 1.4; c["sd_board"] = span(SDX + .4, SDX + .4 + SD[1], y, y + SD[2], 9.4, 9.4 + SD[0]); c["sd_card"] = span(SDX + 6, SDX + 17, y - 1.1, y, 7.4, 22.0)
     c["gasket_door"] = gasket_door(); c["screw_door"] = cyl(2.0, 14.0, -.1, *SCREW).union(cyl(5.0, 3.0, -3.0, *SCREW)); c["foam_ring"] = ring(46.2, RI - .02, BAF[0] + 1, BAF[1] - 1); return c
 def coupons():
     b, d, t = bottom_cap(), drum(), top_cap(); lo = lambda s: s.translate((0, 0, -s.val().BoundingBox().zmin))
-    return {"coupon_1_tube_groove": lo(b.intersect(rot(span(36, 70, -16, 16, 0, 21), 45))), "coupon_2_side_camera_and_lamp": lo(d.intersect(span(30, 50, -20, 20, 132, 192))),
-            "coupon_3_motion_sensor": lo(rot(t, -22.5).intersect(span(36, 70, -13, 13, 187, 220)).rotate((0, 0, 0), (1, 0, 0), 180)), "coupon_4_board_clip": lo(rack().intersect(span(20, 40, -20, 20, 114, 150))), "coupon_5_door": lo(b.intersect(span(-45, 45, -50, 6, 0, 12)))}
+    return {"coupon_1_tube_groove": lo(b.intersect(rot(span(36, 70, -16, 16, 0, 21), 45))), "coupon_2_side_camera_and_lamp": lo(d.intersect(span(30, 50, -20, 20, 138, 198))),
+            "coupon_3_motion_sensor": lo(rot(t, -22.5).intersect(span(36, 70, -13, 13, 193, 226)).rotate((0, 0, 0), (1, 0, 0), 180)), "coupon_4_board_clip": lo(rack().intersect(span(20, 40, -20, 20, 120, 156))), "coupon_5_door": lo(b.intersect(span(-45, 45, -50, 6, 0, 12)))}

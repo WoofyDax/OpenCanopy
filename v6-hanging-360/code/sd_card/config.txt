@@ -7,7 +7,7 @@ min_cells=14             # smallest moving blob that counts (raise it if leaves 
 burst=3                  # 360 degree photo sets per event
 clip_seconds=0           # 1 to 8 = also record a short 720p clip from the camera that triggered
 cooldown_s=10            # pause after an event
-max_events_per_hour=25   # 25 keeps even the worst-case battery estimate above 10 hours on a 5,000 mAh bank
+max_events_per_hour=25   # 25 keeps even the worst-case battery estimate above 9 hours on a 5,000 mAh bank
 quiet_from=-1            # e.g. 9 and 16 = do not record from 09:00 to 16:00;  -1 = always on
 quiet_to=-1
 lamps=1                  # 1 = infrared lamps on for night photos
@@ -20,5 +20,6 @@ canopy=0                 # 1 = hung high in a tree: no ground in reach, so motio
 steady=1                 # 1 = undo sway and twist of the hanging camera before looking for motion
 accept_above=1           # 1 = also keep climbing and flying animals above the horizon, whose distance cannot be judged
 upside_down=0            # only used if the tilt sensor is missing: 1 = the camera hangs upside down
+camera_flip=0            # 1 = the photos come out upside down when the camera is held with its ribbon pointing down (test TC-07 tells you).  Must be right, the distance estimate depends on it
 tilt_turn=0              # how the tilt sensor board is turned: 0, 90, 180 or 270 (test TC-31 tells you)
 min_free_mb=200

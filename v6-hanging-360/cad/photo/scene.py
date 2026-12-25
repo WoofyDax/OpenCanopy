@@ -9,6 +9,7 @@ import mats as MT, shapes as SH
 from shapes import *
 import stripboard
 A = sys.argv[sys.argv.index("--") + 1:]; AST, MODE = A[0], A[1]; SRC = os.path.join(HERE, "..", "model_parts"); OUT = os.path.join(HERE, "..", "..", "images"); DIM = json.load(open(os.path.join(HERE, "..", "dims.json"))); ART = os.path.join(AST, "art"); SH.COMP = os.path.join(AST, "comp"); FAST = float(os.environ.get("OC_FAST", 1))
+UP = DIM["lens_z"] - 146.                                          # how much taller than the first drawing
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; R = random.Random(11); h = MT.rgb
 # ------------------------------------------------------------------ materials
 M = MATS
@@ -38,8 +39,8 @@ for k in range(6):
     a = X[3] + X[1]*(22 - 25.2) + X[2]*2.75; up, fw = ax[1], ax[2]; pts = [L - fw*9.9 - up*3.8, L - fw*10.2 - up*8, L - fw*12.6 - up*12, a + X[1]*11 + X[2]*1.5, a + X[1]*3.0 + X[2]*.15, a]; P = smooth_path(pts, .8); q = np.linspace(0, 1, len(P))[:, None]; side = ax[0]*(1 - q) + X[0]*q*(1 if ax[0]@X[0] >= 0 else -1); dl = np.linalg.norm(P - P[-1], axis=1); w = np.where(dl < 4.5, 12.2, 6.)
     reg(obj(f"flex_{k}", strip(P, side, w, .16, "flex", f"flex_{k}")), "loose" if k < 4 else SIDE(k))
 pcbs = lambda n, w_, h_, holes, m, sd="fr4": pcb(n, w_, h_, 1.6, m, m, holes, sd)
-for i in range(8): a = math.radians(90*(i//2) + 22.5*(1 if i % 2 == 0 else -1)); d = np.array([math.cos(a), math.sin(a), 0]); reg(obj(f"pir_{i}", dome, T=frame(d*56.2 + [0, 0, 206.5], np.cross((0, 0, 1), d), (0, 0, 1), d)), "top")
-reg(obj("pir_8", dome, T=frame((0, 31, 217.5), (1, 0, 0), (0, 1, 0), (0, 0, 1))), "top"); reg(obj("pir_9", dome, T=frame((38, 7, 0), (1, 0, 0), (0, -1, 0), (0, 0, -1))), "base")
+for i in range(8): a = math.radians(90*(i//2) + 22.5*(1 if i % 2 == 0 else -1)); d = np.array([math.cos(a), math.sin(a), 0]); reg(obj(f"pir_{i}", dome, T=frame(d*56.2 + [0, 0, 206.5 + UP], np.cross((0, 0, 1), d), (0, 0, 1), d)), "top")
+reg(obj("pir_8", dome, T=frame((0, 31, 217.5 + UP), (1, 0, 0), (0, 1, 0), (0, 0, 1))), "top"); reg(obj("pir_9", dome, T=frame((38, 7, 0), (1, 0, 0), (0, -1, 0), (0, 0, -1))), "base")
 # ------------------------------------------------------------------ the two pieces of stripboard with their real parts
 def stripplate(name, rows, cols):                                  # every hole is a real hole
     g = Geo(); a = np.linspace(0, 2*math.pi, 16, endpoint=False) + math.pi/16; c = np.stack([np.cos(a), np.sin(a)], 1); sq = c/np.max(abs(c), 1)[:, None]*1.27; ho = c*.5
@@ -98,16 +99,16 @@ for k in range(6):
     for i in range(6):
         e = at(FH, PLUGS[f"hub.P{k + 1}.{i}"]); s, n_ = HOLE[i]; ho = (s*12.7, 22 - 1.12 - 2.54*n_); a = P_(*ho, .4); b = P_(*ho, -3.0); hx, hz = e[0], e[2]
         if k == 5: pts = [a, b, P_(ho[0]*.8 + 5, ho[1]*.6, -5.5 - .4*i), jit((-25.5, 22, hz - 6 + i)), jit((hx - 3, 35, hz - 2)), (hx, 33.0, hz - .2), (hx, 28.4, hz), e]
-        else: pts = [a, b, P_(ho[0]*.55, ho[1]*.5 - 6, -7.5), jit((hx*.42 + (3 if k == 0 else -3 if k == 2 else 0), 5.5 + 1.1*k + .4*i, 121 + 2*k), .4), jit((hx*.80, 23 + k*.9, 104), .6), jit((hx*.98, 34.0 + .5*k, hz + 9), .5), (hx, 32.6, hz + 2.2), (hx, 28.6, hz), e]
+        else: pts = [a, b, P_(ho[0]*.55, ho[1]*.5 - 6, -7.5), jit((hx*.42 + (3 if k == 0 else -3 if k == 2 else 0), 5.5 + 1.1*k + .4*i, 121 + UP + 2*k), .4), jit((hx*.80, 23 + k*.9, 104 + UP/2), .6), jit((hx*.98, 34.0 + .5*k, hz + 9), .5), (hx, 32.6, hz + 2.2), (hx, 28.6, hz), e]
         loose.tube(pts, .64, W6[i], n=12)
     l0, l2 = at(FH, PLUGS[f"hub.L{k + 1}.0"]), at(FH, PLUGS[f"hub.L{k + 1}.2"]); an = math.radians(90*k); ca, sa = math.cos(an), math.sin(an); Q = lambda r_, t, z: np.array((r_*ca - t*sa, r_*sa + t*ca, z))
     for i, (m, e) in enumerate((("w_black", l0), ("w_red", l2))):
         sg = 2*i - 1
-        if k < 4: start = [Q(37.8, 15.6, 173.6 + sg*7.6), Q(36.6, 13, 173.6 + sg*5), Q(33.5, 10, 166), Q(33, 9 + i*1.8, 150), Q(31.5, 11 + i*1.8, 128), jit((e[0]*.75, 18 + i, 116), .8)]; dz = 9
-        elif k == 4: start = [(-1.5, 6 - 12*i, 200), jit((e[0]*.5 + 6, 12, 150)), jit((e[0]*.9, 26, 112))]; dz = 7
+        if k < 4: start = [Q(37.8, 15.6, 173.6 + UP + sg*7.6), Q(36.6, 13, 173.6 + UP + sg*5), Q(33.5, 10, 166 + UP), Q(33, 9 + i*1.8, 150 + UP), Q(31.5, 11 + i*1.8, 128 + UP), jit((e[0]*.75, 18 + i, 116 + UP), .8)]; dz = 9
+        elif k == 4: start = [(-1.5, 6 - 12*i, 200 + UP), jit((e[0]*.5 + 6, 12, 150 + UP)), jit((e[0]*.9, 26, 112 + UP))]; dz = 7
         else: start = [(-1.0, 24 + 7*i, 13), jit((-8 + i*2, 34, 18), .4)]; dz = -7
         (lampw if k < 4 else loose).tube([*start, jit((e[0]*1.03, 35.8, e[2] + dz), .5), (e[0], 33, e[2] + dz*.25), (e[0], 28.6, e[2]), e], .62, m, n=12)
-for i, m in enumerate(("w_red", "w_black")): e = at(FH, PLUGS[f"hub.J1.{i}"]); loose.tube([(19 + 2*i, -16.5, 106), (19 + 2*i, -16, 117), (20 + 1.4*i, 0, 121), (21 + i, 13, 112), (e[0] + 2, 19, 60), (e[0] + 1, 17, 38), (e[0], 14.5, e[2] + 1), (e[0], 11.2, e[2])], .85, m)
+for i, m in enumerate(("w_red", "w_black")): e = at(FH, PLUGS[f"hub.J1.{i}"]); loose.tube([(19 + 2*i, -16.5, 106 + UP), (19 + 2*i, -16, 117 + UP), (20 + 1.4*i, 0, 121 + UP), (21 + i, 13, 112 + UP), (e[0] + 2, 19, 60), (e[0] + 1, 17, 38), (e[0], 14.5, e[2] + 1), (e[0], 11.2, e[2])], .85, m)
 C8 = ("w_red", "w_orange", "w_yellow", "w_green", "w_black", "w_blue", "w_purple", "w_white"); H6 = [(-1, 0), (1, 18), (1, 17), None, (1, 19), (1, 7), (1, 6), (1, 8)]
 for i in range(8):
     if H6[i] is None: continue
@@ -116,25 +117,25 @@ for i in range(6): e = at(FC, PLUGS[f"clk.J2.{i}"]); basew.tube([e, e + [2.4, 0,
 reg(obj("wires", loose.make("wires")), "loose"); reg(obj("lampwires", lampw.make("lampwires")), "loose"); reg(obj("sdwires", basew.make("sdwires")), "base")
 # ------------------------------------------------------------------ screws, seal beads, printing on the power banks
 g = Geo(); I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-for s in (1, -1): F_ = frame((s*28.0, -.3, 0), *I3); z = 115.8; g.lathe(crease([(1.45, z), (1.45, z + 2.6), (1.7, z + 3.0), (2.75, z + 3.0), (2.9, z + 2.8), (2.9, z), (1e-4, z)]), "steel", F_, 40); g.lathe([(1.45, z + 1.2), (1e-4, z + 1.2)], "epoxy", F_, 6)
+for s in (1, -1): F_ = frame((s*28.0, -.3, 0), *I3); z = 115.8 + UP; g.lathe(crease([(1.45, z), (1.45, z + 2.6), (1.7, z + 3.0), (2.75, z + 3.0), (2.9, z + 2.8), (2.9, z), (1e-4, z)]), "steel", F_, 40); g.lathe([(1.45, z + 1.2), (1e-4, z + 1.2)], "epoxy", F_, 6)
 reg(obj("rack_screws", g.make("rack_screws")), "rack"); g = Geo(); SCW = (0, -39.6); n = 144; a = np.linspace(0, 2*math.pi, n, endpoint=False); kn = 5.0 + .22*np.sign(np.sin(a*36))*abs(np.sin(a*36))**.4
 V = np.vstack([np.stack([np.cos(a)*(kn if 0 < i < 3 else 5.0)*f, np.sin(a)*(kn if 0 < i < 3 else 5.0)*f, np.full(n, z)], 1) for i, (f, z) in enumerate([(.90, -3.1), (1., -2.8), (1., -.4), (.92, -.1)])] + [[[0, 0, -3.1], [0, 0, -.1]]]); F = []
 for i in range(3):
     for j in range(n): q = (j + 1) % n; F += [(i*n + j, i*n + n + q, i*n + q), (i*n + j, i*n + n + j, i*n + n + q)]
 F += [(4*n, j, (j + 1) % n) for j in range(n)] + [(4*n + 1, 3*n + (j + 1) % n, 3*n + j) for j in range(n)]; g.add(V + [*SCW, 0], np.array(F)[:, ::-1], "steel"); g.box((*SCW, -3.12), (6.6, 1.1, .25), "epoxy", .05); g.cyl((*SCW, -.2), 2.0, 14, "steel", 2, 28); me = g.make("thumbscrew"); sharp(me, 32); reg(obj("thumbscrew", me), "screw")
-for z, sg, gr in ((21.0, 1, "base"), (187.0, -1, "top")):
+for z, sg, gr in ((21.0, 1, "base"), (187.0 + UP, -1, "top")):
     g = Geo(); m = 220; a = np.linspace(0, 2*math.pi, m, endpoint=False); wv = .55 + .10*np.sin(a*7 + z) + .08*np.sin(a*17 + 2) + .05*np.sin(a*31); V, F = [], []
     for u in np.linspace(0, math.pi/2, 8): rr = 50.02 + 1.5*wv*(1 - math.sin(u)); zz = z + sg*(1.7*wv*(1 - math.cos(u))) - sg*.05; V.append(np.stack([rr*np.cos(a), rr*np.sin(a), zz], 1))
     for i in range(7):
         for j in range(m): q = (j + 1) % m; F += [(i*m + j, i*m + q, i*m + m + q), (i*m + j, i*m + m + q, i*m + m + j)]
     g.add(np.vstack(V), np.array(F) if sg > 0 else np.array(F)[:, ::-1], "bead"); reg(obj(f"bead_{gr}", g.make(f"bead_{gr}")), gr)
-zp = 110.6 - .6 - 91.4 + 45.7; ym = -17.15; bk = card("bank", 60, 90.4, "bank"); reg(obj("label_0", bk, T=frame((0, ym - 13.03, zp), (1, 0, 0), (0, 0, 1), (0, -1, 0))), "pack"); reg(obj("label_1", bk, T=frame((0, ym + 12.93, zp), (-1, 0, 0), (0, 0, 1), (0, 1, 0))), "pack"); g = Geo()
-for y in (ym - 6.6, ym + 6.5): z = zp - 45.7; g.box((-17, y, z - .02), (13.2, 5.6, .3), "steel", .1); g.box((-17, y, z - .12), (12.2, 4.6, .3), "epoxy", .05); g.box((3, y, z - .02), (9.2, 3.4, .3), "steel", .14); g.box((3, y, z - .12), (8.4, 2.6, .3), "epoxy", .1); [g.cyl((14 + 3*i, y, z - .08), .55, .2, "white", 2, 20) for i in range(4)]
+zp = 110.6 + UP - .6 - 96 + 48; ym = -17.15; bk = card("bank", 62, 95, "bank"); reg(obj("label_0", bk, T=frame((0, ym - 13.03, zp), (1, 0, 0), (0, 0, 1), (0, -1, 0))), "pack"); reg(obj("label_1", bk, T=frame((0, ym + 12.93, zp), (-1, 0, 0), (0, 0, 1), (0, 1, 0))), "pack"); g = Geo()
+for y in (ym - 6.6, ym + 6.5): z = zp - 48; g.box((-17, y, z - .02), (13.2, 5.6, .3), "steel", .1); g.box((-17, y, z - .12), (12.2, 4.6, .3), "epoxy", .05); g.box((3, y, z - .02), (9.2, 3.4, .3), "steel", .14); g.box((3, y, z - .12), (8.4, 2.6, .3), "epoxy", .1); [g.cyl((14 + 3*i, y, z - .08), .55, .2, "white", 2, 20) for i in range(4)]
 reg(obj("ports", g.make("ports")), "pack"); g = Geo(); [g.tube([(-20 - 2.2*i, ym - 6.7, 18.0), (-27.2 - 1.2*i, ym - 6.7, 14.5), (-29.5, ym - 5 + 2*i, 24), (-29.9, ym - 3 + 2*i, 60)], .85, m) for i, m in enumerate(("w_red", "w_black"))]; reg(obj("packlead", g.make("packlead")), "loose")
 # ------------------------------------------------------------------ cords, knots, and rain left on the camera
-ZK = 217.5 + 250.
+ZK = 217.5 + UP + 250.
 for i, a in enumerate((45, 135, 225, 315)):
-    c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); x, y = 61*c, 61*s; kn = overhand((x, y, -4.4)); path = [(x + 1.4*c, y + 1.4*s, -13), (x + .8, y, -9.4), *kn[1:-1:2], (x, y, -1.2), (x, y, 6), (x + .15, y, 60), (x - .1, y + .1, 130), (x, y, 205), (x - .3*c, y - .3*s, 217), (x*.965, y*.965, 226), (x*.55, y*.55, ZK - 100), (x*.10, y*.10, ZK - 12), (c*1.3, s*1.3, ZK), (c*1.2, s*1.2, ZK + 24)]
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); x, y = 61*c, 61*s; kn = overhand((x, y, -4.4)); path = [(x + 1.4*c, y + 1.4*s, -13), (x + .8, y, -9.4), *kn[1:-1:2], (x, y, -1.2), (x, y, 6), (x + .15, y, 60), (x - .1, y + .1, 130), (x, y, 205 + UP), (x - .3*c, y - .3*s, 217 + UP), (x*.965, y*.965, 226 + UP), (x*.55, y*.55, ZK - 100), (x*.10, y*.10, ZK - 12), (c*1.3, s*1.3, ZK), (c*1.2, s*1.2, ZK + 24)]
     reg(obj(f"cord_{i}", braid(path, 1.18).make(f"cord_{i}")), "cord")
 co = [(3.5*math.cos(t), 3.5*math.sin(t), ZK - 7 + t*.36) for t in np.linspace(0, 2*math.pi*7, 100)]; reg(obj("knot", braid(co, 1.1).make("knot")), "cord"); reg(obj("rope", braid([(0, 0, ZK + 12), (0, 0, ZK + 60), (1, 0, ZK + 300), (0, 2, ZK + 900)], 2.3, pitch=16., step=1.2).make("rope")), "cord")
 def drops(name, n, where, grp):                                    # water beads: flattened, slightly irregular caps lying on a surface
@@ -142,13 +143,13 @@ def drops(name, n, where, grp):                                    # water beads
     for _ in range(n):
         p, nn = where(); r_ = min(1.7, .22 + R.expovariate(1/.38)); u = np.cross(nn, (.3, .5, .81)); u /= np.linalg.norm(u); hh = R.uniform(.42, .60)*r_; V, F = lathe_mesh([(r_*math.cos(t)**.9 + 1e-4, hh*math.sin(t)) for t in np.linspace(0, math.pi/2, 7)], 18); V[:, 0] *= R.uniform(.85, 1.2); g.add(V, F, "water", frame(p, u, np.cross(nn, u), nn))
     reg(obj(name, g.make(name)), grp)
-def on_tube(): a, z = R.uniform(0, 2*math.pi), 22 + 164*R.random()**1.2; d = np.array([math.cos(a), math.sin(a), 0]); return d*50.01 + [0, 0, z], d
+def on_tube(): a, z = R.uniform(0, 2*math.pi), 22 + (164 + UP)*R.random()**1.2; d = np.array([math.cos(a), math.sin(a), 0]); return d*50.01 + [0, 0, z], d
 def on_top():
     while True:
         a, r_ = R.uniform(0, 2*math.pi), 57*math.sqrt(R.random()); x, y = r_*math.cos(a), r_*math.sin(a)
         if (-31.5 < x < .5 and abs(y) < 16) or (3 < x < 32.5 and abs(y) < 15) or math.hypot(x, y - 31) < 8: continue
-        return np.array([x, y, 217.5]), np.array([0, 0, 1.])
-def on_side(): a = R.uniform(0, 2*math.pi); d = np.array([math.cos(a), math.sin(a), 0]); return d*59.0 + [0, 0, R.uniform(213, 215.6)], d
+        return np.array([x, y, 217.5 + UP]), np.array([0, 0, 1.])
+def on_side(): a = R.uniform(0, 2*math.pi); d = np.array([math.cos(a), math.sin(a), 0]); return d*59.0 + [0, 0, R.uniform(213, 215.6) + UP], d
 drops("rain_tube", 230, on_tube, "tube"); drops("rain_top", 420, on_top, "top"); drops("rain_side", 90, on_side, "top")
 # ------------------------------------------------------------------ light, camera, renderer
 cd = bpy.data.cameras.new("cam"); cd.sensor_fit = "VERTICAL"; cd.sensor_height = 20.25; cd.lens = 85; cd.clip_start = .02; cd.clip_end = 100; cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam; aim = lambda o, t: setattr(o, "rotation_euler", (Vector(t) - o.location).to_track_quat("-Z", "Y").to_euler())

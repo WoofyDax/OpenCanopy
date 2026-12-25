@@ -7,7 +7,7 @@ If log.csv is next to the photos (or one folder up) the picture is levelled with
 Use --width 5760 with both, so that nothing is lost.
 The JPEG carries 360 tags, so photo viewers open it as a panorama."""
 import argparse, csv, glob, os, numpy as np, cv2
-from rig import R, level_matrix, load, to_pixel
+from rig import R, fit_to, level_matrix, load, to_pixel
 TRY = (0.6, 0.8, 1.0, 1.4, 2.0, 3.0, 5.0, 12.0)
 def dirs(W, H): az = (np.arange(W) + .5)/W*2*np.pi - np.pi; el = np.pi/2 - (np.arange(H) + .5)/H*np.pi; A, E = np.meshgrid(-az, el); return np.stack([np.cos(E)*np.cos(A), np.cos(E)*np.sin(A), np.sin(E)], -1).astype(np.float32)
 def points(D, dist, rig):                                                                        # flat ground below the lenses, otherwise a wall at 'dist'; result in the trap's own axes, which lean with the stand
@@ -62,7 +62,7 @@ if __name__ == "__main__":
     if a.height: rig["mount_height_m"] = a.height
     for key, e in ev.items():
         when = (os.path.basename(os.path.dirname(key)), os.path.basename(key)[:6]); rig["up"] = up.get(when, up.get((when[0], when[1]), (0, 0, 1)))
-        pano, info = stitch([cv2.imread(e[i], cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION) if i in e else None for i in range(len(rig["cameras"]))], rig, a.width); save(key + "_360.jpg", pano); print(f"{key}_360.jpg  {len(e)} cameras, {info['seen']*100:.1f}% of the sphere")
+        imgs = [cv2.imread(e[i], cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION) if i in e else None for i in range(len(rig["cameras"]))]; h, w = next(i for i in imgs if i is not None).shape[:2]; pano, info = stitch(imgs, fit_to(rig, w, h), a.width); save(key + "_360.jpg", pano); print(f"{key}_360.jpg  {len(e)} cameras, {info['seen']*100:.1f}% of the sphere")
         if a.views:
             for n, az, el in [(f"view{i*60:03d}", i*60, -5) for i in range(6)] + [("viewup", 0, 89.9), ("viewdown", 0, -89.9)]: cv2.imwrite(f"{key}_{n}.jpg", flat(pano, az, el), [cv2.IMWRITE_JPEG_QUALITY, 92])
         if a.tiles:

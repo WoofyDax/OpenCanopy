@@ -4,11 +4,11 @@
 
 ![Block diagram](../images/block_diagram.svg)
 
-**There is no custom circuit board.** Wires are soldered straight to the numbered holes of the six camera boards. Two pieces of stripboard, cut from one $6 sheet, do the rest.
+**There is no custom circuit board.** Wires are soldered straight to the numbered holes of the six camera boards. Two pieces of stripboard, cut from one $12 sheet, do the rest.
 
 ## Wires on every camera board
 
-The pin number is printed next to each hole. Cut the 40-wire jumper ribbon in half: every wire then has one socket end for the plug and one bare end to solder.
+The pin number is printed next to each hole. Cut both 40-wire jumper ribbons in half: every wire then has one socket end for the plug and one bare end to solder. You need 91 of the 160 ends; the leftovers make the links on the stripboards.
 
 | Hole | Connection | Goes to |
 |---|---|---|

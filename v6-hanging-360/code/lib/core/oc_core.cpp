@@ -23,7 +23,7 @@ int parse_config(const char* p, Config& c) {
     if (!strcmp(k, "lens_height_m")) F(c.lens_height_m, 0.05f, 10); else if (!strcmp(k, "min_range_m")) F(c.min_range_m, 0.2f, 10); else if (!strcmp(k, "max_range_m")) F(c.max_range_m, 0.5f, 20);
     else if (!strcmp(k, "min_cells")) I(c.min_cells, 1, 500); else if (!strcmp(k, "burst")) I(c.burst, 1, 5); else if (!strcmp(k, "clip_seconds")) I(c.clip_seconds, 0, 8);
     else if (!strcmp(k, "cooldown_s")) I(c.cooldown_s, 0, 3600); else if (!strcmp(k, "max_events_per_hour")) I(c.max_events_per_hour, 1, 120); else if (!strcmp(k, "quiet_from")) I(c.quiet_from, -1, 23); else if (!strcmp(k, "quiet_to")) I(c.quiet_to, -1, 23);
-    else if (!strcmp(k, "lamps")) I(c.lamps, 0, 1); else if (!strcmp(k, "lamps_at_once")) I(c.lamps_at_once, 1, 2); else if (!strcmp(k, "accept_above")) I(c.accept_above, 0, 1); else if (!strcmp(k, "canopy")) I(c.canopy, 0, 1); else if (!strcmp(k, "steady")) I(c.steady, 0, 1); else if (!strcmp(k, "tilt_turn")) { I(c.tilt_turn, 0, 270); if (ok && c.tilt_turn % 90) { c.tilt_turn = 0; ok = false; } } else if (!strcmp(k, "check_min")) I(c.check_min, 1, 120); else if (!strcmp(k, "check_save")) I(c.check_save, 0, 2); else if (!strcmp(k, "keep_awake_s")) I(c.keep_awake_s, 0, 600); else if (!strcmp(k, "upside_down")) I(c.upside_down, 0, 1); else if (!strcmp(k, "keep_rejected")) I(c.keep_rejected, 0, 1); else if (!strcmp(k, "min_free_mb")) I(c.min_free_mb, 10, 10000);
+    else if (!strcmp(k, "lamps")) I(c.lamps, 0, 1); else if (!strcmp(k, "lamps_at_once")) I(c.lamps_at_once, 1, 2); else if (!strcmp(k, "accept_above")) I(c.accept_above, 0, 1); else if (!strcmp(k, "canopy")) I(c.canopy, 0, 1); else if (!strcmp(k, "steady")) I(c.steady, 0, 1); else if (!strcmp(k, "camera_flip")) I(c.camera_flip, 0, 1); else if (!strcmp(k, "tilt_turn")) { I(c.tilt_turn, 0, 270); if (ok && c.tilt_turn % 90) { c.tilt_turn = 0; ok = false; } } else if (!strcmp(k, "check_min")) I(c.check_min, 1, 120); else if (!strcmp(k, "check_save")) I(c.check_save, 0, 2); else if (!strcmp(k, "keep_awake_s")) I(c.keep_awake_s, 0, 600); else if (!strcmp(k, "upside_down")) I(c.upside_down, 0, 1); else if (!strcmp(k, "keep_rejected")) I(c.keep_rejected, 0, 1); else if (!strcmp(k, "min_free_mb")) I(c.min_free_mb, 10, 10000);
     else if (!strcmp(k, "site")) { size_t L = strlen(v); ok = L >= 1 && L < sizeof c.site; for (size_t i = 0; ok && i < L; ++i) if (!((v[i] >= 'A' && v[i] <= 'Z') || (v[i] >= 'a' && v[i] <= 'z') || (v[i] >= '0' && v[i] <= '9') || v[i] == '-' || v[i] == '_')) ok = false; if (ok) memcpy(c.site, v, L + 1); }
     else ok = false;
     if (!ok) ++bad;
@@ -49,11 +49,16 @@ int picture_turn(Vec u) { if (std::fabs(u.z) > 0.9f) return 1; if (std::fabs(u.y
 void exif_segment(uint8_t o[EXIF_LEN], int turn) { static const uint8_t T[EXIF_LEN] = {0xFF, 0xE1, 0, 34, 'E', 'x', 'i', 'f', 0, 0, 'I', 'I', 42, 0, 8, 0, 0, 0, 1, 0, 0x12, 0x01, 3, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0}; memcpy(o, T, EXIF_LEN); o[28] = turn; }
 
 // ---------------------------------------------------------------- range governor
-constexpr int WHITE = 247 * 16;
 static uint16_t cellA[GH][GW], cellB[GH][GW]; static uint8_t burnt[GH][GW];   // burnt: bit 0 = frame, bit 1 = background has burnt-out pixels here
                 // 4 x 4 pixel sums of the frame and of the background
 float sine_of_elevation(float px, float py, Vec u) { float x = px - TW / 2, y = TH / 2 - py, r = std::sqrt(x * x + y * y), a = r / FOCAL, k = r > 1e-3f ? std::sin(a) / r : 1 / FOCAL; return k * (x * u.x + y * u.y) + std::cos(a) * u.z; }
 float ground_range(float s, float h) { return s > -0.004f ? -1.0f : h * std::sqrt(s < -1 ? 0 : 1 - s * s) / -s; }
+void fit_picture(const uint8_t* in, int w, int h, uint8_t* out) {
+  for (int y = 0; y < TH; ++y) {
+    int v = (int)(((2 * y + 1) * (int64_t)h * 128) / TH) - 128, j = v < 0 ? 0 : v >> 8, t = v < 0 ? 0 : v & 255; if (j > h - 2) { j = h - 2; t = 256; } const uint8_t *a = in + j * w, *b = a + w;
+    for (int x = 0; x < TW; ++x) { int u = (int)(((2 * x + 1) * (int64_t)w * 128) / TW) - 128, i = u < 0 ? 0 : u >> 8, s = u < 0 ? 0 : u & 255; if (i > w - 2) { i = w - 2; s = 256; } *out++ = ((a[i] * (256 - s) + a[i + 1] * s) * (256 - t) + (b[i] * (256 - s) + b[i + 1] * s) * t + 32768) >> 16; }
+  }
+}
 const char* verdict_name(Verdict v) { static const char* n[] = {"OK", "NO_MOTION", "TOO_FAR", "TOO_NEAR", "VIEW_CHANGED", "ABOVE"}; return n[(int)v]; }
 
 static void cells(const uint8_t* fr, const uint8_t* bg) {
@@ -209,7 +214,9 @@ bool EventGate::allow(uint32_t now, int hour, const Config& c) {
 }
 
 // ---------------------------------------------------------------- names, log, video container
-bool valid(const Clock& k) { static const int D[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}; if (k.y < 2025 || k.y > 2099 || k.mo < 1 || k.mo > 12 || k.h < 0 || k.h > 23 || k.mi < 0 || k.mi > 59 || k.s < 0 || k.s > 59) return false; int d = D[k.mo - 1] + (k.mo == 2 && k.y % 4 == 0); return k.d >= 1 && k.d <= d; }
+static int month_days(int y, int m) { static const int D[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}; return D[m - 1] + (m == 2 && y % 4 == 0); }
+Clock later(Clock k, uint32_t n) { n += k.h * 3600 + k.mi * 60 + k.s; k.h = n / 3600 % 24; k.mi = n / 60 % 60; k.s = n % 60; for (n /= 86400; n; --n) if (++k.d > month_days(k.y, k.mo)) { k.d = 1; if (++k.mo > 12) { k.mo = 1; ++k.y; } } return k; }
+bool valid(const Clock& k) { if (k.y < 2025 || k.y > 2099 || k.mo < 1 || k.mo > 12 || k.h < 0 || k.h > 23 || k.mi < 0 || k.mi > 59 || k.s < 0 || k.s > 59) return false; return k.d >= 1 && k.d <= month_days(k.y, k.mo); }
 bool parse_clock(const char* s, Clock& k) { Clock c{}; if (sscanf(s, "%d-%d-%d %d:%d:%d", &c.y, &c.mo, &c.d, &c.h, &c.mi, &c.s) != 6 || !valid(c)) return false; k = c; return true; }
 int image_path(char* o, size_t n, const char* site, const Clock& k, int cam, int b, bool ok) { return snprintf(o, n, "/%s/%04d%02d%02d/%02d%02d%02d_B%d_%c_C%d.jpg", site, k.y, k.mo, k.d, k.h, k.mi, k.s, b, ok ? 'A' : 'R', cam + 1); }
 int log_line(char* o, size_t n, const Clock& k, const char* src, uint16_t m, int cam, const Reading& r, int files, uint32_t f, uint32_t cy, float t, Vec u, float sway) { return snprintf(o, n, "%04d-%02d-%02d,%02d:%02d:%02d,%s,%u,C%d,%s,%.2f,%d,%.1f,%d,%lu,%lu,%.1f,%.3f,%.3f,%.3f,%.1f\n", k.y, k.mo, k.d, k.h, k.mi, k.s, src, m, cam + 1, verdict_name(r.verdict), r.range_m, r.cells, r.sharp, files, (unsigned long)f, (unsigned long)cy, t, u.x, u.y, u.z, sway); }

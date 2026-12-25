@@ -123,6 +123,7 @@ cd code && pio run                  # builds the firmware
 - **The camera.** Sellers call it "850 nm night vision". I found nobody who tested one independently.
 - **The power bank.** The trick that keeps it awake has to be tried on the exact model.
 - **Board 1.** If one of the others dies, the rest carry on. If board 1 dies, nothing is saved.
+- **The camera is hard to buy.** On 24 December 2026 its night version cost $45 each, not $9. Version 6 uses a camera that is easier to get.
 - **A known fault.** A motion signal that arrives during the short pulse that keeps the power bank awake (0.4 s in every 15) can be missed. Found later with the simulator of [version 6](../v6-hanging-360/), where it is fixed.
 - An animal closer than about 0.6 m right on a seam can look doubled in the joined picture.
 - The range check was only tried on drawn scenes with flat ground.

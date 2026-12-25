@@ -1,7 +1,7 @@
 """Proof that calibration and stitching work, on a made-up scene where the truth is known.
 A simulated camera is built badly on purpose (lenses crooked, off centre, wrong focal length, 0.7 mm out of place), it photographs a clearing with trees, and the tools have to recover it."""
 import json, multiprocessing, sys, os, numpy as np, cv2, calibrate as cal, stitch as st
-from rig import R, load, to_pixel, to_ray, basis
+from rig import fit_to, R, load, to_pixel, to_ray, basis
 rng = np.random.default_rng(5); NZ = rng.random((8, 256, 256)).astype(np.float32)
 def noise(u, v, k, s): u, v = u*s, v*s; i, j = np.floor(u).astype(int), np.floor(v).astype(int); a, b = u - i, v - j; a, b = a*a*(3 - 2*a), b*b*(3 - 2*b); T = NZ[k]; g = lambda p, q: T[p & 255, q & 255]; return (g(i, j)*(1-a) + g(i+1, j)*a)*(1-b) + (g(i, j+1)*(1-a) + g(i+1, j+1)*a)*b
 def tex(u, v, k): return sum(noise(u, v, (k + n) % 8, s)*w for n, (s, w) in enumerate(((1.7, .28), (5, .26), (15, .24), (41, .22))))
@@ -40,10 +40,10 @@ def seam_error(rig, truth, d):                                                  
         for j in range(i): m = ok[i] & ok[j]; e.append(np.degrees(np.arccos(np.clip((ray[i][m]*ray[j][m]).sum(-1), -1, 1))))
     e = np.concatenate(e); return float(np.sqrt((e**2).mean())), float(np.percentile(e, 95))
 def one_unit(seed):                                                                              # build one crooked camera, photograph four scenes, calibrate, compare with the truth
-    global rng; rng = np.random.default_rng(100 + seed); rig = load(); w, h = rig["width"], rig["height"]; truth = crooked(rig, seed); sets = [[cv2.cvtColor(photo(Scene(seed*10 + k, h=1.2 + .05*np.cos(seed*7 + k*2), far=(45, 45, 8, 8)[k]), c, w, h)[0], cv2.COLOR_BGR2GRAY) for c in truth["cameras"]] for k in range(4)]
+    global rng; rng = np.random.default_rng(100 + seed); rig = fit_to(load(), 1600, 1200); w, h = rig["width"], rig["height"]; truth = crooked(rig, seed); sets = [[cv2.cvtColor(photo(Scene(seed*10 + k, h=1.2 + .05*np.cos(seed*7 + k*2), far=(45, 45, 8, 8)[k]), c, w, h)[0], cv2.COLOR_BGR2GRAY) for c in truth["cameras"]] for k in range(4)]
     got = cal.calibrate(sets, rig, log=lambda *a: None); b, a_ = seam_error(rig, truth, 3), seam_error(got, truth, 3); r = dict(seed=seed, before_rms=b[0], before_p95=b[1], after_rms=a_[0], after_p95=a_[1], points=got["calibration"]["points"], fit_px=got["calibration"]["rms_px"]); print({k: round(v, 3) for k, v in r.items()}, flush=True); return dict(r, got=got, truth=truth)
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else "test_output"; os.makedirs(out, exist_ok=True); rig = load(); w, h = rig["width"], rig["height"]; res = []
+    out = next((a for a in sys.argv[1:] if not a.startswith("-")), os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_output")); os.makedirs(out, exist_ok=True); rig = fit_to(load(), 1600, 1200); w, h = rig["width"], rig["height"]; res = []
     if "--picture-only" not in sys.argv:
         with multiprocessing.Pool(3) as pool: res = pool.map(one_unit, range(1, 4 if "--quick" in sys.argv else 7), chunksize=1)
         for r in res: got, truth = r.pop("got"), r.pop("truth"); [json.dump(got, open(out + "/rig.json", "w"), indent=1), json.dump(truth, open(out + "/truth.json", "w"), indent=1)] if r["seed"] == 1 else None

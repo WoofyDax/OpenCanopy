@@ -8,6 +8,7 @@ arrow = np.zeros((120, 160, 3), np.uint8); arrow[:, 80:] = (0, 0, 255); arrow[:6
 exe = "test/out/test_core" + (".exe" if os.name == "nt" else "")
 subprocess.run([sys.executable, "-m", "ziglang", "c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Ilib/core", "test/test_core.cpp", "lib/core/oc_core.cpp", "lib/core/oc_link.cpp", "-o", exe], check=True)
 run = subprocess.run([os.path.abspath(exe), "test/out/sim.csv", "test/out"] + sys.argv[1:], capture_output=True, text=True); print(run.stdout, end=""); rc = run.returncode; open("test/out/result.txt", "w").write("{:,} of {:,}".format(*(lambda a, b: (a, a + b))(*map(int, re.search(r"(\d+) checks passed, (\d+) failed", run.stdout).groups()))))
+fz = "test/out/fuzz" + (".exe" if os.name == "nt" else ""); subprocess.run([sys.executable, "-m", "ziglang", "c++", "-std=c++17", "-O1", "-fsanitize=undefined", "-fno-sanitize-recover=all", "-Ilib/core", "test/fuzz.cpp", "lib/core/oc_core.cpp", "lib/core/oc_link.cpp", "-o", fz], check=True); rc |= subprocess.run([os.path.abspath(fz)]).returncode      # damaged packets, nonsense settings, extreme pictures: must neither crash nor leave the allowed range
 c = cv2.VideoCapture("test/out/out.avi"); n = 0
 while c.read()[0]: n += 1
 ok = c.isOpened() and n == 8 and (c.get(3), c.get(4)) == (1280, 720); print("video file opens in OpenCV and all 8 frames decode:", ok); 

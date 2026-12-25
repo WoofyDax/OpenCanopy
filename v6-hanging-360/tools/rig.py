@@ -52,6 +52,11 @@ def level_matrix(up):
     if c < -.9999: return np.diag([1., -1., -1.])
     v = np.array([-u[1], u[0], 0.0]); K = np.array([[0, 0, v[1]], [0, 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K + K @ K/(1 + c)
 def load(path=None): return json.load(open(path)) if path else json.loads(json.dumps(NOMINAL))
+def fit_to(rig, w, h):
+    """The same rig for pictures of another size (OV2640: 1600 x 1200, OV5640: 2048 x 1536)."""
+    if (w, h) == (rig["width"], rig["height"]): return rig
+    assert abs(w/h - rig["width"]/rig["height"]) < .01, "these pictures have a different shape"; s = w/rig["width"]
+    return dict(rig, width=w, height=h, cameras=[dict(c, f=c["f"]*s, cx=(c["cx"] + .5)*s - .5, cy=(c["cy"] + .5)*s - .5) for c in rig["cameras"]])
 
 def nominal():                                                                                  # starting values straight from the CAD model
     import os; d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cad", "dims.json"))); cams = []

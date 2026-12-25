@@ -12,8 +12,8 @@ This is the current design.
 - Each camera has its own infrared lamp, so it works with no light at all
 - The software undoes twist and swing when the wind moves the camera, and judges how far away the animal is
 - **No custom circuit board.** Ready-made camera boards, wires and two pieces of stripboard
-- About $270 in parts for the first one, $241 for later ones, $204 at the lowest prices I found
-- Battery life works out at about 29 hours on a $9 power bank
+- About $270 in parts for the first one and $235 for later ones, with a [link for every part](v6-hanging-360/parts_list.csv)
+- Battery life works out at about 27 hours on an $8 power bank
 
 It's finished in CAD, and the real firmware runs on six simulated boards. **It hasn't been built yet.** The pictures are renderings of the CAD in front of a real forest panorama, not photos.
 
@@ -54,7 +54,7 @@ Three wide-angle cameras, a Raspberry Pi 4, battery and motion sensors inside on
 |---|---|---|---|---|---|---|
 | | <img src="v1-pir-bracket/images/step3_assembled.png" width="240"> | <img src="v2-asm20/images/step2_assembled.png" width="240"> | <img src="v3-compact-360/images/step8.png" width="240"> | <img src="v4-esp32-360/images/hero.png" width="200"> | <img src="v5-lowcost-360/images/hero.png" width="200"> | <img src="v6-hanging-360/images/hero.jpg" width="200"> |
 | What | 3-way PIR sensor bracket | ASM20 3-camera holder | enclosed 360° camera, everything inside | six fixed cameras on one ESP32, each with its own night light | five small camera boards that work as one, with one looking up | six small camera boards in a hanging tube, seeing every direction |
-| Camera | Ricoh Theta | 3 × IMX219-160 IR-CUT with IR flash | 3 × IMX219-160 IR-CUT with a separate IR light strip | 6 × Arducam Mega NoIR, no infrared filter | 5 × OV5640 160° night version | 6 × OV5640 160° night version |
+| Camera | Ricoh Theta | 3 × IMX219-160 IR-CUT with IR flash | 3 × IMX219-160 IR-CUT with a separate IR light strip | 6 × Arducam Mega NoIR, no infrared filter | 5 × OV5640 160° night version | 6 × OV2640 160° night version |
 | Computer | Raspberry Pi, placed anywhere | Raspberry Pi + camera adapter | Raspberry Pi 4 + camera adapter, inside | ESP32-S3 on a round carrier board | 5 × ESP32-S3 camera boards on one ribbon | 6 × ESP32-S3 camera boards, wired by hand |
 | Printed parts | 1 | 1 | 3 | 7 | 5 | 6 |
 

@@ -24,8 +24,8 @@ Cheap lenses are glued in by hand. A lens that sits a tenth of a millimetre off-
 
 The side cameras also look through the wall of the clear tube, and a curved wall bends light like a weak lens: by almost nothing in the middle of the picture and by up to 4 degrees at its edge. That part does not have to be guessed. The program works it out from the size of the tube.
 
-I tested it on 6 simulated cameras that were built crooked on purpose. Before calibration the pictures missed each other by 8.2 degrees at the seams. Afterwards the worst one missed by 0.23 degrees. A second test photographs a forest built in 3D through the real shape of the tube, with every light ray bent by Blender instead of by my own formula: the joined picture is within 0.1 degrees of the true one for half of it, and within 0.5 degrees for 95 % of it. **No real lens has been calibrated yet.**
+I tested it on 6 simulated cameras that were built crooked on purpose. Before calibration the pictures missed each other by 8.8 degrees at the seams. Afterwards the worst one missed by 0.23 degrees. A second test photographs a forest built in 3D through the real shape of the tube, with every light ray bent by Blender instead of by my own formula: the joined picture is within 0.1 degrees of the true one for half of it, and within 0.5 degrees for 95 % of it. **No real lens has been calibrated yet.**
 
 ## What it cannot fix
 
-The lenses sit 65 to 158 mm apart, so something very close looks different from each one, like closing one eye and then the other. The program looks for the distance that makes both pictures agree at each seam, which hides most of it. An animal nearer than about 0.6 m right on a seam can still look doubled. The six original photos are always kept.
+The lenses sit 65 to 163 mm apart, so something very close looks different from each one, like closing one eye and then the other. The program looks for the distance that makes both pictures agree at each seam, which hides most of it. An animal nearer than about 0.6 m right on a seam can still look doubled. The six original photos are always kept.

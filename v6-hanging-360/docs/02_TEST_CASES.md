@@ -10,9 +10,9 @@ Write results in [test_results.csv](test_results.csv).
 
 - **Covers:** R-01, R-22, R-28
 - **You need:** PC
-- **Do:** Run cad/build.py
-- **Passes if:** No overlaps; every direction from 1 m outward seen by a lens; drum, battery and door go in and out; prints fit the bed
-- **Status:** PASS (computer). 109 bodies, 0 overlaps, 200,000 directions tried at five distances, see cad/fit_report.txt
+- **Do:** Run cad/build.py and cad/tolerance.py
+- **Passes if:** No overlaps; every direction from 1 m outward seen by a lens; drum, battery and door go in and out; prints fit the bed; at least 99 % of randomly off-size parts still go together
+- **Status:** PASS (computer). 109 bodies, 0 overlaps, 200,000 directions tried at five distances (cad/fit_report.txt); 200,000 cameras with random part sizes and 40 with crooked lenses (cad/tolerance_report.txt)
 
 ### TC-02: Wiring checks
 
@@ -28,7 +28,7 @@ Write results in [test_results.csv](test_results.csv).
 - **You need:** PC
 - **Do:** Run code/test/run_tests.py
 - **Passes if:** All checks pass; 60 pictures arrive intact over a wire with errors; test video decodes
-- **Status:** PASS (computer). 12,229 of 12,229 checks, 60 of 60 pictures, 8 of 8 video frames
+- **Status:** PASS (computer). 12,236 of 12,236 checks, 60 of 60 pictures, 8 of 8 video frames
 
 ### TC-04: Governor, sway and stitching simulation
 
@@ -36,7 +36,7 @@ Write results in [test_results.csv](test_results.csv).
 - **You need:** PC
 - **Do:** 4,000 random scenes, half of them in wind; six simulated cameras built crooked, then calibrated; a 3D forest seen through the tube
 - **Passes if:** At least 80 % accepted from 1 to 4 m; at least 95 % of far and empty scenes rejected; seams within 0.5 degrees
-- **Status:** PASS (computer). 90 % accepted from 1 to 4 m, 100 % of far and 100 % of empty scenes rejected; with wind 99 % of empty scenes still rejected (6 % without the correction); seams 8.2 degrees off as built, 0.23 after calibration (worst of 6)
+- **Status:** PASS (computer). 90 % accepted from 1 to 4 m, 100 % of far and 100 % of empty scenes rejected; with wind 99 % of empty scenes still rejected (6 % without the correction); seams 8.8 degrees off as built, 0.23 after calibration (worst of 6)
 
 ### TC-05: Six virtual boards, then one real one
 
@@ -44,7 +44,7 @@ Write results in [test_results.csv](test_results.csv).
 - **You need:** PC; 1 camera board, USB cable
 - **Do:** Run the real program on six simulated boards (code/test/sim); then flash a bare board and watch the serial log
 - **Passes if:** All scenarios pass; boot line printed; missing parts reported, no crash loop in 10 min
-- **Status:** PARTLY RUN. 44 of 44 simulator checks pass; compiles, 524 kB. Never run on a board
+- **Status:** PARTLY RUN. 59 of 59 simulator checks pass; compiles, 526 kB. Never run on a board
 
 ### TC-06: Fit coupons, then weigh
 
@@ -58,8 +58,8 @@ Write results in [test_results.csv](test_results.csv).
 
 - **Covers:** R-02, R-03
 - **You need:** 1 camera, 1 board
-- **Do:** Take 20 photos at 2048 x 1536; point a TV remote at the lens; measure the real width of view against a wall
-- **Passes if:** 20 good files; the remote's infrared light visible; at least 104 degrees wide
+- **Do:** Take 20 photos; point a TV remote at the lens; hold the camera with its ribbon pointing down and see whether the photo is upright; measure the real width of view against a wall
+- **Passes if:** 20 good files; the remote's infrared light visible; upright, or camera_flip=1 set; at least 116 degrees wide (between 104 and 116 a small gap may remain)
 - **Status:** NOT RUN
 
 ### TC-08: Lamp board
@@ -107,7 +107,7 @@ Write results in [test_results.csv](test_results.csv).
 - **Covers:** R-01, R-04
 - **You need:** The finished camera, outdoors, trees beyond 30 m
 - **Do:** Two spots, 4 sets; run tools/calibrate.py and tools/stitch.py; measure a pole at 3 m that crosses each seam
-- **Passes if:** Pole broken by less than 0.5 degrees (8 pixels); all marks at 0.5 m seen
+- **Passes if:** Pole broken by less than 0.5 degrees (6 pixels); all marks at 0.5 m seen
 - **Status:** NOT RUN
 
 ### TC-14: Trigger speed
@@ -154,8 +154,8 @@ Write results in [test_results.csv](test_results.csv).
 
 - **Covers:** R-13, R-16
 - **You need:** Spare cards
-- **Do:** Pull the battery during writing 20 times; run at the event limit for 1 h
-- **Passes if:** Card always readable; at most the file being written is lost; under 0.5 GB per hour
+- **Do:** Pull the battery during writing 20 times; swap the card 5 times with the power on, and once switch on without a card and put it in later; run at the event limit for 1 h
+- **Passes if:** Card always readable; at most the file being written is lost; the new card is found by itself within 20 s; under 0.5 GB per hour
 - **Status:** NOT RUN
 
 ### TC-20: Power profile

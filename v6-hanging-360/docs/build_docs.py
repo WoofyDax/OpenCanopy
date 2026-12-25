@@ -19,28 +19,29 @@ w("03_PARTS_CHECK.md", "# What was checked about each part\n\n" + BACK + "A part
 
 | What | Why it matters | Settled by |
 |---|---|---|
-| Does the "850 nm" OV5640 camera really see infrared? | everything at night depends on it. The seller says so; I found no independent test | TC-07 and TC-17, one camera |
-| How wide is a "160 degree" lens really? | the pictures still meet everywhere down to about 130 degrees corner to corner, which is 104 degrees across | TC-07, one camera and a wall |
+| Does the "850 nm" camera really see infrared? | everything at night depends on it. Several sellers list this version, but I found no independent test | TC-07 and TC-17, one camera |
+| How wide is a "160 degree" lens really? | the pictures still meet everywhere if the lenses reach 145 degrees corner to corner, which is 116 degrees across, even when they sit up to 4 degrees crooked | TC-07, one camera and a wall |
 | Does your power bank stay on? | if it switches off, the camera is dead until somebody presses its button | TC-15, 72 hours on a shelf |
 | Exact size and roundness of the tube | it sits in a printed groove at both ends | coupon 1 |
 | Exact size of the camera board that arrives | makers differ by a millimetre or so | coupon 4 |
-| Lamp current and size | sets the peak load and the pocket in the drum | TC-08 and coupon 2 |
+| Which way up the camera delivers its pictures | the distance estimate needs to know where the ground is. One line in config.txt turns it round | TC-07, one camera |
+| Lamp current | sets the peak load | TC-08 |
 | Does lamp light creep along the tube wall into a lens? | it would fog the night pictures. A black ring with foam sits between them | TC-18 |
 | Shipping and import duty | several parts come from China; neither is in the total | the order page |
 
 ## Buying the right camera
 
-Listings mix two versions of the same module. **650 nm** is the normal one with an infrared-blocking filter and is blind at night. You want the one marked **850 nm** or **night vision**. Buyers have been sent the wrong one before, so test the first with a TV remote: point the remote at the lens and press a button. A bright dot in the picture means it sees infrared.
+Listings mix several versions of the same module under one price. Pick the option **75MM-160 850nm**: 75 mm ribbon, 160 degrees, night version. The **650 nm** one has an infrared-blocking filter and is blind at night, and the 21 mm ribbon is too short. The price shown first is usually for the cheapest option. Buyers have been sent the wrong one before, so test the first with a TV remote: point the remote at the lens and press a button. A bright dot in the picture means it sees infrared.
 """)
 
 CON = list(csv.DictReader(open(os.path.join(R, "wiring", "connections.csv"), encoding="utf-8")))
 w("04_WIRING.md", "# Wiring\n\n" + BACK + """![Block diagram](../images/block_diagram.svg)
 
-**There is no custom circuit board.** Wires are soldered straight to the numbered holes of the six camera boards. Two pieces of stripboard, cut from one $6 sheet, do the rest.
+**There is no custom circuit board.** Wires are soldered straight to the numbered holes of the six camera boards. Two pieces of stripboard, cut from one $12 sheet, do the rest.
 
 ## Wires on every camera board
 
-The pin number is printed next to each hole. Cut the 40-wire jumper ribbon in half: every wire then has one socket end for the plug and one bare end to solder.
+The pin number is printed next to each hole. Cut both 40-wire jumper ribbons in half: every wire then has one socket end for the plug and one bare end to solder. You need 91 of the 160 ends; the leftovers make the links on the stripboards.
 
 """ + tab(["Hole", "Connection", "Goes to"], [[c["Pin or hole"], c["Connection"].replace("1", "") if c["Connection"].startswith("GATE") else c["Connection"], c["To"]] for c in CON if c["From"] == "Camera board 1"]) + """
 Boards 5 and 6 have one motion sensor each, so they use no wire on pin 14.
@@ -104,7 +105,7 @@ Print this page and keep it in the case.
 | Light at start-up | Meaning |
 |---|---|
 | green, 6 times | everything works |
-| red | no card |
+| red | no card. Put one in: it starts by itself within 20 seconds |
 | blue | clock is not set |
 | amber | two or more cameras missing. The others still record |
 

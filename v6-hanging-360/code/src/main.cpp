@@ -17,6 +17,7 @@
 #include "oc_link.h"
 #include "pins.h"
 using namespace oc;
+SET_LOOP_TASK_STACK_SIZE(12 * 1024);                                                                       // the deepest path needs about 5 kB, the usual 8 kB would leave little for the card library
 
 constexpr uint32_t ARENA = 4600 * 1024, INBOX = 1024 * 1024, CHUNK = 16384; constexpr int MAX_BLOBS = 80;
 static int me = 0; static Config cfg; static JPEGDEC jpg; static uint8_t *arena, *bg, *thumb, *scratch, *inbox, *chunk;
@@ -39,7 +40,8 @@ static uint8_t sensors() { uint8_t s = digitalRead(PIN_MOTION_A) | digitalRead(P
 // ------------------------------------------------------------ the two talk wires
 static Parser parser; static uint8_t txb[MAX_PAYLOAD + OVERHEAD], seqNo = 0;
 static void linkBegin() {
-  Serial1.setRxBufferSize(32768); Serial1.begin(4000000, SERIAL_8N1, lead() ? PIN_BUS_B : PIN_BUS_A, lead() ? PIN_BUS_A : -1); if (!lead()) pinMode(PIN_BUS_B, INPUT_PULLUP);
+  Serial1.setRxBufferSize(32768); Serial1.begin(4000000, SERIAL_8N1, lead() ? PIN_BUS_B : PIN_BUS_A, lead() ? PIN_BUS_A : -1); Serial1.setRxFIFOFull(48);      // empty the chip's 128-byte buffer early: at 2.5 us a byte the usual 120 leaves only 20 us before bytes are lost
+  if (!lead()) pinMode(PIN_BUS_B, INPUT_PULLUP);
 }
 static void say(uint8_t dst, uint8_t type, const void* d = nullptr, uint16_t n = 0) { Serial1.write(txb, pack(txb, dst, type, seqNo, d, n)); }
 static void voice(bool on) {                                                                                // the other boards let go of the answer wire when they are not speaking
@@ -55,10 +57,15 @@ static bool ask(uint8_t dst, uint8_t type, const void* d, uint16_t n, uint8_t re
 }
 
 // ------------------------------------------------------------ taking and judging pictures (every board)
+static uint8_t* into; static int smallW, smallH;
 static int drawThumb(JPEGDRAW* d) {
-  for (int y = 0; y < d->iHeight; ++y) { int Y = d->y + y; if (Y >= TH) break; for (int x = 0; x < d->iWidthUsed; ++x) if (d->x + x < TW) thumb[Y * TW + d->x + x] = ((uint8_t*)d->pPixels)[y * d->iWidth + x]; } return 1;
+  for (int y = 0; y < d->iHeight; ++y) { int Y = d->y + y; if (Y >= smallH) break; for (int x = 0; x < d->iWidthUsed; ++x) if (d->x + x < smallW) into[Y * smallW + d->x + x] = ((uint8_t*)d->pPixels)[y * d->iWidth + x]; } return 1;
 }
-static bool makeThumb(const Blob& b) { if (!jpg.openRAM(arena + b.at, b.n, drawThumb)) return false; jpg.setPixelType(EIGHT_BIT_GRAYSCALE); bool ok = jpg.decode(0, 0, JPEG_SCALE_QUARTER); jpg.close(); return ok; }
+static bool makeThumb(uint8_t* p, uint32_t n) {                                                              // a quarter-size grey copy; the smaller camera's is stretched to the same 512 x 384
+  if (!jpg.openRAM(p, n, drawThumb)) return false; smallW = jpg.getWidth() / 4; smallH = jpg.getHeight() / 4; bool fits = smallW == TW && smallH == TH, ok = smallW > 1 && smallH > 1 && smallW * smallH <= (int)SCRATCH;
+  into = fits ? thumb : scratch; jpg.setPixelType(EIGHT_BIT_GRAYSCALE); ok = ok && jpg.decode(0, 0, JPEG_SCALE_QUARTER); jpg.close(); if (ok && !fits) fit_picture(scratch, smallW, smallH, thumb); return ok;
+}
+static int brightness() { uint32_t s = 0, n = 0; for (int i = 0; i < TW * TH; i += 7, ++n) s += thumb[i]; return s / n; }
 static bool keep(camera_fb_t* f) {
   if (!f) return false; bool ok = blobs < MAX_BLOBS && used + f->len <= ARENA; if (ok) { memcpy(arena + used, f->buf, f->len); blob[blobs++] = {used, (uint32_t)f->len}; used += f->len; } esp_camera_fb_return(f); return ok;
 }
@@ -67,8 +74,8 @@ static void lamp(bool on) { digitalWrite(PIN_LAMP, on && cfg.lamps); }
 static void capture(const Go& g, int64_t t0) {
   if (g.clear) { blobs = 0; used = 0; clipMs = 0; } g.night ? cam_night(nightGain) : cam_day();
   for (int s = 0; s < g.sets; ++s) for (int p = 0; p < g.phases; ++p) if (g.phase[p] >> me & 1) {
-    int64_t on = t0 + (s * g.phases + p) * g.phase_ms * 1000LL; waitUntil(on); if (g.night) lamp(true);
-    keep(cam_frame_after(on + (g.night ? 57000 : 0), g.phase_ms + 500)); lamp(false); esp_task_wdt_reset();       // at night the frame must start after the lamp has been on for one full exposure
+    int64_t on = t0 + (s * g.phases + p) * g.phase_ms * 1000LL; waitUntil(on); if (g.night) { lamp(true); on = esp_timer_get_time() + cam_night_us(); }
+    camera_fb_t* f = cam_frame_after(on, g.phase_ms + 500); if (!f) cam_fit(0); keep(f); lamp(false); esp_task_wdt_reset();       // at night the frame must start after the lamp has been on for one full exposure
   }
   if (g.clip_s && g.clip_cam == me && cam_small(true)) {
     if (g.night) lamp(true); uint32_t t = millis(), first = 0; int64_t next = esp_timer_get_time() + 300000;
@@ -79,15 +86,19 @@ static void capture(const Go& g, int64_t t0) {
 }
 static Result judge(bool night, bool check, Vec now_up) {
   Result r{}; Reading q{Verdict::OK, -1, 0, 0, 0, 0, 0, 0}; r.blobs = blobs; for (int i = 0; i < blobs; ++i) r.size[i] = blob[i].n;
-  if (!blobs || !makeThumb(blob[0])) q.verdict = Verdict::NO_MOTION;
+  if (!blobs || !makeThumb(arena + blob[0].at, blob[0].n)) q.verdict = Verdict::NO_MOTION;
   else {
     thumbNight = night; if (haveBg && bgNight == night) { float t[3]; q = govern_steady(thumb, bg, camera_up(me, now_up), cfg, scratch, t); r.sway = sqrtf(t[0] * t[0] + t[1] * t[1] + t[2] * t[2]); } else if (check) q.verdict = Verdict::NO_MOTION;      // no matching background yet: keep a real trigger, ignore a routine check (dusk and dawn)
-    if (night) { uint32_t s = 0, n = 0; for (int i = 0; i < TW * TH; i += 7, ++n) s += thumb[i]; nightGain = next_gain(nightGain, s / n); }
+    if (night) nightGain = next_gain(nightGain, brightness());
   }
   r.verdict = (uint8_t)q.verdict; r.range_m = q.range_m; r.sharp = q.sharp; r.cells = q.cells; r.clip_ms = clipMs; return r;
 }
 static void useAsBackground() { if (blobs) { memcpy(bg, thumb, TW * TH); haveBg = true; bgNight = thumbNight; } }
-static void lookAtLight() { cam_day(); int64_t t = esp_timer_get_time(); if (camera_fb_t* f = cam_frame_after(t + 700000, 1500)) esp_camera_fb_return(f); isDark = cam_dark(); }
+static void lookAtLight() {                                                                                 // is it dark, and do photos of this view fit the buffer?
+  cam_wake(); cam_day(); int mean = -1; int64_t t = esp_timer_get_time() + 700000;                          // after an event the camera is already in standby
+  for (int i = 0; i < 4; ++i) { camera_fb_t* f = cam_frame_after(t, 1500); bool fits = cam_fit(f ? f->len : 0); if (f) { if ((fits || i == 3) && makeThumb(f->buf, f->len)) mean = brightness(); esp_camera_fb_return(f); } esp_task_wdt_reset(); if (fits) break; t = esp_timer_get_time() + 250000; }
+  if (mean >= 0) isDark = cam_dark(mean); if (isDark) cam_night(nightGain);                                                // the next photo needs the lamp: have the settings ready before the camera goes to sleep
+}
 static void pullTrigger(uint32_t ms) { digitalWrite(PIN_TRIG, LOW); delay(ms); digitalWrite(PIN_TRIG, HIGH); }  // open drain: HIGH only lets go
 enum Wake { BY_TIMER, BY_MOTION, BY_WIRE };
 static Wake nap(uint32_t ms) {
@@ -109,8 +120,9 @@ static void serve(uint32_t patience) {
     const Packet& p = parser.packet(); int64_t now = esp_timer_get_time(); t = millis(); patience = 4000; if (p.dst != me && p.dst != ALL) continue;      // any talk on the wire means the event is still going on
     seqNo = p.seq;
     if (p.type == POLL) { polled = true; Status s{(uint8_t)me, motion, flags()}; answer(STATE, &s, sizeof s); }
-    else if (p.type == SETUP && p.len == sizeof(Config)) { memcpy(&cfg, p.data, sizeof cfg); haveSetup = true; }
-    else if (p.type == GO && p.len == sizeof(Go)) { memcpy(&go, p.data, sizeof go); checking = go.check; capture(go, now); res = judge(go.night, go.check, go.up); t = millis(); }
+    else if (p.type == SETUP && p.len == sizeof(Config)) { memcpy(&cfg, p.data, sizeof cfg); haveSetup = true; cam_flip(cfg.camera_flip); }
+    else if (p.type == GO && p.len == sizeof(Go)) { memcpy(&go, p.data, sizeof go); delay(1); drain(); parser = Parser(); checking = go.check;      // the order comes twice, in case one is damaged on the way: drop the copy
+      capture(go, now); res = judge(go.night, go.check, go.up); t = millis(); }
     else if (p.type == ASK) answer(RESULT, &res, offsetof(Result, size) + 4 * res.blobs);
     else if (p.type == DATA_REQ && p.len == sizeof(Want)) {
       Want w; memcpy(&w, p.data, sizeof w); if (w.blob >= blobs || w.offset + w.length > blob[w.blob].n) continue; voice(true);
@@ -142,7 +154,8 @@ static bool clockWrite(const Clock& k) {
   Wire1.beginTransmission(0x68); Wire1.write(0); for (int v : {k.s, k.mi, k.h}) Wire1.write(bcd(v)); Wire1.write(1); for (int v : {k.d, k.mo, k.y - 2000}) Wire1.write(bcd(v)); if (Wire1.endTransmission()) return false;
   Wire1.beginTransmission(0x68); Wire1.write(0x0F); Wire1.write(0); return Wire1.endTransmission() == 0;
 }
-static Clock now(float* t = nullptr) { Clock k{2025, 1, 1, 0, 0, 0}, q; float c = 0; clockOk = clockRead(q, c); if (clockOk) k = q; if (t) *t = c; return k; }
+static uint32_t starts = 0;                                                                                 // without a clock: one made-up day per start, plus the time since power-on
+static Clock now(float* t = nullptr) { Clock k = later({2025, 1, 1, 0, 0, 0}, starts % 3650 * 86400 + secs() % 86400), q; float c = 0; clockOk = clockRead(q, c); if (clockOk) k = q; if (t) *t = c; return k; }
 static bool tiltReg(uint8_t r, uint8_t v) { Wire1.beginTransmission(0x53); Wire1.write(r); Wire1.write(v); return Wire1.endTransmission() == 0; }
 static bool tiltRead(Vec& v) {                                                                              // ADXL345: wake, average 16 readings over 0.1 s, back to standby (0.1 uA)
   if (!tiltReg(0x31, 0x08) || !tiltReg(0x2C, 0x0B) || !tiltReg(0x2D, 0x08)) return false; float s[3] = {}; int n = 0; delay(12);
@@ -150,11 +163,13 @@ static bool tiltRead(Vec& v) {                                                  
   tiltReg(0x2D, 0); if (!n) return false; v = {s[0] / n / 256, s[1] / n / 256, s[2] / n / 256}; float g = v.x * v.x + v.y * v.y + v.z * v.z; return g > 0.5f && g < 1.6f;                                  // must feel about 1 g, otherwise the sensor is not telling the truth
 }
 static void readTilt() { Vec a; tiltOk = tiltRead(a); up = tiltOk ? body_up(a, level, cfg.tilt_turn) : Vec{0, 0, cfg.upside_down ? -1.0f : 1.0f}; }
-static void appendLine(const char* path, const char* s) { File f = SD_MMC.open(path, FILE_APPEND, true); if (f) { f.print(s); f.close(); } }
+static void appendLine(const char* path, const char* s) { File f = SD_MMC.open(path, FILE_APPEND, true); if (f) { f.print(s); f.close(); } else sdOk = false; }
 static uint32_t freeMb() { return (SD_MMC.totalBytes() - SD_MMC.usedBytes()) >> 20; }
 static bool putAll(File& f, const uint8_t* d, uint32_t n) { for (uint32_t o = 0; o < n; o += CHUNK) { uint32_t m = min(CHUNK, n - o); memcpy(chunk, d + o, m); if (f.write(chunk, m) != m) return false; esp_task_wdt_reset(); } return true; }
+static bool newCard = false;
+static bool reconnect() { SD_MMC.end(); newCard = sdOk = SD_MMC.begin("/sdcard", true, false, 10000); return sdOk; }       // the card was swapped while the power was on
 static bool store(const char* path, const uint8_t* d, uint32_t n, int k) {                                    // a photo, with a tag that makes it open the right way up
-  File f = SD_MMC.open(path, FILE_WRITE, true); if (!f) return false; uint8_t e[2 + EXIF_LEN] = {0xFF, 0xD8}; exif_segment(e + 2, picture_turn(camera_up(k, up))); bool ok = f.write(e, sizeof e) == sizeof e && putAll(f, d + 2, n - 2); f.close(); if (!ok) SD_MMC.remove(path); return ok;
+  File f = SD_MMC.open(path, FILE_WRITE, true); if (!f && reconnect()) f = SD_MMC.open(path, FILE_WRITE, true); if (!f) return sdOk = false; uint8_t e[2 + EXIF_LEN] = {0xFF, 0xD8}; exif_segment(e + 2, picture_turn(camera_up(k, up))); bool ok = f.write(e, sizeof e) == sizeof e && putAll(f, d + 2, n - 2); f.close(); if (!ok) { SD_MMC.remove(path); sdOk = false; } return ok;
 }
 static bool fetch(int k, int b, uint32_t n) {                                                                // one picture from another board's memory into the inbox
   if (n < 1000 || n > INBOX) return false; static Gather g; g.begin(inbox, n); Want w; w.blob = b; int idle = 0;
@@ -198,7 +213,7 @@ static void rollCall(int tries) {                                               
 }
 static Go order(int first, int sets, bool clear) { Go g{}; g.phases = plan(first, dark, cfg.lamps_at_once, g.phase); g.sets = sets; g.night = dark; g.clear = clear; g.phase_ms = dark ? 300 : 250; g.up = up; return g; }
 static uint8_t perform(const Go& g) {                                                                       // everybody takes the pictures, then reports
-  ++seqNo; say(ALL, GO, &g, sizeof g); Serial1.flush(); capture(g, esp_timer_get_time()); res[LEAD] = judge(g.night, g.check, g.up); uint8_t ok = res[LEAD].blobs ? 1 << LEAD : 0;
+  ++seqNo; say(ALL, GO, &g, sizeof g); say(ALL, GO, &g, sizeof g); Serial1.flush(); capture(g, esp_timer_get_time()); res[LEAD] = judge(g.night, g.check, g.up); uint8_t ok = res[LEAD].blobs ? 1 << LEAD : 0;
   for (int k = 0; k < NODES; ++k) if (k != LEAD && (alive >> k & 1) && ask(k, ASK, nullptr, 0, RESULT, 600, 4 + 2 * g.clip_s)) { memset(&res[k], 0, sizeof(Result)); memcpy(&res[k], parser.packet().data, min<size_t>(parser.packet().len, sizeof(Result))); if (res[k].blobs && res[k].blobs <= MAX_BLOBS) ok |= 1 << k; }
   return ok;
 }
@@ -206,7 +221,8 @@ static bool saveOne(int k, int b, const char* path) { return k != LEAD ? fetch(k
 static void goodNight(uint8_t what) { ++seqNo; say(ALL, SLEEP, &what, 1); Serial1.flush(); if (what & 1) useAsBackground(); if (what & 2) lookAtLight(); cam_sleep(); motion = 0; settle(); }
 static void saveClip(int k, int firstBlob, const Clock& t) {
   int n = res[k].blobs - firstBlob; if (n < 2) return; char p[80]; snprintf(p, sizeof p, "/%s/%04d%02d%02d/%02d%02d%02d_clip_C%d.avi", cfg.site, t.y, t.mo, t.d, t.h, t.mi, t.s, k + 1); File f = SD_MMC.open(p, FILE_WRITE, true); if (!f) return;
-  uint8_t h[AVI_HEADER], e[16]; static uint8_t idx[16 * MAX_BLOBS]; uint32_t off = 4, mx = 0; int m = 0; float fps = res[k].clip_ms > 200 ? 1000.0f * (n - 1) / res[k].clip_ms : 8; avi_header(h, 1280, 720, fps, 0, 0, 0);     // the speed it was really filmed at f.write(h, AVI_HEADER);
+  uint8_t h[AVI_HEADER], e[16]; static uint8_t idx[16 * MAX_BLOBS]; uint32_t off = 4, mx = 0; int m = 0; float fps = res[k].clip_ms > 200 ? 1000.0f * (n - 1) / res[k].clip_ms : 8; avi_header(h, 1280, 720, fps, 0, 0, 0);     // the speed it was really filmed at
+  f.write(h, AVI_HEADER);
   for (int i = firstBlob; i < res[k].blobs; ++i) {
     uint32_t L = res[k].size[i]; const uint8_t* d = arena + blob[i].at; if (k != LEAD) { if (!fetch(k, i, L)) continue; d = inbox; }
     avi_chunk_head(e, L); f.write(e, 8); if (!putAll(f, d, L)) break; if (L & 1) f.write((uint8_t)0); avi_index_entry(idx + 16 * m++, off, L); off += 8 + L + (L & 1); mx = max(mx, L);
@@ -214,8 +230,9 @@ static void saveClip(int k, int firstBlob, const Clock& t) {
   memcpy(e, "idx1", 4); uint32_t z = m * 16; memcpy(e + 4, &z, 4); f.write(e, 8); f.write(idx, z); f.seek(0); avi_header(h, 1280, 720, fps, m, off - 4, mx); f.write(h, AVI_HEADER); f.close();
 }
 static void run(bool check) {                                                                                // a motion event uses the tilt from the last check, so the first photo is not kept waiting
-  uint32_t t0 = millis(); checking = check; seen = 0; cam_wake(); rollCall(4); if (check) readTilt(); float temp; Clock t = now(&temp); uint16_t mask = 0; uint8_t trig = 0; for (int k = 0; k < NODES; ++k) { mask |= (pir[k] & 3) << (2 * k); if (pir[k]) trig |= 1 << k; }
+  uint32_t t0 = millis(); checking = check; seen = 0; cam_wake(); rollCall(8); if (check) readTilt(); float temp; Clock t = now(&temp); uint16_t mask = 0; uint8_t trig = 0; for (int k = 0; k < NODES; ++k) { mask |= (pir[k] & 3) << (2 * k); if (pir[k]) trig |= 1 << k; }
   int first = pick_camera(pir, alive, lastCam); if (first >= 0) { check = checking = false; lastCam = first; } else first = lastCam; if (check) lastCheck = secs();
+  static bool told = false; if (sdOk && !told && freeMb() < (uint32_t)cfg.min_free_mb) { told = true; appendLine("/problems.txt", "card is full, recording stopped\n"); }
   if (!sdOk || freeMb() < (uint32_t)cfg.min_free_mb || (!check && !gate.allow(secs(), t.h, cfg))) { goodNight(check ? 2 : 0); return; }
   Go one = order(first, 1, true); one.check = check; one.last = !check && cfg.burst == 1 && !cfg.clip_seconds; uint8_t got = perform(one); uint32_t shot = millis() - t0; Reading r[NODES]; for (int k = 0; k < NODES; ++k) r[k] = Reading{(Verdict)res[k].verdict, res[k].range_m, res[k].cells, 0, 0, 0, 0, res[k].sharp};
   int who = decide(r, got, trig, cfg); if (who < 0) { goodNight(0); return; }
@@ -225,17 +242,19 @@ static void run(bool check) {                                                   
     uint32_t ahead = 0, wake[NODES] = {}, t1 = millis(); int turn[NODES], n = 0; turn[n++] = LEAD; if (who != LEAD) turn[n++] = who; for (int k = 0; k < NODES; ++k) if (k != LEAD && k != who) turn[n++] = k;      // the camera that saw the animal is saved first
     for (int i = 0; i < n; ++i) { int k = turn[i]; if (k == LEAD || !(got >> k & 1)) continue; uint32_t ms = ahead / 500; if (ms > 800) { say(k, NAP, &ms, 4); wake[k] = t1 + ms + 60; } for (int b = 0; b < res[k].blobs; ++b) ahead += res[k].size[b]; } Serial1.flush();   // the wire carries at most 400 bytes a millisecond, so nobody is needed earlier than this
     for (int i = 0; i < n; ++i) {
-      int k = turn[i]; if (!(got >> k & 1)) continue; while (wake[k] && (int32_t)(millis() - wake[k]) < 0) { delay(5); esp_task_wdt_reset(); }
-      for (int b = 0; b < sets && b < res[k].blobs; ++b) { image_path(p, sizeof p, cfg.site, t, k, b, true); files += saveOne(k, b, p); } if (cfg.clip_seconds && k == who) saveClip(who, sets, t);
+      int k = turn[i]; if (!(got >> k & 1)) continue; if (!sdOk) break; while (wake[k] && (int32_t)(millis() - wake[k]) < 0) { delay(5); esp_task_wdt_reset(); }
+      for (int b = 0; b < sets && b < res[k].blobs && sdOk; ++b) { image_path(p, sizeof p, cfg.site, t, k, b, true); files += saveOne(k, b, p); } if (cfg.clip_seconds && k == who) saveClip(who, sets, t);
       if (k != LEAD && !check) { uint8_t none = 0; ++seqNo; say(k, SLEEP, &none, 1); }                        // this board has done its part and may sleep again
     }
   } else if (!check && cfg.keep_rejected && res[who].blobs) { image_path(p, sizeof p, cfg.site, t, who, 0, false); files += saveOne(who, 0, p); }
-  if (!check) readTilt(); if (!check || ok) { char line[200]; log_line(line, sizeof line, t, check ? "CHECK" : "MOTION", mask, who, r[who], files, shot, millis() - t0, temp, up, res[who].sway); snprintf(p, sizeof p, "/%s/log.csv", cfg.site); if (!SD_MMC.exists(p)) appendLine(p, LOG_HEADER); appendLine(p, line); }
-  static int changed = 0; if (check) changed = r[who].verdict == Verdict::OK && haveBg ? (changed + 1) % 2 : 0;                              // something new in the view: an animal must not become part of the background.  If it is still there at the next check, it is a branch, and does
+  if (!check) readTilt(); if (sdOk && (!check || ok)) { char line[200]; log_line(line, sizeof line, t, check ? "CHECK" : "MOTION", mask, who, r[who], files, shot, millis() - t0, temp, up, res[who].sway); snprintf(p, sizeof p, "/%s/log.csv", cfg.site); if (!SD_MMC.exists(p)) appendLine(p, LOG_HEADER); appendLine(p, line); }
+  static int changed = 0; static bool visited = false; if (!check && ok) visited = true;                     // something new in the view: an animal must not become part of the background.  If it is still there at the next check, it is a branch, and does.
+  if (check) { changed = r[who].verdict == Verdict::OK && haveBg ? changed + 1 : 0; if (changed >= (visited ? 12 : 2)) changed = 0; visited = false; }                                             // but while the motion sensors keep reporting visits, wait for an hour before calling it a branch
   goodNight(!check ? 0 : changed ? 2 : 3);                                                                   // after a check the view becomes the new background, and every board looks how light it is
 }
 static void leaderLoop() {
   uint32_t pulse = cfg.keep_awake_s ? cfg.keep_awake_s : 10; Wake w = nap(min<uint32_t>(pulse, 10) * 1000); uint32_t n = secs();
+  if ((!sdOk || newCard) && w == BY_TIMER && reconnect()) { SD_MMC.end(); ESP.restart(); }                    // no card, or it was swapped: look for one every 10 seconds, and start afresh with its settings when it is there
   if (w == BY_MOTION) { pullTrigger(12); run(false); }
   else if (w == BY_WIRE) { delay(5); if (!digitalRead(PIN_TRIG)) { uint32_t t = millis(); while (!digitalRead(PIN_TRIG) && millis() - t < 50) delay(1); run(false); } }
   else if (n - lastCheck >= cfg.check_min * 60UL) { pullTrigger(12); delay(3); run(true); }
@@ -244,7 +263,7 @@ static void leaderLoop() {
 
 // ------------------------------------------------------------ start
 static int boardNumber() {                                                                                  // 1 to 6, typed once into the serial monitor after flashing and remembered from then on
-  Preferences q; q.begin("oc"); int n = q.getUChar("board", 0); if (q.getBytesLength("level") == sizeof level) q.getBytes("level", &level, sizeof level); uint32_t t = millis();
+  Preferences q; q.begin("oc"); int n = q.getUChar("board", 0); if (q.getBytesLength("level") == sizeof level) q.getBytes("level", &level, sizeof level); starts = q.getUInt("starts", 0) + 1; q.putUInt("starts", starts); uint32_t t = millis();
   while (n < 1 || n > NODES || Serial.available() || millis() - t < 1500) {                                 // a new number can be typed in the first 1.5 s after a reset
     if (Serial.available()) { int c = Serial.read() - '0'; if (c >= 1 && c <= NODES) { n = c; q.putUChar("board", n); Serial.printf("This is now board %d\n", n); } }
     if (n < 1 || n > NODES) { light(20, 0, 20); if (millis() - t > 2000) { t = millis(); Serial.println("Which board is this? Type 1 to 6."); } } esp_task_wdt_reset(); delay(20);
@@ -253,12 +272,12 @@ static int boardNumber() {                                                      
 }
 void setup() {
   digitalWrite(PIN_LAMP, LOW); pinMode(PIN_LAMP, OUTPUT); Serial.begin(115200); for (int p : {PIN_MOTION_A, PIN_MOTION_B}) pinMode(p, INPUT_PULLDOWN); digitalWrite(PIN_TRIG, HIGH); pinMode(PIN_TRIG, OUTPUT_OPEN_DRAIN | INPUT_PULLUP);
-  esp_task_wdt_init(30, true); esp_task_wdt_add(nullptr); me = boardNumber() - 1; for (int p : {PIN_LAMP, PIN_TRIG, PIN_MOTION_A, PIN_MOTION_B, PIN_BUS_A, PIN_BUS_B}) gpio_sleep_sel_dis((gpio_num_t)p);
+  esp_task_wdt_init(30, true); esp_task_wdt_add(nullptr); me = boardNumber() - 1; for (int p : {PIN_LAMP, PIN_TRIG, PIN_MOTION_A, PIN_MOTION_B, PIN_BUS_A, PIN_BUS_B}) gpio_sleep_sel_dis((gpio_num_t)p); if (lead()) for (int p : {PIN_SD_CLK, PIN_SD_CMD, PIN_SD_D0, PIN_SDA, PIN_SCL}) gpio_sleep_sel_dis((gpio_num_t)p);
   arena = (uint8_t*)ps_malloc(ARENA); inbox = (uint8_t*)ps_malloc(lead() ? INBOX : 1024); bg = (uint8_t*)ps_malloc(TW * TH); thumb = (uint8_t*)ps_malloc(TW * TH); scratch = (uint8_t*)ps_malloc(SCRATCH); chunk = (uint8_t*)heap_caps_malloc(CHUNK, MALLOC_CAP_DMA); bool mem = arena && inbox && bg && thumb && scratch && chunk;
-  linkBegin(); if (lead()) { for (int p : {PIN_SD_CLK, PIN_SD_CMD, PIN_SD_D0}) pinMode(p, INPUT_PULLUP); Wire1.begin(PIN_SDA, PIN_SCL, 100000); readCard(); } haveSetup = lead(); bool cam = mem && cam_begin(); if (cam) lookAtLight();
-  Serial.printf("OpenCanopy v6 board %d: camera=%s memory=%s\n", me + 1, cam ? "ok" : "MISSING", mem ? "ok" : "FAILED");
+  linkBegin(); if (lead()) { for (int p : {PIN_SD_CLK, PIN_SD_CMD, PIN_SD_D0}) pinMode(p, INPUT_PULLUP); Wire1.begin(PIN_SDA, PIN_SCL, 100000); readCard(); } haveSetup = lead(); cam_flip(cfg.camera_flip); bool cam = mem && cam_begin(); if (cam) lookAtLight();
+  Serial.printf("OpenCanopy v6 board %d: camera=%s (%s) memory=%s\n", me + 1, cam ? "ok" : "MISSING", cam_name(), mem ? "ok" : "FAILED");
   if (!lead()) { for (int i = 0; i < 6; ++i) { cam ? light(0, 30, 0) : light(30, 15, 0); delay(150); light(0, 0, 0); delay(150); } drain(); serve(15000); cam_sleep(); return; }                                            // drain: questions from before this board was ready are too old to answer
-  uint32_t t = millis(); do { delay(300); rollCall(1); esp_task_wdt_reset(); } while (alive != (1 << NODES) - 1 && millis() - t < 8000);      // the others need a moment to start
+  uint32_t t = millis(); do { pullTrigger(12); delay(300); rollCall(1); esp_task_wdt_reset(); } while (alive != (1 << NODES) - 1 && millis() - t < 8000);      // the others need a moment to start, or are asleep because only this board has restarted
   if (sdOk) if (File f = SD_MMC.open("/firmware.bin")) updateAll(f);
   readTilt(); float lean, to; tilt_of(up, lean, to); ++seqNo; say(ALL, SETUP, &cfg, sizeof cfg); Serial1.flush(); delay(5); float tc; Clock k = now(&tc); int cams = cam ? 0 : -1; for (int i = 0; i < NODES; ++i) cams += alive >> i & 1; char l[260];
   snprintf(l, sizeof l, "%04d-%02d-%02d %02d:%02d:%02d BOOT reason=%d boards=%02X cameras=%d/%d card=%s free=%luMB clock=%s temp=%.1fC dark=%d tilt=%s leaning %.1f degrees towards %.0f\n", k.y, k.mo, k.d, k.h, k.mi, k.s, esp_reset_reason(), alive, cams, NODES, sdOk ? "ok" : "MISSING", sdOk ? (unsigned long)freeMb() : 0UL, clockOk ? "ok" : "NOT SET", tc, dark, tiltOk ? "ok" : "MISSING", lean, to);

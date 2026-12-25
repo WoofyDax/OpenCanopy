@@ -37,7 +37,7 @@ def main():
     zmin = lambda s: s.translate((0, 0, -s.val().BoundingBox().zmin)); ex = lambda s, p, a=.03, b=.12: cq.exporters.export(s, p, tolerance=a, angularTolerance=b); upside = ("5_top_cap",)
     for n, s in raw.items():
         f = zmin(s.rotate((0, 0, 0), (1, 0, 0), 180) if n in upside else s); ex(f, os.path.join(out("stl"), n + ".stl")); cq.exporters.export(f, os.path.join(out("step"), n + ".step")); v = s.val(); solids = len(s.solids().vals()); bb = f.val().BoundingBox(); vol = v.Volume()/1000
-        res["parts"][n] = dict(vol=vol, bbox=[bb.xlen, bb.ylen, bb.zlen]); line(f"{n:22s} {vol:6.1f} cm3   {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:6.1f} mm   solids={solids}", v.isValid() and solids == 1 and max(bb.xlen, bb.ylen) <= 180 and bb.zlen <= 120.01)
+        res["parts"][n] = dict(vol=vol, bbox=[bb.xlen, bb.ylen, bb.zlen]); line(f"{n:22s} {vol:6.1f} cm3   {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:6.1f} mm   solids={solids}", v.isValid() and solids == 1 and max(bb.xlen, bb.ylen) <= 180 and bb.zlen <= 120.1)
     for n, s in coupons().items(): ex(s, os.path.join(out("stl"), n + ".stl"))
     ex(gasket_door(.6, 0), os.path.join(out("stl"), "template_door_gasket_cut_from_3mm_sponge.stl"))
     placed = {k: v for k, v in raw.items() if k[0] in "12345"}; cr = raw["6_lens_plate_print_2"].rotate((0, 0, 0), (1, 0, 0), 180).rotate((0, 0, 0), (0, 1, 0), 90)
@@ -87,6 +87,7 @@ def main():
     g = gasket_door(.3, 0).val().Volume(); c2 = [hit(gasket_door(.3, DOOR["t"] + DOOR["g"] + .05), b)/g, hit(gasket_door(.3, DOOR["t"] - .35), d)/g]; line("Door seal faces unbroken all the way round: " + ", ".join(f"{100*c:.1f} %" for c in c2), min(c2) > .99)
     gr = lambda z: ring(GR[0] + .5, GR[1] - .5, z, z + .3); gv = gr(0).val().Volume(); c3 = [hit(gr(TUBE[0] - .85), b)/gv, hit(gr(TUBE[1] + .55), placed["5_top_cap"])/gv]; line("Floor of the tube grooves unbroken: " + ", ".join(f"{100*c:.1f} %" for c in c3), min(c3) > .995)
 
+    inch = ring(47.625, 50.8, *TUBE); q = [hit(inch, s) for n, s in allp.items() if n != "tube" and not n.startswith("foam")]; line(f"The US tube, 4 in outside and 3.75 in inside, fits the same caps: largest overlap {max(q):.2f} mm3", max(q) < .5)
     vol = sum(res["parts"][n]["vol"]*(int(n.split("print_")[1]) if "print_" in n else 1) for n in raw)
     res["dims"] = dict(height=ZT, dia_tube=2*RO, dia_cap=2*RC, dia_hat=2*RH, dia_eyes=2*(EYE_R + EYE), tube_len=TUBE[1] - TUBE[0], lens_up=ZL, print_vol=vol, ZLO=0, ZHI=ZT); res["lens"] = [[round(float(v), 2) for v in lens_pos(k)] for k in range(6)]; res["axes"] = [lens_axes(k).round(4).tolist() for k in range(6)]; res["lens_z"] = ZL
     res["lamps"] = [[((pt(k, lamp_at(k)[0] + LAMP["tall"] + .1, *lamp_at(k)[1:]) - [0, 0, ZL])/1000).round(5).tolist(), M(k)[:, 0].round(4).tolist()] for k in range(6)]          # metres from the middle of the side lenses

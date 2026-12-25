@@ -5,7 +5,7 @@ It finds the same spots in neighbouring pictures and works out how each lens rea
 Photo names must end in _C1 ... _C6 (the camera writes them that way)."""
 import glob, json, os, sys, numpy as np, cv2
 from scipy.optimize import least_squares
-from rig import R, basis, load, to_pixel, to_ray
+from rig import R, basis, fit_to, load, to_pixel, to_ray
 KEYS = ("yaw", "pitch", "roll", "f", "cx", "cy", "k1", "k2"); SCALE = np.array([1, 1, 1, 15, 10, 10, .02, .01]); PRIOR = np.array([4, 4, 4, 60, 40, 40, .06, .03])      # step sizes; expected spread from the maker's figures
 def pairs(rig):                                                                                 # neighbours: lens axes less than 100 degrees apart
     ax = [basis(c["yaw"], c["pitch"], c["roll"])[2] for c in rig["cameras"]]; return [(i, j) for i in range(len(ax)) for j in range(i) if ax[i] @ ax[j] > np.cos(100*R)]
@@ -81,4 +81,4 @@ def read_sets(folder, n):                                                       
     for p in sorted(glob.glob(os.path.join(folder, "**", "*_C[1-9].jpg"), recursive=True)): ev.setdefault(p[:-7], {})[int(p[-5]) - 1] = p
     ev = {k: e for k, e in ev.items() if len(e) > 1}; return [[cv2.imread(e[i], cv2.IMREAD_GRAYSCALE | cv2.IMREAD_IGNORE_ORIENTATION) if i in e else None for i in range(n)] for e in ev.values()], [log.get((os.path.basename(os.path.dirname(k)), os.path.basename(k)[:6]), (0, 0, 1)) for k in ev]
 if __name__ == "__main__":
-    folder = sys.argv[1]; rig = load(); rig["mount_height_m"] = float(sys.argv[2]) if len(sys.argv) > 2 else rig["mount_height_m"]; sets, ups = read_sets(folder, len(rig["cameras"])); print(len(sets), "photo sets"); out = calibrate(sets[:12], rig, ups=ups[:12]); json.dump(out, open(os.path.join(folder, "rig.json"), "w"), indent=1); print("saved", os.path.join(folder, "rig.json"))
+    folder = sys.argv[1]; rig = load(); rig["mount_height_m"] = float(sys.argv[2]) if len(sys.argv) > 2 else rig["mount_height_m"]; sets, ups = read_sets(folder, len(rig["cameras"])); print(len(sets), "photo sets"); h, w = next(i for s in sets for i in s if i is not None).shape[:2]; out = calibrate(sets[:12], fit_to(rig, w, h), ups=ups[:12]); json.dump(out, open(os.path.join(folder, "rig.json"), "w"), indent=1); print("saved", os.path.join(folder, "rig.json"))
