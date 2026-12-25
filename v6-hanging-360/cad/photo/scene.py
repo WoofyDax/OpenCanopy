@@ -23,7 +23,7 @@ for n, c in dict(w_red="#a3170f", w_black="#111213", w_yellow="#d9a90f", w_green
 for n in ("esp_front", "esp_back", "can", "lamp_front", "lamp_back", "rtc", "tilt", "sd", "buck", "bank", "flex"): M[n] = MT.art(n, ART, coat={"bank": 0., "can": 0., "flex": .5}.get(n, .35))
 # ------------------------------------------------------------------ printed parts, tube and the other plain shapes straight from the CAD
 O, GRP = {}, {}
-RULE = [("p_1", "body", "base"), ("p_2", "door", "door"), ("p_3", "frame", "rack"), ("p_4", "drum", "drum"), ("p_5", "body", "top"), ("p_6_lens_plate_4", "bezel", "top"), ("p_6", "bezel", "base"), ("tube", "tube", "tube"), ("pane_4", "glass", "top"), ("pane_5", "glass", "base"), ("lamp_pane_4", "glass", "top"), ("lamp_pane_5", "glass", "base"), ("pack", "pack", "pack"), ("usb", "black", "pack"), ("sd_card", "black", "card"), ("gasket", "rubber", "gasket"), ("foam", "foam", "drum")]
+RULE = [("scr_side", "steel", "rack"), ("scr_five", "steel", "top"), ("scr_", "steel", "base"), ("p_1", "body", "base"), ("p_2", "door", "door"), ("p_3", "frame", "rack"), ("p_4", "drum", "drum"), ("p_5", "body", "top"), ("p_6_lens_plate_4", "bezel", "top"), ("p_6", "bezel", "base"), ("tube", "tube", "tube"), ("pane_4", "glass", "top"), ("pane_5", "glass", "base"), ("lamp_pane_4", "glass", "top"), ("lamp_pane_5", "glass", "base"), ("pack", "pack", "pack"), ("usb", "black", "pack"), ("sd_card", "black", "card"), ("gasket", "rubber", "gasket"), ("foam", "foam", "drum")]
 def reg(o, g, name=None): O[name or o.name] = o; GRP.setdefault(g, []).append(name or o.name); return o
 for f in sorted(os.listdir(SRC)):
     n = f[:-4]; b = n.replace("cut__", ""); r = next((q for q in RULE if b.startswith(q[0])), None)
@@ -88,7 +88,7 @@ def populate(b, tag):
             for xy, dy in zip(q, (1.7, -1.7)): g.tube([(x0 + .5, y0 + dy, 4.15), (xy[0] + .4, y0 + dy*.6, 3.6), (*xy, 1.6), (*xy, -1.5)], .3, "tin")
         elif k == "module": module(p, q, g, ex)
     return g.make(tag), ex
-FH = frame((0, 11.0, 70), (-1, 0, 0), (0, 0, 1), (0, 1, 0)); FC = frame((28.6, 16.87, 55.21), (0, 1, 0), (0, 0, 1), (1, 0, 0)); at = lambda F_, p: F_[:3, :3]@np.array(p, float) + F_[:3, 3]
+FH = frame((0, 11.0, 71.5), (1, 0, 0), (0, 0, -1), (0, 1, 0)); FC = frame((28.6, 16.87, 59.21), (0, 1, 0), (0, 0, 1), (1, 0, 0)); at = lambda F_, p: F_[:3, :3]@np.array(p, float) + F_[:3, 3]
 for tag, bd, F_ in (("hub", stripboard.hub(), FH), ("clk", stripboard.clock(), FC)): me, ex = populate(bd, tag); reg(obj(tag, me, T=F_), "base"); [reg(obj(f"{tag}_x{i}", m, T=F_@T), "base") for i, (m, T) in enumerate(ex)]
 SDF = frame((16.8, 1.0, 22.1), (-1, 0, 0), (0, 0, -1), (0, -1, 0)); g = Geo(); g.comp("msd", (0, 4.4, 1.6), 180, over={0: "cansteel", 1: "epoxy", 2: "gold"}); [g.solder(-8.89 + 2.54*i, -11, 1.6) for i in range(8)]
 reg(obj("sd_pcb", pcbs("sd", 22.8, 25.4, [(-8.89 + 2.54*i, -11, .5) for i in range(8)] + [(v*8.9, 10.2, 1.25) for v in (-1, 1)], "sd"), T=SDF), "base"); reg(obj("sd_parts", g.make("sd_parts"), T=SDF), "base")
@@ -108,7 +108,7 @@ for k in range(6):
         elif k == 4: start = [(-1.5, 6 - 12*i, 200 + UP), jit((e[0]*.5 + 6, 12, 150 + UP)), jit((e[0]*.9, 26, 112 + UP))]; dz = 7
         else: start = [(-1.0, 24 + 7*i, 13), jit((-8 + i*2, 34, 18), .4)]; dz = -7
         (lampw if k < 4 else loose).tube([*start, jit((e[0]*1.03, 35.8, e[2] + dz), .5), (e[0], 33, e[2] + dz*.25), (e[0], 28.6, e[2]), e], .62, m, n=12)
-for i, m in enumerate(("w_red", "w_black")): e = at(FH, PLUGS[f"hub.J1.{i}"]); loose.tube([(19 + 2*i, -16.5, 106 + UP), (19 + 2*i, -16, 117 + UP), (20 + 1.4*i, 0, 121 + UP), (21 + i, 13, 112 + UP), (e[0] + 2, 19, 60), (e[0] + 1, 17, 38), (e[0], 14.5, e[2] + 1), (e[0], 11.2, e[2])], .85, m)
+for i, m in enumerate(("w_red", "w_black")): e = at(FH, PLUGS[f"hub.J1.{i}"]); loose.tube([(-21.4 + 1.8*i, -4, 104), (-21.4 + 1.8*i, 1, 104.2), (e[0] - .6, 6, 109), (e[0], 9.5, 114.6), (e[0], 13.6, 114.4), (e[0], 13.4, e[2] + 1), (e[0], 11.2, e[2])], .85, m)
 C8 = ("w_red", "w_orange", "w_yellow", "w_green", "w_black", "w_blue", "w_purple", "w_white"); H6 = [(-1, 0), (1, 18), (1, 17), None, (1, 19), (1, 7), (1, 6), (1, 8)]
 for i in range(8):
     if H6[i] is None: continue
@@ -118,11 +118,11 @@ reg(obj("wires", loose.make("wires")), "loose"); reg(obj("lampwires", lampw.make
 # ------------------------------------------------------------------ screws, seal beads, printing on the power banks
 g = Geo(); I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 for s in (1, -1): F_ = frame((s*28.0, -.3, 0), *I3); z = 115.8 + UP; g.lathe(crease([(1.45, z), (1.45, z + 2.6), (1.7, z + 3.0), (2.75, z + 3.0), (2.9, z + 2.8), (2.9, z), (1e-4, z)]), "steel", F_, 40); g.lathe([(1.45, z + 1.2), (1e-4, z + 1.2)], "epoxy", F_, 6)
-reg(obj("rack_screws", g.make("rack_screws")), "rack"); g = Geo(); SCW = (0, -39.6); n = 144; a = np.linspace(0, 2*math.pi, n, endpoint=False); kn = 5.0 + .22*np.sign(np.sin(a*36))*abs(np.sin(a*36))**.4
-V = np.vstack([np.stack([np.cos(a)*(kn if 0 < i < 3 else 5.0)*f, np.sin(a)*(kn if 0 < i < 3 else 5.0)*f, np.full(n, z)], 1) for i, (f, z) in enumerate([(.90, -3.1), (1., -2.8), (1., -.4), (.92, -.1)])] + [[[0, 0, -3.1], [0, 0, -.1]]]); F = []
+reg(obj("rack_screws", g.make("rack_screws")), "rack"); g = Geo(); SCW = (0, -39.6); n = 144; a = np.linspace(0, 2*math.pi, n, endpoint=False); kn = 6.0 + .22*np.sign(np.sin(a*36))*abs(np.sin(a*36))**.4
+V = np.vstack([np.stack([np.cos(a)*(kn if 0 < i < 3 else 6.0)*f, np.sin(a)*(kn if 0 < i < 3 else 6.0)*f, np.full(n, z)], 1) for i, (f, z) in enumerate([(.90, -7.5), (1., -7.2), (1., -4.6), (.92, -4.3)])] + [[[0, 0, -7.5], [0, 0, -4.3]]]); F = []
 for i in range(3):
     for j in range(n): q = (j + 1) % n; F += [(i*n + j, i*n + n + q, i*n + q), (i*n + j, i*n + n + j, i*n + n + q)]
-F += [(4*n, j, (j + 1) % n) for j in range(n)] + [(4*n + 1, 3*n + (j + 1) % n, 3*n + j) for j in range(n)]; g.add(V + [*SCW, 0], np.array(F)[:, ::-1], "steel"); g.box((*SCW, -3.12), (6.6, 1.1, .25), "epoxy", .05); g.cyl((*SCW, -.2), 2.0, 14, "steel", 2, 28); me = g.make("thumbscrew"); sharp(me, 32); reg(obj("thumbscrew", me), "screw")
+F += [(4*n, j, (j + 1) % n) for j in range(n)] + [(4*n + 1, 3*n + (j + 1) % n, 3*n + j) for j in range(n)]; g.add(V + [*SCW, 0], np.array(F)[:, ::-1], "steel"); g.cyl((*SCW, -4.4), 3.2, 4.3, "steel", 2, 48, .3); g.cyl((*SCW, -.2), 1.5, 15, "steel", 2, 28); me = g.make("thumbscrew"); sharp(me, 32); reg(obj("thumbscrew", me), "screw")
 for z, sg, gr in ((21.0, 1, "base"), (187.0 + UP, -1, "top")):
     g = Geo(); m = 220; a = np.linspace(0, 2*math.pi, m, endpoint=False); wv = .55 + .10*np.sin(a*7 + z) + .08*np.sin(a*17 + 2) + .05*np.sin(a*31); V, F = [], []
     for u in np.linspace(0, math.pi/2, 8): rr = 50.02 + 1.5*wv*(1 - math.sin(u)); zz = z + sg*(1.7*wv*(1 - math.cos(u))) - sg*.05; V.append(np.stack([rr*np.cos(a), rr*np.sin(a), zz], 1))

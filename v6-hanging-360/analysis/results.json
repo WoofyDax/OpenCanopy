@@ -156,65 +156,65 @@
    "lamp": 8.9
   },
   "per_event": {
-   "cpu": 65.1,
-   "sensor": 24.7,
-   "lamp": 3.0
+   "cpu": 51.5,
+   "sensor": 18.9,
+   "lamp": 2.3
   }
  },
  "power": {
   "best": {
    "idle_W": 0.25,
-   "event_J": 23,
-   "avg_W_10": 0.31,
+   "event_J": 18,
+   "avg_W_10": 0.3,
    "usable_Wh": 16.3
   },
   "typical": {
    "idle_W": 0.45,
-   "event_J": 33,
-   "avg_W_10": 0.54,
+   "event_J": 25,
+   "avg_W_10": 0.52,
    "usable_Wh": 14.8
   },
   "worst": {
    "idle_W": 0.92,
-   "event_J": 65,
-   "avg_W_10": 1.1,
+   "event_J": 50,
+   "avg_W_10": 1.06,
    "usable_Wh": 12.9
   }
  },
  "battery": {
   "best_0": 66.0,
-  "best_5": 58.3,
-  "best_10": 52.2,
-  "best_20": 43.2,
-  "best_25": 39.8,
-  "best_60": 25.5,
+  "best_5": 59.9,
+  "best_10": 54.9,
+  "best_20": 46.9,
+  "best_25": 43.7,
+  "best_60": 29.7,
   "typical_0": 32.8,
-  "typical_5": 29.8,
-  "typical_10": 27.3,
-  "typical_20": 23.4,
-  "typical_25": 21.9,
-  "typical_60": 14.9,
+  "typical_5": 30.5,
+  "typical_10": 28.4,
+  "typical_20": 25.1,
+  "typical_25": 23.7,
+  "typical_60": 17.0,
   "worst_0": 14.1,
-  "worst_5": 12.8,
-  "worst_10": 11.7,
-  "worst_20": 10.1,
-  "worst_25": 9.4,
-  "worst_60": 6.4
+  "worst_5": 13.1,
+  "worst_10": 12.2,
+  "worst_20": 10.8,
+  "worst_25": 10.2,
+  "worst_60": 7.4
  },
  "battery_v25_24Wh": {
-  "best": 67.8,
-  "typical": 35.5,
-  "worst": 15.2
+  "best": 71.2,
+  "typical": 36.9,
+  "worst": 15.8
  },
  "battery_10Ah_37Wh": {
-  "best": 104.5,
-  "typical": 54.7,
-  "worst": 23.5
+  "best": 109.7,
+  "typical": 56.9,
+  "worst": 24.4
  },
  "limit_events": 25,
  "battery_mod_33V": {
-  "h_10": 60.9,
-  "h_10_37Wh": 121.9
+  "h_10": 65.5,
+  "h_10_37Wh": 131.1
  },
  "peak": {
   "items": {
@@ -227,7 +227,7 @@
  },
  "power_split": {
   "Six boards asleep": 0.36,
-  "Ten events": 0.091,
+  "Ten events": 0.07,
   "Checks and power-bank pulses": 0.09
  },
  "storage": {
@@ -251,37 +251,37 @@
   "event_night_s": 12,
   "rejected_s": 2.1,
   "wire_MB_s": 0.39,
-  "checks": 59,
+  "checks": 60,
   "failed": 0
  },
  "governor": {
-  "scenes": 4000,
-  "accept_1_4m": 89.7,
+  "scenes": 1330,
+  "accept_1_4m": 91.5,
   "accept_1_4m_wind": 83.9,
-  "accept_in": 85.5,
+  "accept_in": 86.6,
   "reject_far": 100.0,
-  "reject_empty": 99.8,
-  "accept_air": 92.5,
-  "accept_in_wind": 76.5,
-  "reject_far_wind": 99.8,
-  "reject_empty_wind": 99.0,
-  "accept_air_wind": 92.5,
-  "reject_far_wind_off": 8.0,
-  "reject_empty_wind_off": 6.0,
-  "range_rms_pct": 12.1,
+  "reject_empty": 100.0,
+  "accept_air": 94.0,
+  "accept_in_wind": 76.9,
+  "reject_far_wind": 100.0,
+  "reject_empty_wind": 100.0,
+  "accept_air_wind": 93.2,
+  "reject_far_wind_off": 11.4,
+  "reject_empty_wind_off": 6.1,
+  "range_rms_pct": 12.3,
   "day": [
-   99,
    100,
-   93,
-   76,
-   72
+   100,
+   97,
+   82,
+   77
   ],
   "night": [
    94,
-   99,
-   96,
-   78,
-   54
+   97,
+   100,
+   77,
+   46
   ],
   "bands": [
    [
@@ -501,16 +501,16 @@
   ]
  },
  "mass": {
-  "printed parts": 289,
+  "printed parts": 296,
   "clear tube": 210,
   "power bank": 150,
   "six boards and cameras": 66,
   "wiring boards, lamps, sensors, wire": 120,
   "panes, screw, silicone": 40,
-  "total": 875
+  "total": 882
  },
  "cord": {
-  "load_N": 8.6,
+  "load_N": 8.7,
   "per_cord_N": 2.2
  },
  "wind": {
@@ -524,11 +524,11 @@
   },
   "10": {
    "force_N": 1.74,
-   "lean_deg": 11.5
+   "lean_deg": 11.4
   }
  },
  "heat": {
-  "avg_W": 0.54,
+  "avg_W": 0.52,
   "rise_C": 0.7
  },
  "dims": {
@@ -539,9 +539,20 @@
   "dia_eyes": 132.8,
   "tube_len": 193.0,
   "lens_up": 152.0,
-  "print_vol": 318.0,
+  "print_vol": 325.4,
   "ZLO": 0,
   "ZHI": 223.5
+ },
+ "volts": {
+  "typical": {
+   "hub": 4.66,
+   "board": 4.65
+  },
+  "worst": {
+   "hub": 4.24,
+   "board": 4.22
+  },
+  "board_needs": 4.0
  },
  "cost": {
   "Camera boards": 105.54,
@@ -549,11 +560,11 @@
   "Motion": 4.69,
   "Power": 25.24,
   "Card and clock": 22.59,
-  "Wiring": 23.85,
-  "Housing": 74.62,
-  "total": 269.67,
-  "later": 235,
-  "without_up": 250,
+  "Wiring": 27.3,
+  "Housing": 80.62,
+  "total": 279.12,
+  "later": 238,
+  "without_up": 259,
   "one_node": 19.78,
   "read_pct": 96,
   "v4_total": 485.06,

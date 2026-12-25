@@ -1,0 +1,102 @@
+Group,Wire,Length mm
+board 1,5V to hub,114
+board 1,GND to hub,100
+board 1,21 to hub,103
+board 1,42 to hub,132
+board 1,41 to hub,128
+board 1,47 to hub,101
+board 1,3V3 to motion sensor A,165
+board 1,1 to motion sensor A,161
+board 1,GND to motion sensor A,206
+board 1,3V3 to motion sensor B,156
+board 1,14 to motion sensor B,203
+board 1,GND to motion sensor B,211
+lamp 1,-,170
+lamp 1,+,167
+board 2,5V to hub,145
+board 2,GND to hub,124
+board 2,21 to hub,116
+board 2,42 to hub,119
+board 2,41 to hub,116
+board 2,47 to hub,112
+board 2,3V3 to motion sensor A,173
+board 2,1 to motion sensor A,199
+board 2,GND to motion sensor A,210
+board 2,3V3 to motion sensor B,184
+board 2,14 to motion sensor B,173
+board 2,GND to motion sensor B,200
+lamp 2,-,179
+lamp 2,+,181
+board 3,5V to hub,117
+board 3,GND to hub,129
+board 3,21 to hub,132
+board 3,42 to hub,156
+board 3,41 to hub,154
+board 3,47 to hub,133
+board 3,3V3 to motion sensor A,165
+board 3,1 to motion sensor A,161
+board 3,GND to motion sensor A,206
+board 3,3V3 to motion sensor B,156
+board 3,14 to motion sensor B,203
+board 3,GND to motion sensor B,211
+lamp 3,-,247
+lamp 3,+,247
+board 4,5V to hub,140
+board 4,GND to hub,122
+board 4,21 to hub,117
+board 4,42 to hub,118
+board 4,41 to hub,115
+board 4,47 to hub,112
+board 4,3V3 to motion sensor A,173
+board 4,1 to motion sensor A,199
+board 4,GND to motion sensor A,210
+board 4,3V3 to motion sensor B,184
+board 4,14 to motion sensor B,173
+board 4,GND to motion sensor B,200
+lamp 4,-,215
+lamp 4,+,214
+board 5,5V to its joint,35
+extension to the top cap,P5 5V,261
+board 5,GND to its joint,35
+extension to the top cap,P5 GND,260
+board 5,21 to its joint,35
+extension to the top cap,P5 21,259
+board 5,42 to its joint,60
+extension to the top cap,P5 42,258
+board 5,41 to its joint,58
+extension to the top cap,P5 41,257
+board 5,47 to its joint,36
+extension to the top cap,P5 47,257
+board 5,3V3 to its motion sensor,80
+board 5,1 to its motion sensor,74
+board 5,GND to its motion sensor,40
+lamp 5,- to its joint,52
+extension to the top cap,L5 -,268
+lamp 5,+ to its joint,52
+extension to the top cap,L5 +,268
+board 6,5V to hub,117
+board 6,GND to hub,121
+board 6,21 to hub,115
+board 6,42 to hub,117
+board 6,41 to hub,113
+board 6,47 to hub,107
+board 6,3V3 to its motion sensor,129
+board 6,1 to its motion sensor,135
+board 6,GND to its motion sensor,169
+lamp 6,-,84
+lamp 6,+,84
+board 6,3V3 to clock board,147
+board 6,19 to clock board,180
+board 6,20 to clock board,176
+board 6,GND to clock board,177
+board 6,39 to clock board,150
+board 6,40 to clock board,147
+board 6,38 to clock board,149
+card reader,3V,53
+card reader,GND,54
+card reader,CLK,56
+card reader,SO,58
+card reader,SI,60
+card reader,CS,62
+battery lead,+,166
+battery lead,-,166

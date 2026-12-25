@@ -1,6 +1,7 @@
 """One-time calibration.  Hang the finished camera outdoors by day over fairly flat ground and let it take 4 or more photo sets in at least two spots, with plenty of detail all round.
 At least one spot needs things far away (trees or buildings beyond 30 m): with only near things in view a slightly wrong lens and a slightly wrong distance look the same.  Then:
-    python calibrate.py FOLDER [height of the side cameras above the ground, metres, default 1.2]            -> writes rig.json next to the photos
+    python calibrate.py FOLDER [height of the side cameras above the ground, metres, default 1.2] [--us-tube]            -> writes rig.json next to the photos
+--us-tube: the clear tube is the US size, 4 in outside and 3.75 in inside, instead of 100 x 94 mm.
 It finds the same spots in neighbouring pictures and works out how each lens really points and bends.  No chessboard needed.
 Photo names must end in _C1 ... _C6 (the camera writes them that way)."""
 import glob, json, os, sys, numpy as np, cv2
@@ -81,4 +82,4 @@ def read_sets(folder, n):                                                       
     for p in sorted(glob.glob(os.path.join(folder, "**", "*_C[1-9].jpg"), recursive=True)): ev.setdefault(p[:-7], {})[int(p[-5]) - 1] = p
     ev = {k: e for k, e in ev.items() if len(e) > 1}; return [[cv2.imread(e[i], cv2.IMREAD_GRAYSCALE | cv2.IMREAD_IGNORE_ORIENTATION) if i in e else None for i in range(n)] for e in ev.values()], [log.get((os.path.basename(os.path.dirname(k)), os.path.basename(k)[:6]), (0, 0, 1)) for k in ev]
 if __name__ == "__main__":
-    folder = sys.argv[1]; rig = load(); rig["mount_height_m"] = float(sys.argv[2]) if len(sys.argv) > 2 else rig["mount_height_m"]; sets, ups = read_sets(folder, len(rig["cameras"])); print(len(sets), "photo sets"); h, w = next(i for s in sets for i in s if i is not None).shape[:2]; out = calibrate(sets[:12], fit_to(rig, w, h), ups=ups[:12]); json.dump(out, open(os.path.join(folder, "rig.json"), "w"), indent=1); print("saved", os.path.join(folder, "rig.json"))
+    us = "--us-tube" in sys.argv; sys.argv = [a for a in sys.argv if a != "--us-tube"]; folder = sys.argv[1]; rig = load(); [c.update(tube=[.047625, .0508, 1.49]) for c in rig["cameras"] if us and c.get("tube")]; rig["mount_height_m"] = float(sys.argv[2]) if len(sys.argv) > 2 else rig["mount_height_m"]; sets, ups = read_sets(folder, len(rig["cameras"])); print(len(sets), "photo sets"); h, w = next(i for s in sets for i in s if i is not None).shape[:2]; out = calibrate(sets[:12], fit_to(rig, w, h), ups=ups[:12]); json.dump(out, open(os.path.join(folder, "rig.json"), "w"), indent=1); print("saved", os.path.join(folder, "rig.json"))

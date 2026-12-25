@@ -6,7 +6,7 @@ A 360° night camera trap that hangs in a tree and sees **every** direction: aro
 
 <img src="images/hero.jpg" width="430">
 
-**Not built yet.** The CAD, wiring, firmware and stitching pass their computer checks, and the real firmware runs on six simulated boards. No picture has been taken with it, and it is not proven waterproof.
+**Not built yet.** The CAD, wiring, firmware and stitching pass their computer checks, the assembly has been gone through step by step in the CAD model, and the real firmware runs on six simulated boards. No picture has been taken with it, and it is not proven waterproof.
 
 **[Read the booklet (PDF)](booklet/OpenCanopy_v6_Booklet.pdf)**: summary, abstract, the science behind it, full design, costs, limits, risks, test plan, schedule and budget.
 
@@ -17,9 +17,9 @@ A 360° night camera trap that hangs in a tree and sees **every** direction: aro
 | How much of all directions it sees | 48 % | 86 % | **100 %** (99.7 % hung from a single branch) |
 | Shape | clear tube | box with flat windows on a stake | **clear tube on four cords** |
 | Custom circuit board | yes | yes, five small ones | **none** |
-| Parts, first camera | $485 | **$228** | $270 |
-| Each one after that | about $392 | **about $201** | about $235 |
-| Run time, 10 events an hour | 14 h on a $45 pack | 28 h on a $9 power bank | **27 h on an $8 power bank** |
+| Parts, first camera | $485 | **$228** | $279 |
+| Each one after that | about $392 | **about $201** | about $238 |
+| Run time, 10 events an hour | 14 h on a $45 pack | 28 h on a $9 power bank | **28 h on an $8 power bank** |
 | Works while the wind moves it | no | no | **yes, in simulation** |
 | Knows when it hangs crooked | no | no | **yes, tilt sensor** |
 
@@ -29,8 +29,8 @@ If you only need to look around and up, version 5 is cheaper. If it goes into a 
 
 | | Min | Typical | Max | How I know |
 |---|---|---|---|---|
-| Battery life, 10 events an hour | 11.7 h | 27.3 h | 52.2 h | calculated |
-| Battery life at the 25 per hour limit | 9.4 h | 21.9 h | 39.8 h | calculated |
+| Battery life, 10 events an hour | 12.2 h | 28.4 h | 54.9 h | calculated |
+| Battery life at the 25 per hour limit | 10.2 h | 23.7 h | 43.7 h | calculated |
 | Height | | 224 mm | 240 mm limit | CAD |
 | Width: tube, rain hat, cord eyes | 100 mm | 118 mm | 133 mm | CAD |
 | Weight with battery | | 0.88 kg | 1.0 kg limit | estimated |
@@ -101,17 +101,20 @@ ASA for outdoors, 0.2 mm layers, 4 walls, 30 % infill. Everything fits a 180 × 
 1. Flash the same firmware on all six camera boards (`cd code`, `pio run -t upload`, socket marked USB-UART). Type each one's number, 1 to 6, into the serial monitor. Test each alone with its camera and lamp.
 2. Build the two stripboards from the drawings in [wiring](docs/04_WIRING.md). Check every line with a meter.
 3. Pull the black lens cup and the light sensor off each lamp board, down to the bare LED (see below). Seal sensors and panes into both caps with neutral-cure silicone, fix lamps and lens plates. Wait a day.
-4. Solder the wires to the boards. Boards 1 to 4 clip into the rack, 5 goes under the top cap, 6 beside the battery sleeve.
-5. Rack onto the sleeve, two screws. Plug everything into the hub and test all six together.
-6. Lower the black drum over the rack; the four lenses slip into its slots. A drop of glue locks each one.
-7. Cut the tube to 193 mm. Silicone in the lower groove, tube on, drying packs in, top cap on.
-8. Thread the four cords from below and hang it up for a day. Its own weight presses the joints together.
-9. Hang it still once with an empty `setlevel.txt` on the card, then [calibrate once](docs/06_ONE_PICTURE.md) outdoors.
+4. Solder the wires to the boards, cut to the [lengths in the table](docs/04_WIRING.md#how-long-each-wire-has-to-be). Every board is held at its edges by M3 screws with washers.
+5. **Lower cap:** card reader into its slot in the sleeve, camera 6 with its lens plate and lamp, board 6, then the hub in front of it, then the clock board. Epoxy the two wire holes.
+6. **Rack onto the sleeve first**, two M3 x 12 screws. After that, boards 2 and 4: lower edge into the groove, push upright, one M3 x 6 at the top. Then boards 1 and 3 from outside, two M3 x 6 each. Their wires go down through the openings to the hub.
+7. **Top cap:** camera 5 with its lens plate, lamp, then board 5 with four M3 x 12.
+8. Lower the black drum over the rack; the four lenses slip into its slots, the lamp wires go down through the rack. A drop of glue locks each lens, two dabs hold the drum. Plug everything together, top cap beside it, and test all six boards.
+9. Cut the tube to 193 mm. Unplug the top cap. Silicone in the lower groove, tube on, bringing the 24 sensor wires and the 8 extension wires up through it. Drying packs in. Plug in the top cap, test again, silicone, cap on.
+10. Thread the four cords from below and hang it up for a day. Its own weight presses the joints together.
+11. Hang it still once with an empty `setlevel.txt` on the card, then [calibrate once](docs/06_ONE_PICTURE.md) outdoors.
 
 ## Check my work
 
 ```
 python cad/build.py                 # rebuilds every part, checks fit and traces 200,000 directions
+python wiring/harness.py            # is every wire on the list long enough?
 python cad/tolerance.py             # what if parts are a little off-size and lenses sit crooked?
 python wiring/stripboard.py         # draws and checks both stripboards
 python code/test/run_tests.py       # 12,000 checks, 4,000 simulated scenes, half of them in wind, and junk data

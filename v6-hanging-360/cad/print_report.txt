@@ -1,13 +1,13 @@
 OpenCanopy v6 print files (0.4 mm nozzle, 0.2 mm layers assumed)
 
-1_bottom_cap                     closed True  pieces 1  walls under 0.8 mm  0.3 %  thinnest twentieth  1.6 mm  steep undersides  37.7 cm2  on the bed  47.1 cm2   PASS
-2_door                           closed True  pieces 1  walls under 0.8 mm  0.0 %  thinnest twentieth  3.3 mm  steep undersides   0.9 cm2  on the bed  25.5 cm2   PASS
-3_board_rack                     closed True  pieces 1  walls under 0.8 mm  0.1 %  thinnest twentieth  1.9 mm  steep undersides   1.0 cm2  on the bed  50.7 cm2   PASS
+1_bottom_cap                     closed True  pieces 1  walls under 0.8 mm  0.4 %  thinnest twentieth  1.6 mm  steep undersides  40.8 cm2  on the bed  47.1 cm2   PASS
+2_door                           closed True  pieces 1  walls under 0.8 mm  0.0 %  thinnest twentieth  3.3 mm  steep undersides   0.9 cm2  on the bed  25.6 cm2   PASS
+3_board_rack                     closed True  pieces 1  walls under 0.8 mm  0.1 %  thinnest twentieth  2.3 mm  steep undersides   1.4 cm2  on the bed  50.7 cm2   PASS
 4_camera_drum                    closed True  pieces 1  walls under 0.8 mm  0.6 %  thinnest twentieth  2.4 mm  steep undersides  19.0 cm2  on the bed   4.8 cm2   PASS
-5_top_cap                        closed True  pieces 1  walls under 0.8 mm  0.2 %  thinnest twentieth  3.0 mm  steep undersides  19.8 cm2  on the bed  85.8 cm2   PASS
+5_top_cap                        closed True  pieces 1  walls under 0.8 mm  0.2 %  thinnest twentieth  2.3 mm  steep undersides  20.0 cm2  on the bed  85.8 cm2   PASS
 6_lens_plate_print_2             closed True  pieces 1  walls under 0.8 mm  0.0 %  thinnest twentieth  2.2 mm  steep undersides   0.0 cm2  on the bed   5.9 cm2   PASS
 coupon_1_tube_groove             closed True  pieces 1  walls under 0.8 mm  1.4 %  thinnest twentieth  3.0 mm  steep undersides   0.7 cm2  on the bed   5.7 cm2   PASS
 coupon_2_side_camera_and_lamp    closed True  pieces 1  walls under 0.8 mm  2.7 %  thinnest twentieth  1.5 mm  steep undersides   3.4 cm2  on the bed   0.8 cm2   PASS
 coupon_3_motion_sensor           closed True  pieces 1  walls under 0.8 mm  0.7 %  thinnest twentieth  2.3 mm  steep undersides   1.2 cm2  on the bed   5.4 cm2   PASS
-coupon_4_board_clip              closed True  pieces 1  walls under 0.8 mm  0.4 %  thinnest twentieth  2.3 mm  steep undersides   0.2 cm2  on the bed   7.8 cm2   PASS
+coupon_4_board_clip              closed True  pieces 1  walls under 0.8 mm  0.3 %  thinnest twentieth  2.3 mm  steep undersides   0.4 cm2  on the bed   7.8 cm2   PASS
 coupon_5_door                    closed True  pieces 1  walls under 0.8 mm  2.2 %  thinnest twentieth  1.6 mm  steep undersides  12.1 cm2  on the bed  18.1 cm2   PASS

@@ -4,13 +4,13 @@ Print this page and keep it in the case.
 
 **Hang it up**
 
-1. Full power bank and empty card in from below. Close the door, tighten the thumb screw.
+1. Full power bank and empty card in from below. If the bank has a button, press it. Close the door, tighten the thumb screw.
 2. Throw a line over a branch and pull the camera up. Use dull, dark cord: the lamp on top lights it up at night. Best is a line between **two** branches or trunks: it twists less, and nothing at all is hidden from view.
 3. Lens height 1 to 1.5 m for ground animals. No leaf or twig within half a metre.
 4. Tie a thin line from one lower eye to something fixed. It stops most of the twisting.
 5. Measure from the ground to the middle of the side cameras. That number goes in `config.txt` as `lens_height_m`.
 6. Wipe the tube, the top window and the bottom window.
-7. Look at the lowest board through the tube: **six green blinks** means ready.
+7. Look into the lower part of the tube from between cameras 2 and 3 (the numbers are on the lower cap): **six green blinks** means ready. From the other sides the light is hidden.
 
 | Light at start-up | Meaning |
 |---|---|
@@ -36,7 +36,7 @@ Print this page and keep it in the case.
 
 | | |
 |---|---|
-| Battery | 12 to 52 h at 10 events an hour (calculated) |
+| Battery | 12 to 55 h at 10 events an hour (calculated) |
 | Best distance | 0.7 to 4 m; at night plan for 3 m straight ahead of a camera, 2 m between two |
 | Not seen | nothing, except a thin line behind the cords |
 | Wind | corrected for up to about 10 degrees of twist. In a 3 degree lean (about 5 m/s, 18 km/h) use the second line |

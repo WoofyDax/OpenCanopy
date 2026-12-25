@@ -129,7 +129,7 @@ static void serve(uint32_t patience) {
       for (uint32_t o = w.offset; o < w.offset + w.length; o += 1024) { uint32_t n = min<uint32_t>(1024, blob[w.blob].n - o); memcpy(pl, &o, 4); memcpy(pl + 4, arena + blob[w.blob].at + o, n); say(0, DATA, pl, n + 4); } voice(false);
     }
     else if (p.type == NAP && p.len == 4) { uint32_t ms; memcpy(&ms, p.data, 4); Serial1.flush(); gpio_wakeup_disable((gpio_num_t)PIN_TRIG); gpio_wakeup_disable((gpio_num_t)PIN_MOTION_A); gpio_wakeup_disable((gpio_num_t)PIN_MOTION_B); esp_sleep_enable_timer_wakeup(ms * 1000ULL); esp_light_sleep_start(); drain(); parser = Parser(); t = millis(); }   // its pictures will be fetched later: sleep until then
-    else if (p.type == SLEEP) { if (p.len && (p.data[0] & 1)) useAsBackground(); if (p.len && (p.data[0] & 2)) lookAtLight(); return; }
+    else if (p.type == SLEEP) { if (p.len && (p.data[0] & 4)) checking = true; if (p.len && (p.data[0] & 1)) useAsBackground(); if (p.len && (p.data[0] & 2)) lookAtLight(); return; }
     else if (p.type == FW_BEGIN && p.len == 4) { uint32_t n; memcpy(&n, p.data, 4); fwNext = 0; answer(Update.begin(n) ? ACK : NAK); }
     else if (p.type == FW_DATA && p.len > 4) { uint32_t o; memcpy(&o, p.data, 4); uint32_t n = p.len - 4; bool ok = o < fwNext; if (o == fwNext) { ok = Update.write((uint8_t*)p.data + 4, n) == n; if (ok) fwNext += n; } answer(ok ? ACK : NAK); }
     else if (p.type == FW_END) { bool ok = Update.end(true); answer(ok ? ACK : NAK); if (ok) { delay(200); ESP.restart(); } }
@@ -231,7 +231,7 @@ static void saveClip(int k, int firstBlob, const Clock& t) {
 }
 static void run(bool check) {                                                                                // a motion event uses the tilt from the last check, so the first photo is not kept waiting
   uint32_t t0 = millis(); checking = check; seen = 0; cam_wake(); rollCall(8); if (check) readTilt(); float temp; Clock t = now(&temp); uint16_t mask = 0; uint8_t trig = 0; for (int k = 0; k < NODES; ++k) { mask |= (pir[k] & 3) << (2 * k); if (pir[k]) trig |= 1 << k; }
-  int first = pick_camera(pir, alive, lastCam); if (first >= 0) { check = checking = false; lastCam = first; } else first = lastCam; if (check) lastCheck = secs();
+  int first = pick_camera(pir, alive, lastCam); if (first >= 0) { check = checking = false; lastCam = first; } else first = lastCam; if (check) lastCheck = secs(); else if (!trig) { checking = true; goodNight(4); return; }                       // woken, but nobody sensed anything: a broken board may be holding the wake wire down
   static bool told = false; if (sdOk && !told && freeMb() < (uint32_t)cfg.min_free_mb) { told = true; appendLine("/problems.txt", "card is full, recording stopped\n"); }
   if (!sdOk || freeMb() < (uint32_t)cfg.min_free_mb || (!check && !gate.allow(secs(), t.h, cfg))) { goodNight(check ? 2 : 0); return; }
   Go one = order(first, 1, true); one.check = check; one.last = !check && cfg.burst == 1 && !cfg.clip_seconds; uint8_t got = perform(one); uint32_t shot = millis() - t0; Reading r[NODES]; for (int k = 0; k < NODES; ++k) r[k] = Reading{(Verdict)res[k].verdict, res[k].range_m, res[k].cells, 0, 0, 0, 0, res[k].sharp};
@@ -256,7 +256,7 @@ static void leaderLoop() {
   uint32_t pulse = cfg.keep_awake_s ? cfg.keep_awake_s : 10; Wake w = nap(min<uint32_t>(pulse, 10) * 1000); uint32_t n = secs();
   if ((!sdOk || newCard) && w == BY_TIMER && reconnect()) { SD_MMC.end(); ESP.restart(); }                    // no card, or it was swapped: look for one every 10 seconds, and start afresh with its settings when it is there
   if (w == BY_MOTION) { pullTrigger(12); run(false); }
-  else if (w == BY_WIRE) { delay(5); if (!digitalRead(PIN_TRIG)) { uint32_t t = millis(); while (!digitalRead(PIN_TRIG) && millis() - t < 50) delay(1); run(false); } }
+  else if (w == BY_WIRE) { delay(5); if (!digitalRead(PIN_TRIG)) { uint32_t t = millis(); while (!digitalRead(PIN_TRIG) && millis() - t < 50) delay(1); static int held = 0; held = digitalRead(PIN_TRIG) ? 0 : held + 1; if (held == 30 && sdOk) appendLine("/problems.txt", "the wake wire is held low, one board or its cable is broken; the battery will not last\n"); run(false); if (n - lastCheck >= cfg.check_min * 60UL) run(true); } }
   else if (n - lastCheck >= cfg.check_min * 60UL) { pullTrigger(12); delay(3); run(true); }
   else if (cfg.keep_awake_s && n - lastPulse >= (uint32_t)cfg.keep_awake_s) { lastPulse = n; pullTrigger(2); burn(400); }
 }
@@ -282,7 +282,7 @@ void setup() {
   readTilt(); float lean, to; tilt_of(up, lean, to); ++seqNo; say(ALL, SETUP, &cfg, sizeof cfg); Serial1.flush(); delay(5); float tc; Clock k = now(&tc); int cams = cam ? 0 : -1; for (int i = 0; i < NODES; ++i) cams += alive >> i & 1; char l[260];
   snprintf(l, sizeof l, "%04d-%02d-%02d %02d:%02d:%02d BOOT reason=%d boards=%02X cameras=%d/%d card=%s free=%luMB clock=%s temp=%.1fC dark=%d tilt=%s leaning %.1f degrees towards %.0f\n", k.y, k.mo, k.d, k.h, k.mi, k.s, esp_reset_reason(), alive, cams, NODES, sdOk ? "ok" : "MISSING", sdOk ? (unsigned long)freeMb() : 0UL, clockOk ? "ok" : "NOT SET", tc, dark, tiltOk ? "ok" : "MISSING", lean, to);
   Serial.print(l); if (sdOk) appendLine("/boot.txt", l); bool good = cams >= NODES - 1 && sdOk && clockOk && mem;
-  for (int i = 0; i < (good ? 6 : 15); ++i) { good ? light(0, 40, 0) : !sdOk ? light(40, 0, 0) : !clockOk ? light(0, 0, 40) : light(40, 20, 0); delay(250); light(0, 0, 0); delay(250); esp_task_wdt_reset(); }   // green ok, red card, blue clock, amber camera
+  for (int i = 0; i < (good ? 6 : 15); ++i) { good ? light(0, 200, 0) : !sdOk ? light(200, 0, 0) : !clockOk ? light(0, 0, 200) : light(180, 90, 0); delay(250); light(0, 0, 0); delay(250); esp_task_wdt_reset(); }   // green ok, red card, blue clock, amber camera
   run(true);
 }
 void loop() { esp_task_wdt_reset(); lead() ? leaderLoop() : followerLoop(); }

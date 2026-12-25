@@ -39,9 +39,11 @@ PACK = (96.0, 63.0, 26.0); PACK_MAX = "97 x 64 x 26"; PLUG = 14.0      # room fo
 DOOR = dict(x=36.6, y0=-35.2, y1=1.0, t=3.3, g=1.9)                # flush door in the lower face, g = squeezed sponge
 SCREW = (0.0, -39.6)
 SD, SDX = (25.4, 22.8, 3.5), 5.0                                   # card reader board, upright in the sleeve wall, card comes out downwards
-HUB = dict(x=45.72, y=9.4, z0=30.0, z1=110.0, t=1.6)               # stripboard 18 x 32 holes, upright in front of the sleeve
-CLK = dict(x=27.0, y0=2.9, y1=30.84, z0=26.0, z1=84.42)            # second stripboard, 11 x 23 holes
+HUB = dict(x=45.72, y=9.4, z0=30.86, z1=112.14, t=1.6)             # stripboard 18 x 32 holes, upright in front of the sleeve, power input at the top left
+CLK = dict(x=27.0, y0=2.9, y1=30.84, z0=30.0, z1=88.42)            # second stripboard, 11 x 23 holes
 DRUM, BAF = (40.0, 42.4, 123.2, 197.0), (159.6, 166.2)             # black drum that carries side cameras and lamps; light baffle between them
+LEAD = (-20.5, 104.0)                                              # x and height of the hole for the two battery wires in the front of the sleeve, next to the power input of the hub
+EDGE, WASH = 2.45, 3.5                                             # boards are held at the edge: M3 screw this far beside the edge, washer radius.  Only at places where nothing is soldered
 EYE_R, EYE = 61.0, 5.4                                             # cord eyes at 45, 135, 225 and 315 degrees
 CORD, KNOT = 2.0, 250.0                                            # cord thickness; height of the knot above the camera when it hangs from one branch
 A8 = [(k, s) for k in range(4) for s in (1, -1)]                   # the eight sensors around: camera k, +22.5 or -22.5 degrees
@@ -57,6 +59,31 @@ def lens_at(k): return (FRONT, 0.0, ZL) if k < 4 else (H - CAM["front"], *SPOT[k
 def lamp_at(k): return (LAMP_X, 0.0, ZLAMP) if k < 4 else (H - LAMP_BACK, *SPOT[k][1])      # front face of the lamp's circuit board
 
 # ------------------------------------------------------------------ printed parts
+def seat(n, u, x0, face, back, w=6.4, lip=2.4, over=5.6, slope=True):
+    """Holds one edge of a circuit board.  n = direction the board faces, u = direction from the board outwards over its edge, both along an axis; x0 = point on that edge, on the back of the board.
+    face = thickness of the board, back = how far it is from the back of the board to the wall behind it.  The underside is sloped so that it prints without support."""
+    n, u = cq.Vector(*n), cq.Vector(*u); s = u.cross(n); pl = cq.Plane(origin=cq.Vector(*x0) - s*(w/2), xDir=u, normal=s); q = [(-lip, -back), (-lip, 0), (.2, 0), (.2, face), (over, face), (over, -back)]
+    b = cq.Workplane(pl).polyline(q).close().extrude(w)            # drawn in the plane (outwards, towards the front)
+    if slope:                                                      # fill below with 45 degrees; 'below' is -z
+        down = -lip if u.z > .5 else over if u.z < -.5 else None
+        if down is not None: d = -1 if u.z > .5 else 1; f = 0 if u.z > .5 else face; b = b.union(cq.Workplane(pl).polyline([(down, f), (down, -back), (down + d*(back + f), -back)]).close().extrude(w))
+        elif abs(s.z) > .5:
+            for a, e, f in ((-lip, .2, 0), (.2, over, face)): m = cq.Plane(origin=cq.Vector(*x0) - cq.Vector(0, 0, w/2 - .01) + u*a, xDir=n, normal=u); k = -1 if m.yDir.z > 0 else 1; b = b.union(cq.Workplane(m).polyline([(f, 0), (-back, 0), (-back, k*(back + f))]).close().extrude(e - a))
+    return b
+def pilot(n, u, x0, face, depth, r=1.25): n, u = cq.Vector(*n), cq.Vector(*u); return cq.Workplane(cq.Plane(origin=cq.Vector(*x0) + u*EDGE + n*(face + .5), normal=n*-1)).circle(r).extrude(depth + .5)
+def clamps():                                                      # every edge screw: name -> (n, u, edge point, board thickness, distance to the wall, length of the screw)
+    c = {}; Y, zt, zb, t = HUB["y"], HUB["z1"], HUB["z0"], HUB["t"]; wall = SLV["y1"] + SLV["t"]
+    for i, x in enumerate((-13.97, 13.97)): c[f"hub_{i}"] = ((0, 1, 0), (0, 0, 1), (x, Y, zt), t, Y - wall, 12)
+    c["hub_2"] = ((0, 1, 0), (0, 0, -1), (6.35, Y, zb), t, Y - SLV["y1"] - 6.6, 8)
+    c["clock_0"] = ((1, 0, 0), (0, 0, 1), (CLK["x"], 6.4, CLK["z1"]), 1.6, 3.8, 6); c["clock_1"] = ((1, 0, 0), (0, 0, -1), (CLK["x"], 6.4, CLK["z0"]), 1.6, 3.8, 6)
+    for i, s in enumerate((-1, 1)): c[f"six_{i}"] = ((0, 1, 0), (s, 0, 0), (-16.0 + s*BRD["w"]/2, 1.9, 58.7), BRD["t"], 1.9 - wall, 6)
+    za = ZB13 + BRD["l"] - 36.0 + 5.3
+    for k in (0, 2):
+        q = 1 if k == 0 else -1
+        for i, s in enumerate((-1, 1)): c[f"side{k}_{i}"] = ((q, 0, 0), (0, s, 0), (q*XB, s*BRD["w"]/2, za), BRD["t"], 4.6, 6)
+    for k, q in ((1, 1), (3, -1)): c[f"side{k}_0"] = ((0, q, 0), (0, 0, 1), (8.5*q, q*YB, ZB24 + BRD["w"]), BRD["t"], 5.0, 6)
+    for i, (u, v) in enumerate(((-1, -19.8), (-1, 17.2), (1, -23.6), (1, 19.6))): c[f"five_{i}"] = ((0, 0, -1), (-u, 0, 0), (-u*BRD["w"]/2, -v, board5_back() + BRD["t"]), BRD["t"], ZT - FLOOR + .2 - board5_back() - BRD["t"], 12)
+    return c
 def windows(w, k):                                                 # lens window, lamp window and motion sensor hole in a cap
     (y, z), (u, v), (p, q) = SPOT[k]; sq = lambda d0, d1, s, a, b: span(H - d1, H - d0, a - s/2, a + s/2, b - s/2, b + s/2)
     w = w.union(place(sq(1, 6.7, 30.0, y, z), k)).union(place(sq(1, LAMP_BACK, 28.0, u, v), k)).union(place(xcyl(8.4, H - 7, 6, p, q), k))
@@ -77,27 +104,36 @@ def bottom_cap():                                                  # floor with 
     w = w.union(span(SDX - 1.6, SDX + SD[1] + 2.4, S["y1"], S["y1"] + 6.6, S["z0"], 37.5))                                          # hump for the card reader
     for s in (1, -1): w = w.union(cyl(4.2, 19.0, DECK[0] - 19.0, s*28.0, S["y1"] + 3.6)).union(cone(.6, DECK[0] - 28, 4.2, DECK[0] - 19).translate((s*28.0, S["y1"] + 3.6, 0)))      # two posts for the screws that hold the rack
     w = w.cut(span(-S["x"], S["x"], S["y0"], S["y1"], S["z0"] - 1, S["z1"])).cut(span(SDX, SDX + SD[1] + .8, S["y1"] - 1, S["y1"] + 5.0, 9.0, 9.0 + SD[0] + .8)).cut(span(SDX + 3.5, SDX + 19.5, S["y1"] - 1, S["y1"] + 1.6, S["z0"] - 1, 12))
-    w = w.cut(span(SDX + 2.5, SDX + 20.5, S["y1"] + 1.8, S["y1"] + 9, 31.5, 35.0)).cut(cyl(3.0, 12, S["z1"] - 4, 20.0, -16.5))       # slot for the six card wires, hole for the two battery wires: both filled with epoxy
+    C = clamps(); k5 = lambda n: C[n][:5]
+    for n in ("hub_0", "hub_1", "hub_2", "six_0", "six_1"): w = w.union(seat(*k5(n), w=10.6 if n[0] == "s" else 6.4))
+    for z, d in ((CLK["z1"], 1), (CLK["z0"], -1)):                 # the clock board stands at right angles to the sleeve: two arms carry it
+        lo, hi = (z - 2.4, z + 5.6) if d > 0 else (z - 5.6, z + 2.4); y0 = S["y1"] + (t if d > 0 else 6.6) - .1; arm = cq.Workplane("YZ").workplane(offset=CLK["x"] - 3.8).polyline([(y0, lo - (9.3 - y0)), (9.3, lo), (9.3, hi), (y0, hi)]).close().extrude(5.4); w = w.union(arm.cut(span(CLK["x"], 40, -9, 40, z - .2 if d < 0 else z - 9, z + 9 if d < 0 else z + .2)))
+    w = w.cut(span(SDX + 2.5, SDX + 20.5, S["y1"] + 1.8, S["y1"] + 6.6, 31.5, 35.0)).cut(cq.Workplane("XZ").workplane(offset=-(S["y1"] + t + .5)).center(*LEAD).circle(2.4).extrude(t + 1.5))       # slot for the six card wires, hole for the two battery wires: both filled with epoxy
+    for n in C:
+        if n[:3] in ("hub", "clo", "six"): w = w.cut(pilot(*C[n][:4], min(C[n][5] + (.5 if n[0] != "c" else 1.5), C[n][3] + C[n][4] + (.8 if n in ("hub_0", "hub_1") else 1.0 if n[0] == "c" else -.2))))
     for s in (1, -1): w = w.cut(cyl(1.25, 14, DECK[0] - 12, s*28.0, S["y1"] + 3.6))
-    return eye_holes(w.cut(cyl(2.2, 30, -1, *SCREW)).cut(cq.Workplane("XY").workplane(offset=8.6).center(*SCREW).polygon(6, 8.25).extrude(10)))           # M4 nut dropped in from inside, covered with silicone
+    for k in range(4): w = w.cut(rot(cq.Workplane("YZ").workplane(offset=RC - .7).center(0, 11.5).text(str(k + 1), 11, 3, font="Arial", kind="bold"), 90*k))      # which camera is which
+    return eye_holes(w.cut(cyl(1.8, 30, -1, *SCREW)).cut(cq.Workplane("XY").workplane(offset=8.6).center(*SCREW).polygon(6, 6.6).extrude(10)))           # M3 nut dropped in from inside, covered with silicone
 def door_shape(g, h, z0):                                          # outline of the door: a rounded plate with a tab for one screw
     D = DOOR; w = span(-D["x"] - g, D["x"] + g, D["y0"] - g, D["y1"] + g, z0, z0 + h).edges("|Z").fillet(7.0)
     return w.union(cyl(6.6 + g, h, z0, *SCREW)).union(span(-6.6 - g, 6.6 + g, SCREW[1], D["y0"] + 2, z0, z0 + h))
 def door():                                                        # hooks in with a tongue on one long side, one screw on the other
-    D = DOOR; return door_shape(-.15, D["t"], 0).faces("<Z").edges().chamfer(.6).union(span(-26, 26, D["y1"] - 2, D["y1"] + 1.6, 1.5, 2.9)).cut(cyl(2.3, 20, -5, *SCREW))
+    D = DOOR; return door_shape(-.15, D["t"], 0).faces("<Z").edges().chamfer(.6).union(span(-26, 26, D["y1"] - 2, D["y1"] + 1.6, 1.5, 2.9)).cut(cyl(1.9, 20, -5, *SCREW))
 def rack():                                                        # stands on the battery sleeve: floor, clips for the four side boards
     B, t = BRD, BRD["t"]; w = cyl(46.2, 3.0, DECK[0]).union(ring(37.4, DRUM[0] - .25, DECK[1] - .1, DECK[1] + 3.2)); za = ZB13 + B["l"] - 36.0
     w = w.cut(span(-19, 19, -14.5, 14.5, 0, 300))
     for a in (45, 135, 225, 315): w = w.cut(rot(span(31.0, 42.6, -5.5, 5.5, 0, 300), a))                                              # wires pass here
     for s in (1, -1):
         w = w.union(span(s*24.6, s*30.6, -15.6, 15.6, DECK[1] - .1, ZB13).cut(span(s*20, s*40, -11.7, 11.7, ZB13 - .8, 300)))          # shelf: the board stands on its corners, the USB sockets hang between
-        for y in (1, -1):                                                                                                           # gripped 25 to 36 mm from the aerial end, where no wires are soldered
-            p = span(s*24.4, s*30.6, y*14.35, y*18.6, DECK[1] - .1, za + 13).union(span(s*24.4, s*30.6, y*12.4, y*15, za, za + 10.6)); w = w.union(p.cut(span(s*(XB - .25), s*(XB + t + .25), y*10, y*14.35, 0, 300)))
-    for s in (1, -1):                                              # boards 2 and 4 lie on their side: groove below, spring finger behind with a hook over the top edge
+        for y in (1, -1): w = w.union(span(s*(XB - 4.6), s*(XB + t), y*14.35, y*19.0, DECK[1] - .1, za + 10.6)).union(span(s*(XB - 4.6), s*XB, y*12.0, y*15, za, za + 10.6))      # held 25 to 36 mm from the aerial end, where no wires are soldered; the board is put in from outside and clamped with a screw and washer
+    for s in (1, -1):                                              # boards 2 and 4 lie on their side: lower edge in a groove, upper edge clamped with a screw and washer
         a = -22.0*s; x0, x1 = a + s*25.2, a + s*35.8; m = (x0 + x1)/2; top = ZB24 + B["w"]
-        q = span(x0, x1, s*(YB - 3.7), s*(YB + t + 4), DECK[1] - .1, ZB24).union(span(x0, x1, s*(YB + t + .2), s*(YB + t + 2.2), ZB24 - .1, ZB24 + 1.8)).union(span(x0, x1, s*(YB - 3.7), s*(YB - .2), ZB24 - .1, ZB24 + 1.4))
-        f = span(m - 3.2, m + 3.2, s*(YB - 3.7), s*(YB - 1.8), ZB24 - .1, top + 2.6).union(span(m - 3.2, m + 3.2, s*(YB - 3.7), s*(YB + t + 1.5), top + .3, top + 2.6))
-        w = w.union(q).union(f.cut(cq.Workplane("YZ").polyline([(s*(YB + t + .1), top + 2.7), (s*(YB + t + 1.6), top + 2.7), (s*(YB + t + 1.6), top + 1.0)]).close().extrude(60, both=True)))
+        q = span(x0, x1, s*(YB - 3.7), s*(YB + t + 4), DECK[1] - .1, ZB24).union(span(x0, x1, s*(YB + t + .4), s*(YB + t + 2.2), ZB24 - .1, ZB24 + 1.0)).union(span(x0, x1, s*(YB - 3.7), s*(YB - .2), ZB24 - .1, ZB24 + 1.4))
+        w = w.union(q).union(span(m - 3.2, m + 3.2, s*(YB - 5.0), s*YB, DECK[1] - .1, top - 2.3))
+    for n, c in clamps().items():
+        if n[:5] in ("side1", "side3"): w = w.union(seat(*c[:5]))
+    for n, c in clamps().items():
+        if n.startswith("side"): w = w.cut(pilot(*c[:4], c[3] + c[4] + 1))
     for s in (1, -1): w = w.cut(cyl(1.7, 20, DECK[0] - 5, s*28.0, SLV["y1"] + 3.6)).cut(cyl(3.2, 20, DECK[1] - 1.2, s*28.0, SLV["y1"] + 3.6))
     return w
 def lamp_board(g=0.0, h=0.0):                                      # drawn on the +x side, front face at x = 0, LED in the middle; g = room around it, h = open space in front of it
@@ -117,9 +153,8 @@ def top_cap():
     for k, s in A8: w = w.union(rot(xcyl(8.6, 42, 14.2, 0, PIR_Z), 90*k + 22.5*s))
     w = windows(w, 4)
     for k, s in A8: w = w.cut(rot(xcyl(PIR_D/2, 30, 40, 0, PIR_Z), 90*k + 22.5*s))
-    z = board5_back() + BRD["t"]
-    for x in (-11.4, 11.4):
-        for y in (-18.6, 18.0): w = w.union(cyl(2.2, ZT - FLOOR + .1 - z, z, x, y))                                                    # four pegs, board 5 is glued against them
+    for n, c in clamps().items():
+        if n.startswith("five"): w = w.union(seat(*c[:5], w=4.4, slope=False)).cut(pilot(*c[:4], 13))                                  # four pillars carry board 5
     return eye_holes(w)
 def lens_plate():                                                  # square plate whose slot slides into the groove of the lens barrel; two pieces, for the caps
     s = 28.0; return box(0, 0, 0, s, s, CAM["plate"]).edges("|Z").chamfer(6.0).cut(cyl(CAM["slot"]/2, 9, -1)).cut(box(0, s/4 + 1, -1, CAM["slot"], s/2 + 2, 9))
@@ -154,15 +189,16 @@ def bought():
             (y, z), (u, v), _ = SPOT[k]; q = H - .3 - PANE_T; c[f"pane_{k}"] = place(span(q, q + PANE_T, y - PANE/2, y + PANE/2, z - PANE/2, z + PANE/2), k); c[f"lamp_pane_{k}"] = place(span(q, q + PANE_T, u - LPANE/2, u + LPANE/2, v - LPANE/2, v + LPANE/2), k)
         for n, s in board().items(): c[f"node_{n}_{k}"] = put_board(s, k)
     c["tube"] = ring(RI, RO, *TUBE); dome = xcyl(6.0, -8.0, 8.02, 0, 0).union(xcyl(5.6, 0, 4.5, 0, 0).faces(">X").edges().fillet(3.5)); pins = span(-13.0, -8.0, -3.9, 3.9, -1.3, 1.3)
-    for i, (k, s) in enumerate(A8): a = 90*k + 22.5*s; c[f"pir_{i}"] = rot(dome.translate((RC + 1.2, 0, PIR_Z)), a); c[f"pirpins_{i}"] = rot(pins.translate((RC + 1.2, 0, PIR_Z)), a)
+    for i, (k, s) in enumerate(A8): a = 90*k + 22.5*s; c[f"pir_{i}"] = rot(dome.translate((RC + 1.2, 0, PIR_Z)), a); c[f"pirpins_{i}"] = rot(pins.translate((RC + 1.2, 0, PIR_Z)), a); c[f"pirplug_{i}"] = rot(span(33.0, RC - 7.0, -3.9, 3.9, -1.35, 1.35).translate((0, 0, PIR_Z)), a)      # the three sockets, and room for the wires to turn down
     for i, k in ((8, 4), (9, 5)): c[f"pir_{i}"] = place(dome.translate((H, *SPOT[k][2])), k); c[f"pirpins_{i}"] = place(pins.translate((H, *SPOT[k][2])), k)
-    y, z0, z1 = HUB["y"], HUB["z0"], HUB["z1"]; zm = (z0 + z1)/2; c["hub_pcb"] = span(-HUB["x"]/2, HUB["x"]/2, y, y + HUB["t"], z0, z1); y += HUB["t"]
-    c["hub_plugs"] = span(-20, 20, y, y + 19.0, zm - 22.5, zm + 22.5); c["hub_parts"] = span(-19, 19, y, y + 4, zm + 23, zm + 38).union(span(-17.0, -4.4, y, y + 8.5, zm - 33.5, zm - 23)).union(span(-5, 5, y, y + 6.5, zm - 39.9, zm - 23))
+    y, z0, z1 = HUB["y"], HUB["z0"], HUB["z1"]; zm = (z0 + z1)/2; X2 = lambda a: (a - 8.5)*2.54; c["hub_pcb"] = span(-HUB["x"]/2, HUB["x"]/2, y, y + HUB["t"], z0, z1); y += HUB["t"]
+    c["hub_plugs"] = span(-22.8, 22.8, y, y + 19.0, zm - 26, zm + 21); c["hub_parts"] = span(-21, 21, y, y + 4, zm - 38, zm - 26.1).union(span(X2(2), X2(6.6), y, y + 8.5, zm + 24, zm + 32.8)).union(span(X2(6.6), X2(10.4), y, y + 6.5, zm + 24, zm + 40))
+    for n, (a, b, e, f, g, L_) in clamps().items(): nn, uu = cq.Vector(*a), cq.Vector(*b); q = cq.Workplane(cq.Plane(origin=cq.Vector(*e) + uu*EDGE + nn*f, normal=nn)); c["scr_" + n] = q.circle(WASH).extrude(.5).union(q.workplane(offset=.5).circle(2.85).extrude(2.2)).union(q.circle(1.2).extrude(-(L_ - .5)))
     x = CLK["x"]; c["clk_pcb"] = span(x, x + 1.6, CLK["y0"], CLK["y1"], CLK["z0"], CLK["z1"]); x += 1.6; c["clk_parts"] = span(x, x + 8.5, 4, 17, CLK["z0"] + 1, CLK["z0"] + 14).union(span(x, x + 5, 4.5, 25.5, CLK["z0"] + 41, CLK["z0"] + 56))
     S = SLV; zb = S["z1"] - .6 - PACK[0]; ym = (S["y0"] + S["y1"])/2
     for i in (0, 1): c[f"pack_{i}"] = span(-PACK[1]/2, PACK[1]/2, ym - 13 + 13.1*i, ym - .2 + 13.1*i, zb, zb + PACK[0]).edges("|Y").fillet(6)
     c["usb_plug"] = span(-26, -8, ym - 11, ym - 2.5, zb - PLUG, zb - .1); y = S["y1"] + 1.4; c["sd_board"] = span(SDX + .4, SDX + .4 + SD[1], y, y + SD[2], 9.4, 9.4 + SD[0]); c["sd_card"] = span(SDX + 6, SDX + 17, y - 1.1, y, 7.4, 22.0)
-    c["gasket_door"] = gasket_door(); c["screw_door"] = cyl(2.0, 14.0, -.1, *SCREW).union(cyl(5.0, 3.0, -3.0, *SCREW)); c["foam_ring"] = ring(46.2, RI - .02, BAF[0] + 1, BAF[1] - 1); return c
+    c["gasket_door"] = gasket_door(); c["screw_door"] = cyl(1.5, 16.0, -.1, *SCREW).union(cyl(6.0, 7.5, -7.5, *SCREW)); c["foam_ring"] = ring(46.2, RI - .02, BAF[0] + 1, BAF[1] - 1); return c
 def coupons():
     b, d, t = bottom_cap(), drum(), top_cap(); lo = lambda s: s.translate((0, 0, -s.val().BoundingBox().zmin))
     return {"coupon_1_tube_groove": lo(b.intersect(rot(span(36, 70, -16, 16, 0, 21), 45))), "coupon_2_side_camera_and_lamp": lo(d.intersect(span(30, 50, -20, 20, 138, 198))),

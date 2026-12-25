@@ -1,5 +1,5 @@
 """Writes the markdown documents, the blank results sheet and the parts tables from spec.py, parts_list.csv and the analysis results."""
-import csv, json, os
+import csv, json, os, re
 from spec import REQ, TC
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, ".."); A = json.load(open(os.path.join(R, "analysis", "results.json"))); B, D, C = A["battery"], A["dims"], A["cost"]
 BOM = list(csv.DictReader(open(os.path.join(R, "parts_list.csv"), encoding="utf-8")))
@@ -35,13 +35,14 @@ Listings mix several versions of the same module under one price. Pick the optio
 """)
 
 CON = list(csv.DictReader(open(os.path.join(R, "wiring", "connections.csv"), encoding="utf-8")))
+_h = open(os.path.join(R, "wiring", "harness.txt"), encoding="utf-8").read().split("\n"); HAR = tab(["Wires", "How many", "Length, mm"], [[m[1].strip().replace("board", "Board").replace("lamp", "Lamp").replace("extension", "Extension").replace("card", "Card").replace("battery", "Battery"), m[2], f"{m[3]} to {m[4]}" if m[3] != m[4] else m[3]] for m in (re.match(r"(.{26}) +(\d+) wires +(\d+) to +(\d+) mm", l) for l in _h) if m])
 w("04_WIRING.md", "# Wiring\n\n" + BACK + """![Block diagram](../images/block_diagram.svg)
 
 **There is no custom circuit board.** Wires are soldered straight to the numbered holes of the six camera boards. Two pieces of stripboard, cut from one $12 sheet, do the rest.
 
 ## Wires on every camera board
 
-The pin number is printed next to each hole. Cut both 40-wire jumper ribbons in half: every wire then has one socket end for the plug and one bare end to solder. You need 91 of the 160 ends; the leftovers make the links on the stripboards.
+The pin number is printed next to each hole. Use the 40 cm socket-to-socket ribbon and cut each wire to the length in the table: one socket end for the plug, one bare end to solder. The leftovers make the links on the stripboards.
 
 """ + tab(["Hole", "Connection", "Goes to"], [[c["Pin or hole"], c["Connection"].replace("1", "") if c["Connection"].startswith("GATE") else c["Connection"], c["To"]] for c in CON if c["From"] == "Camera board 1"]) + """
 Boards 5 and 6 have one motion sensor each, so they use no wire on pin 14.
@@ -53,7 +54,15 @@ Board 6 leads the others and gets seven more wires:
 |---|---|---|---|---|---|---|
 | Looks | front | left, turned on edge | back | right, turned on edge | straight up | straight down |
 
-Seen from above, boards 1 to 4 go round counter-clockwise.
+Seen from above, boards 1 to 4 go round counter-clockwise. Their numbers are engraved in the lower cap.
+
+## How long each wire has to be
+
+Measured along its way through the CAD model by `wiring/harness.py`, with some room to work. A bit longer is fine, shorter is not. Every single wire is in [harness.csv](../wiring/harness.csv).
+
+""" + HAR + """
+
+**The top cap needs its own joints.** It goes on after the tube, and by then nobody can reach the hub any more. So board 5 and lamp 5 get short wires that end in sockets, and eight pin-to-socket wires (30 cm, uncut) run from their places on the hub up through the tube. They are plugged together at the top, just before the cap goes on. The same goes for the 24 wires from boards 1 to 4 to the ring of motion sensors.
 
 ## Hub board (46 x 81 mm)
 
@@ -63,13 +72,15 @@ Seen from above, boards 1 to 4 go round counter-clockwise.
 
 The six transistors must face the way the picture shows: metal tab to the right for lamps 1 to 3, to the left for lamps 4 to 6.
 
+In the tube the hub stands upright with its parts to the front and the **5 V input at the top left**. Three M3 screws with washers hold it at the edges. Trim the solder tails on the back to 1.5 mm, because board 6 sits right behind it.
+
 ## Clock board (28 x 58 mm)
 
 ![Clock board, parts side](../images/stripboard_clock.svg)
 
 ![Clock board, copper side](../images/stripboard_clock_copper.svg)
 
-It stands upright in the tube with its parts facing camera 1.
+It stands upright in the tube with its parts facing camera 1, card reader wires at the bottom. Two M3 x 6 screws with washers hold it; put in the lower one before you plug on the clock.
 
 Every joint is listed in [connections.csv](../wiring/connections.csv). `wiring/stripboard.py` draws these pictures and checks them: it follows every strip, cut and wire and compares the result with the list of connections. Then it leaves out each cut and each wire in turn, to make sure the check would notice.
 
@@ -80,6 +91,7 @@ Flash the same program on all six (`pio run -t upload`, socket marked USB-UART).
 ## Before the first power-on
 
 1. Meter between 5 V and GND on the hub: no short.
+1. With everything plugged in and one lamp lit, the hub must still get 4.2 V or more. If not, shorten the battery cable or use thicker wire.
 2. Meter along every line of the wiring list.
 3. Cover the red power light on every camera board with a dot of black tape. It never goes out, and you do not want it near a lens.
 4. Power **one** board over USB, on its own. It should print its number and "camera=ok".
@@ -94,13 +106,13 @@ Print this page and keep it in the case.
 
 **Hang it up**
 
-1. Full power bank and empty card in from below. Close the door, tighten the thumb screw.
+1. Full power bank and empty card in from below. If the bank has a button, press it. Close the door, tighten the thumb screw.
 2. Throw a line over a branch and pull the camera up. Use dull, dark cord: the lamp on top lights it up at night. Best is a line between **two** branches or trunks: it twists less, and nothing at all is hidden from view.
 3. Lens height 1 to 1.5 m for ground animals. No leaf or twig within half a metre.
 4. Tie a thin line from one lower eye to something fixed. It stops most of the twisting.
 5. Measure from the ground to the middle of the side cameras. That number goes in `config.txt` as `lens_height_m`.
 6. Wipe the tube, the top window and the bottom window.
-7. Look at the lowest board through the tube: **six green blinks** means ready.
+7. Look into the lower part of the tube from between cameras 2 and 3 (the numbers are on the lower cap): **six green blinks** means ready. From the other sides the light is hidden.
 
 | Light at start-up | Meaning |
 |---|---|
