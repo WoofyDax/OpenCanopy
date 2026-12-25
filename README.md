@@ -11,8 +11,8 @@ This is the current design.
 - Six cameras: four around, one up, one down. **Nothing is left out**
 - Each camera has its own infrared lamp, so it works with no light at all
 - The software undoes twist and swing when the wind moves the camera, and judges how far away the animal is
-- **No custom circuit board.** Ready-made camera boards, wires and two pieces of stripboard
-- About $280 in parts for the first one and $240 for later ones, with a [link for every part](v6-hanging-360/parts_list.csv)
+- One circuit board joins everything. **It arrives with its parts already on it**, and the rest plugs in ([order files](v6-hanging-360/pcb/))
+- About $289 in parts for the first one and $226 for later ones, before shipping, with a [link for every part](v6-hanging-360/parts_list.csv)
 - Battery life works out at about 28 hours on an $8 power bank
 
 It's finished in CAD, and the real firmware runs on six simulated boards. **It hasn't been built yet.** The pictures are renderings of the CAD in front of a real forest panorama, not photos.
@@ -21,7 +21,7 @@ It's finished in CAD, and the real firmware runs on six simulated boards. **It h
 |---|---|---|
 | <img src="v6-hanging-360/images/exploded.jpg" width="170"> | <img src="v6-hanging-360/images/section.jpg" width="270"> | <img src="v6-hanging-360/images/under.jpg" width="280"> |
 
-[Booklet (PDF)](v6-hanging-360/booklet/OpenCanopy_v6_Booklet.pdf) · [Print files](v6-hanging-360/stl/) · [CAD](v6-hanging-360/cad/) · [Wiring](v6-hanging-360/docs/04_WIRING.md) · [Code](v6-hanging-360/code/) · [Parts list](v6-hanging-360/parts_list.csv) · [Requirements](v6-hanging-360/docs/01_REQUIREMENTS.md) · [Test cases](v6-hanging-360/docs/02_TEST_CASES.md)
+[Booklet (PDF)](v6-hanging-360/booklet/OpenCanopy_v6_Booklet.pdf) · [Print files](v6-hanging-360/stl/) · [CAD](v6-hanging-360/cad/) · [Wiring](v6-hanging-360/docs/04_WIRING.md) · [Circuit board](v6-hanging-360/pcb/) · [Code](v6-hanging-360/code/) · [Parts list](v6-hanging-360/parts_list.csv) · [Requirements](v6-hanging-360/docs/01_REQUIREMENTS.md) · [Test cases](v6-hanging-360/docs/02_TEST_CASES.md)
 
 ## [Version 5: the low-cost box](v5-lowcost-360/)
 
@@ -45,7 +45,7 @@ Three wide-angle cameras, a Raspberry Pi 4, battery and motion sensors inside on
 
 - Not proven in the field yet. It's a work in progress.
 - The code has only been tested on a PC with fake hardware.
-- The circuit boards of versions 3 to 5 haven't been manufactured. Version 6 doesn't need any.
+- None of the circuit boards of versions 3 to 6 has been manufactured yet.
 - It is **not** known to be waterproof. Leak test it empty first.
 
 ## Version history

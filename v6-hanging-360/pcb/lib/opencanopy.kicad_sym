@@ -1,0 +1,229 @@
+(kicad_symbol_lib
+	(version 20251024)
+	(generator "opencanopy_gen")
+	(generator_version "1.0")
+	(symbol "MMA8452Q"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MMA8452Q"
+			(at 0 -16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "opencanopy:MMA8452Q_QFN-16_3x3mm_P0.5mm"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/MMA8452Q.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "3-axis accelerometer, 12 bit, I2C"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "MMA8452Q_0_1"
+			(rectangle
+				(start -10.16 13.97)
+				(end 10.16 -13.97)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "MMA8452Q_1_1"
+			(pin power_in line
+				(at -12.7 11.43 0)
+				(length 2.54)
+				(name "VDDIO"
+					(effects (font (size 1 1)))
+				)
+				(number "1"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin power_in line
+				(at -12.7 8.89 0)
+				(length 2.54)
+				(name "VDD"
+					(effects (font (size 1 1)))
+				)
+				(number "14"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin passive line
+				(at -12.7 6.35 0)
+				(length 2.54)
+				(name "BYP"
+					(effects (font (size 1 1)))
+				)
+				(number "2"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin input line
+				(at -12.7 3.81 0)
+				(length 2.54)
+				(name "SCL"
+					(effects (font (size 1 1)))
+				)
+				(number "4"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin bidirectional line
+				(at -12.7 1.27 0)
+				(length 2.54)
+				(name "SDA"
+					(effects (font (size 1 1)))
+				)
+				(number "6"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin input line
+				(at -12.7 -1.27 0)
+				(length 2.54)
+				(name "SA0"
+					(effects (font (size 1 1)))
+				)
+				(number "7"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin output line
+				(at 12.7 11.43 180)
+				(length 2.54)
+				(name "INT1"
+					(effects (font (size 1 1)))
+				)
+				(number "11"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin output line
+				(at 12.7 8.89 180)
+				(length 2.54)
+				(name "INT2"
+					(effects (font (size 1 1)))
+				)
+				(number "9"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin power_in line
+				(at 12.7 6.35 180)
+				(length 2.54)
+				(name "GND"
+					(effects (font (size 1 1)))
+				)
+				(number "5"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin power_in line
+				(at 12.7 3.81 180)
+				(length 2.54)
+				(name "GND"
+					(effects (font (size 1 1)))
+				)
+				(number "10"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin power_in line
+				(at 12.7 1.27 180)
+				(length 2.54)
+				(name "GND"
+					(effects (font (size 1 1)))
+				)
+				(number "12"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin no_connect line
+				(at 12.7 -1.27 180)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1 1)))
+				)
+				(number "3"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin no_connect line
+				(at 12.7 -3.81 180)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1 1)))
+				)
+				(number "8"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin no_connect line
+				(at 12.7 -6.35 180)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1 1)))
+				)
+				(number "13"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin no_connect line
+				(at 12.7 -8.89 180)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1 1)))
+				)
+				(number "15"
+					(effects (font (size 1 1)))
+				)
+			)
+			(pin no_connect line
+				(at 12.7 -11.43 180)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1 1)))
+				)
+				(number "16"
+					(effects (font (size 1 1)))
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)

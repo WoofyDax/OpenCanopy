@@ -23,7 +23,7 @@ Miady power bank with a 14 mm plug, height                             worst  4.
 Miady power bank, thickness                                            worst 12.40  usual 13.35 mm   goes together in 100.00 %   PASS
 pane in its recess                                                     worst -0.09  usual  0.60 mm   goes together in  99.90 %   PASS
 lens behind its pane in a cap                                          worst  0.25  usual  0.80 mm   goes together in 100.00 %   PASS
-card reader in its slot                                                worst  0.20  usual  0.75 mm   goes together in 100.00 %   PASS
+aerial of board 6 in front of the card recess                          worst  0.00  usual  0.30 mm   goes together in 100.00 %   PASS
 lenses see 160 degrees corner to corner and sit up to 0 degrees crooked: 100.00 % of all directions seen, worst unit 100.00 %   PASS
 lenses see 155 degrees corner to corner and sit up to 3 degrees crooked: 100.00 % of all directions seen, worst unit 100.00 %   PASS
 lenses see 145 degrees corner to corner and sit up to 4 degrees crooked: 100.00 % of all directions seen, worst unit 100.00 %   PASS

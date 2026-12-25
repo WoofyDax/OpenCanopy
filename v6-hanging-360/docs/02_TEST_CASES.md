@@ -12,15 +12,15 @@ Write results in [test_results.csv](test_results.csv).
 - **You need:** PC
 - **Do:** Run cad/build.py, cad/tolerance.py and cad/printable.py
 - **Passes if:** No overlaps; every direction from 1 m outward seen by a lens; drum, battery and door go in and out; every board can be moved into its mount, every screw reached and no solder joint covered; prints fit the bed; at least 99 % of randomly off-size parts still go together
-- **Status:** PASS (computer). 134 bodies, 0 overlaps, 17 board mounts reachable, 200,000 directions tried at five distances (cad/fit_report.txt); 200,000 cameras with random part sizes and 40 with crooked lenses (cad/tolerance_report.txt)
+- **Status:** PASS (computer). 130 bodies, 0 overlaps, 15 board mounts reachable, 200,000 directions tried at five distances (cad/fit_report.txt); 200,000 cameras with random part sizes and 40 with crooked lenses (cad/tolerance_report.txt)
 
 ### TC-02: Wiring checks
 
 - **Covers:** R-28, R-32
 - **You need:** PC
-- **Do:** Run wiring/stripboard.py, wiring/harness.py and code/test/check_pins.py
-- **Passes if:** Every connection present, no shorts, every deliberate mistake caught, every wire long enough, all pins match
-- **Status:** PASS (computer). 163 joints, 36 of 36 deliberate mistakes caught, 25 of 25 pins and 6 of 6 directions match
+- **Do:** Run pcb/run_board.sh, pcb/export_fab.sh, wiring/hub.py, wiring/harness.py and code/test/check_pins.py
+- **Passes if:** KiCad finds no error on the hub board and it matches its schematic; every part matches the pads of the part number on order; every wire long enough, all pins match
+- **Status:** PASS (computer). 0 errors, 0 unconnected pins, 45 of 45 parts match; at most 0.04 V lost in the copper; 25 of 25 pins and 6 of 6 directions match
 
 ### TC-03: Firmware logic and picture transfer
 
@@ -28,7 +28,7 @@ Write results in [test_results.csv](test_results.csv).
 - **You need:** PC
 - **Do:** Run code/test/run_tests.py
 - **Passes if:** All checks pass; 60 pictures arrive intact over a wire with errors; test video decodes
-- **Status:** PASS (computer). 12,236 of 12,236 checks, 60 of 60 pictures, 8 of 8 video frames
+- **Status:** PASS (computer). 16,305 of 16,305 checks, 60 of 60 pictures, 8 of 8 video frames
 
 ### TC-04: Governor, sway and stitching simulation
 
@@ -36,7 +36,7 @@ Write results in [test_results.csv](test_results.csv).
 - **You need:** PC
 - **Do:** 4,000 random scenes, half of them in wind; six simulated cameras built crooked, then calibrated; a 3D forest seen through the tube
 - **Passes if:** At least 80 % accepted from 1 to 4 m; at least 95 % of far and empty scenes rejected; seams within 0.5 degrees
-- **Status:** PASS (computer). 92 % accepted from 1 to 4 m, 100 % of far and 100 % of empty scenes rejected; with wind 100 % of empty scenes still rejected (6 % without the correction); seams 8.8 degrees off as built, 0.23 after calibration (worst of 6)
+- **Status:** PASS (computer). 90 % accepted from 1 to 4 m, 100 % of far and 100 % of empty scenes rejected; with wind 100 % of empty scenes still rejected (5 % without the correction); seams 8.8 degrees off as built, 0.23 after calibration (worst of 6)
 
 ### TC-05: Six virtual boards, then one real one
 
@@ -78,12 +78,12 @@ Write results in [test_results.csv](test_results.csv).
 - **Passes if:** Person at 4 m, bottle at 2 m, at least 80 degrees wide
 - **Status:** NOT RUN
 
-### TC-10: Stripboards
+### TC-10: Hub board
 
 - **Covers:** R-28
-- **You need:** 2 finished stripboards, meter
-- **Do:** Follow the wiring list with a meter: every connection, no short from 5 V to ground; lamp stays off while the board starts; 3.3 V supply
-- **Passes if:** 3.2 to 3.4 V with one lamp lit; lamp dark at start-up
+- **You need:** The hub board as delivered, bench supply, meter, one lamp
+- **Do:** Before anything is plugged in: no short from 5 V to ground; supply at 5 V, limited to 0.2 A: 3.3 V on every lamp plug; then limited to 1.5 A: one lamp, switched on by joining pin 47 of its board plug to 3.3 V
+- **Passes if:** 3.2 to 3.4 V without and with a lamp lit; lamps dark while pin 47 is open
 - **Status:** NOT RUN
 
 ### TC-11: Six boards on the desk

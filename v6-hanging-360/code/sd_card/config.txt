@@ -21,5 +21,4 @@ steady=1                 # 1 = undo sway and twist of the hanging camera before 
 accept_above=1           # 1 = also keep climbing and flying animals above the horizon, whose distance cannot be judged
 upside_down=0            # only used if the tilt sensor is missing: 1 = the camera hangs upside down
 camera_flip=0            # 1 = the photos come out upside down when the camera is held with its ribbon pointing down (test TC-07 tells you).  Must be right, the distance estimate depends on it
-tilt_turn=0              # how the tilt sensor board is turned: 0, 90, 180 or 270 (test TC-31 tells you)
 min_free_mb=200

@@ -67,5 +67,3 @@ def cut(s, b, clip):
 def wire(name, col, clip="above"): s = N(name); b = s.bsdf(col, s.map(s.noise(s.obj(), 500., 2.), .3, .7, .30, .46), 0., None, Specular_IOR_Level=.5); return s.done(cut(s, b, clip))
 def hdpe(name): s = N(name); return s.done(s.bsdf((.80, .80, .765), .34, 0., None, Subsurface_Weight=.7, Subsurface_Radius=(1, .9, .75), Subsurface_Scale=.0022, Specular_IOR_Level=.45))
 def lamp(name, col, strength=0.): s = N(name); b = s.bsdf((.12, .11, .10), .3, .6); q = s.t.nodes[-1]; q = next(n for n in s.t.nodes if n.type == "BSDF_PRINCIPLED"); q.inputs["Emission Color"].default_value = (*col, 1); q.inputs["Emission Strength"].default_value = strength; return s.done(b)
-def stripboard(name):                                              # brown paper laminate; on the copper side 2 mm strips with bare gaps
-    s = N(name); o = s.obj(); sp = s.n("SeparateXYZ"); s.l(o, sp.inputs[0]); g = s.n("NewGeometry"); fib = s.noise(s.vm("MULTIPLY", o, (900., 90., 900.)), 1., 4.); c = s.mix(fib, (.30, .165, .060, 1), (.44, .265, .105, 1)); return s.done(s.bsdf(c, s.map(fib, .3, .7, .30, .44), 0., None, Coat_Weight=.15, Coat_Roughness=.2))

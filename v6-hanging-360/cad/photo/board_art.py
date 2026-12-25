@@ -1,6 +1,6 @@
 """Draws the printed faces of the circuit boards (solder mask, copper, pads, white print) for the photo-like renderings.   python board_art.py OUT_FOLDER
-Drawn from the sellers' photos: positions are real, the hidden copper tracks are only plausible.  Two pictures per face: NAME.png (colour) and NAME_m.png (red = bare metal, green = roughness, blue = height)."""
-import math, os, random, sys
+Drawn from the sellers' photos: positions are real, the hidden copper tracks are only plausible.  The hub board is drawn from its KiCad file: run  ../../pcb/shapes.py board.kicad_pcb ASSETS/hub.json  first.  Two pictures per face: NAME.png (colour) and NAME_m.png (red = bare metal, green = roughness, blue = height)."""
+import json, math, os, random, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True); PX = 48
 FONT = next(p for p in (r"C:\Windows\Fonts\bahnschrift.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf") if os.path.exists(p))
@@ -85,25 +85,21 @@ def lamp(front):                                                                
     else: f.ring(-ox, 0, 4.2, 0, G); [f.ring(-ox + 3.6*math.cos(k*.785), 3.6*math.sin(k*.785), .16, .15) for k in range(8)]; f.text(-ox - 10.8, 7.6, "+", 2.2); f.text(-ox - 10.8, -7.6, "-", 2.2); vias(f, 12, -ox - 11, -ox - 6, -8, 8); f.tr([(-ox - 7, 6), (-ox - 9, 3), (-ox - 9, -6)], .3)
     f.save("lamp_front" if front else "lamp_back")
 BLU, BLUT = (12, 48, 128), (22, 66, 156)
-def rtc(): f = Face(14, 13.5, BLU, BLUT); vias(f, 14, -6, 6, -3, 6); [f.pad(-4.445 + 1.27*i, 4.65, .6, 1.9) for i in range(8)]; [f.pad(-4.445 + 1.27*i, -4.65, .6, 1.9) for i in range(8)]; [f.ring(-5.08 + 2.54*i, -5.3, .85, .5, (212, 172, 100)) for i in range(5)]; f.text(0, 6.1, "+ D C NC -", .9); f.save("rtc")
-def tilt():
-    f = Face(20.5, 15, BLU, BLUT); vias(f, 26, -9, 9, -6, 3); bus(f, (0, 0), (-7, 5), 5, .5); bus(f, (0, 0), (7, 5), 5, .5)
-    for i, t in enumerate("GND VCC CS INT1 INT2 SDO SDA SCL".split()): x = -8.89 + 2.54*i; f.ring(x, 6.0, .9, .5, (212, 172, 100)); f.text(x, 3.6, t, .85, 90)
-    for v in (-1, 1): f.ring(v*8.2, -5.4, 1.9, 1.5, (212, 172, 100))
-    f.text(0, -6.2, "GY-291", 1.2); [f.pad(-2.0 + .8*i, y, .5, .8) for i in range(6) for y in (-3.0, .1)]; [f.pad(x + d, -3.0, .7, .8) for x in (-5.2, 5.2) for d in (-.8, .8)]; f.save("tilt")
-def sd():
-    f = Face(22.8, 25.4, (10, 62, 140), (20, 82, 168)); vias(f, 24, -10, 10, -9, 11); bus(f, (0, -2), (0, -9), 7, 2.54, .25)
-    for i, t in enumerate("3V GND CLK SO SI CS D1 D2".split()): x = -8.89 + 2.54*i; f.ring(x, -11.0, .95, .5, (212, 172, 100)); f.text(x, -8.6, t, .95, 90)
-    for v in (-1, 1): f.ring(v*8.9, 10.2, 1.9, 1.25, (212, 172, 100))
-    f.save("sd")
-def buck():
-    f = Face(10.2, 16.5, (10, 62, 140), (20, 82, 168)); vias(f, 12, -4, 4, -4, 4); f.ring(-2.9, 6.1, 1.9, 1.25, (212, 172, 100)); [f.pad(1.2 + d, -1.2, 1.0, 3.2) for d in (-1.7, 1.7)]
-    for i, t in enumerate("GND 3V Vin EN".split()): f.ring(-3.81 + 2.54*i, -6.9, .9, .5, (212, 172, 100)); f.text(-3.81 + 2.54*i, -4.6, t, .85, 90)
-    f.save("buck")
+def rtc(): f = Face(14, 13.5, BLU, BLUT); vias(f, 14, -6, 6, -3, 6); [f.pad(-4.445 + 1.27*i, 4.65, .6, 1.9) for i in range(8)]; [f.pad(-4.445 + 1.27*i, -4.65, .6, 1.9) for i in range(8)]; [f.ring(-5.08 + 2.54*i, 5.3, .85, .5, (212, 172, 100)) for i in range(5)]; f.text(0, -6.1, "DS3231", .9); f.save("rtc")
+def hub():                                                                           # the hub board, drawn from its production data (../../pcb/shapes.py)
+    d = json.load(open(os.path.join(OUT, "..", "hub.json"))); W_, H_ = 45.72, 81.28
+    for side, flip in (("F", 1), ("B", -1)):
+        f = Face(W_, H_, (9, 58, 32), (17, 88, 47), .28); q = lambda P: [f.p(flip*(x - W_/2), H_/2 - y) for x, y in P]
+        for P in d["layers"][side + "_Cu"]: f.dc.polygon(q(P), f.track); f.dm.polygon(q(P), (0, f.rough + 6, 165))
+        for x, y, r in d["vias"]:
+            a, b = f.p(flip*(x - W_/2), H_/2 - y); k = r*PX*.5; f.dc.ellipse((a - k, b - k, a + k, b + k), (6, 40, 22)); f.dm.ellipse((a - k, b - k, a + k, b + k), (0, f.rough, 60))
+        for P in d["layers"][side + "_Mask"]: f.dc.polygon(q(P), (200, 200, 194)); f.dm.polygon(q(P), (255, 62, 205))
+        for P in d["layers"][side + "_Silk"]: f.dc.polygon(q(P), (228, 229, 224)); f.dm.polygon(q(P), (0, 165, 182))
+        f.save("hub_front" if side == "F" else "hub_back")
 def bank():                                                                          # printed side of the power bank, 61 x 91.4: plain text, no brand
     f = Face(61, 91.4, (22, 23, 25), (22, 23, 25), .50); f.dm.rectangle((0, 0, 9999, 9999), (0, 128, 128)); c = (150, 152, 152); f.text(0, 24, "5000 mAh", 5.6, 0, c); [f.text(0, 14 - 2.6*i, t, 1.35, 0, c) for i, t in enumerate(("POWER BANK   3.7 V / 18.5 Wh", "INPUT  5 V  2 A", "OUTPUT  5 V  2.4 A"))]; f.text(0, -36, "Do not open, crush, heat above 60 C or put in fire.", 1.0, 0, c); f.save("bank")
 def flex():                                                                          # 6 mm wide camera cable, 60 mm long
     f = Face(6, 60, (168, 96, 14), (112, 62, 10), .22)
     for i in range(16): x = -2.55 + .34*i; f.dc.line([f.p(x, 30), f.p(x, -30)], (206, 132, 30), round(.17*PX)); f.dm.line([f.p(x, 30), f.p(x, -30)], (90, 60, 170), round(.17*PX))
     f.text(0, 6, "OV5640-75MM", 2.0, 90, (232, 224, 200)); f.save("flex")
-esp_front(); esp_back(); can(); lamp(True); lamp(False); rtc(); tilt(); sd(); buck(); bank(); flex(); print("drawn", len(os.listdir(OUT)))
+esp_front(); esp_back(); can(); lamp(True); lamp(False); rtc(); hub(); bank(); flex(); print("drawn", len(os.listdir(OUT)))

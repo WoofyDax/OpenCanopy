@@ -12,7 +12,7 @@ w("01_REQUIREMENTS.md", "# Requirements\n\n" + BACK + "Each line starts from wha
 done = [t for t in TC if t[6].startswith("PASS")]
 w("02_TEST_CASES.md", f"# Test cases\n\n{BACK}{len(TC)} cases. {len(done)} have passed, all of them checks that run on a computer. One is partly done. The rest need hardware and have **not been run**.\n\nWrite results in [test_results.csv](test_results.csv).\n\n" + "\n".join(f"### {t[0]}: {t[1]}\n\n- **Covers:** {t[2].replace(' ', ', ')}\n- **You need:** {t[3]}\n- **Do:** {t[4]}\n- **Passes if:** {t[5]}\n- **Status:** {t[6]}" + (f". {t[7]}" if t[7] else "") + "\n" for t in TC) + "\n## Gates\n\n" + tab(["Gate", "Cases"], [["1. Order the rest of the parts", "TC-01 to TC-04, then TC-05, TC-07, TC-08, TC-09, TC-15 and TC-17 with one camera, one lamp and the power bank"], ["2. Build the full unit", "TC-06, TC-10, TC-11"], ["3. Leave the bench", "TC-12 to TC-14, TC-16, TC-18 to TC-22, TC-27, TC-30, TC-31"], ["4. Go outside", "TC-23 to TC-26, TC-32"], ["5. Go to the rainforest", "TC-28, TC-29"]]))
 with open(os.path.join(H, "test_results.csv"), "w", newline="", encoding="utf-8") as f:
-    q = csv.writer(f); q.writerow(["Case", "Title", "Requirements", "Pass rule", "Date", "Who", "Measured", "Pass or fail", "Notes"]); [q.writerow([t[0], t[1], t[2], t[5], "2026-12-23" if t[6].startswith("PASS") else "", "", t[7], "pass (computer)" if t[6].startswith("PASS") else "partly run" if t[6].startswith("PARTLY") else "", ""]) for t in TC]
+    q = csv.writer(f); q.writerow(["Case", "Title", "Requirements", "Pass rule", "Date", "Who", "Measured", "Pass or fail", "Notes"]); [q.writerow([t[0], t[1], t[2], t[5], "2026-12-25" if t[6].startswith("PASS") else "", "", t[7], "pass (computer)" if t[6].startswith("PASS") else "partly run" if t[6].startswith("PARTLY") else "", ""]) for t in TC]
 
 w("03_PARTS_CHECK.md", "# What was checked about each part\n\n" + BACK + "A part that fits on paper can still surprise you, so each risky one has a small test before you buy the rest.\n\n" + tab(["Part", "What was checked", "Price", "Link"], [[f"{b['Qty']} x {b['Part']}" + (f" ({b['Maker number or listing']})" if b["Maker number or listing"] else ""), b["What was checked"] or "-", f"${float(b['Unit USD']):.2f} each, {b['Price status']}", f"[page]({b['Link']})" if b["Link"] else "-"] for b in BOM]) + """
 ## Still unknown, most important first
@@ -24,6 +24,7 @@ w("03_PARTS_CHECK.md", "# What was checked about each part\n\n" + BACK + "A part
 | Does your power bank stay on? | if it switches off, the camera is dead until somebody presses its button | TC-15, 72 hours on a shelf |
 | Exact size and roundness of the tube | it sits in a printed groove at both ends | coupon 1 |
 | Exact size of the camera board that arrives | makers differ by a millimetre or so | coupon 4 |
+| Does the memory card in board 6 come out easily by hand? | it sits 2 cm up in the battery bay, behind a window | the finished lower cap and one board |
 | Which way up the camera delivers its pictures | the distance estimate needs to know where the ground is. One line in config.txt turns it round | TC-07, one camera |
 | Lamp current | sets the peak load | TC-08 |
 | Does lamp light creep along the tube wall into a lens? | it would fog the night pictures. A black ring with foam sits between them | TC-18 |
@@ -38,18 +39,18 @@ CON = list(csv.DictReader(open(os.path.join(R, "wiring", "connections.csv"), enc
 _h = open(os.path.join(R, "wiring", "harness.txt"), encoding="utf-8").read().split("\n"); HAR = tab(["Wires", "How many", "Length, mm"], [[m[1].strip().replace("board", "Board").replace("lamp", "Lamp").replace("extension", "Extension").replace("card", "Card").replace("battery", "Battery"), m[2], f"{m[3]} to {m[4]}" if m[3] != m[4] else m[3]] for m in (re.match(r"(.{26}) +(\d+) wires +(\d+) to +(\d+) mm", l) for l in _h) if m])
 w("04_WIRING.md", "# Wiring\n\n" + BACK + """![Block diagram](../images/block_diagram.svg)
 
-**There is no custom circuit board.** Wires are soldered straight to the numbered holes of the six camera boards. Two pieces of stripboard, cut from one $12 sheet, do the rest.
+**One board does all the joining, and it comes finished from a factory.** The clock module and the battery lead go straight onto it, and every camera board and lamp gets a plug on it. What is left to solder is 81 wires, each into a hole with its number printed next to it, or onto a lamp.
 
 ## Wires on every camera board
 
-The pin number is printed next to each hole. Use the 40 cm socket-to-socket ribbon and cut each wire to the length in the table: one socket end for the plug, one bare end to solder. The leftovers make the links on the stripboards.
+The pin number is printed next to each hole. Use the 40 cm socket-to-socket ribbon and cut each wire to the length in the table: one socket end for the plug, one bare end to solder.
 
 """ + tab(["Hole", "Connection", "Goes to"], [[c["Pin or hole"], c["Connection"].replace("1", "") if c["Connection"].startswith("GATE") else c["Connection"], c["To"]] for c in CON if c["From"] == "Camera board 1"]) + """
 Boards 5 and 6 have one motion sensor each, so they use no wire on pin 14.
 
-Board 6 leads the others and gets seven more wires:
+Board 6 leads the others and gets three more wires, for the clock and the tilt sensor:
 
-""" + tab(["Hole", "Connection", "Goes to"], [[c["Pin or hole"], c["Connection"], c["To"]] for c in CON if c["From"] == "Camera board 6"][-7:]) + """
+""" + tab(["Hole", "Connection", "Goes to"], [[c["Pin or hole"], c["Connection"], c["To"]] for c in CON if c["From"] == "Camera board 6"][-3:]) + """
 | Board | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Looks | front | left, turned on edge | back | right, turned on edge | straight up | straight down |
@@ -66,23 +67,27 @@ Measured along its way through the CAD model by `wiring/harness.py`, with some r
 
 ## Hub board (46 x 81 mm)
 
-![Hub, parts side](../images/stripboard_hub.svg)
+![Hub board](../images/hub_board.jpg)
 
-![Hub, copper side](../images/stripboard_hub_copper.svg)
+It arrives with every part on it. [How to order it](../pcb/README.md) takes about ten minutes. Then you only plug things in:
 
-The six transistors must face the way the picture shows: metal tab to the right for lamps 1 to 3, to the left for lamps 4 to 6.
+| Place on the board | What goes there |
+|---|---|
+| BOARD 1 to BOARD 6 | six wires from that camera board. The number under each pin is the number of the hole the wire is soldered to |
+| BOARD 6, lower right (3V3, 19, 20) | the three extra wires of board 6. The three pins beside them, marked empty, stay empty |
+| LAMP 1 to LAMP 6 | the two wires of that lamp, on - and +. Swapped, the lamp should simply stay dark |
+| CLOCK | the clock module, pushed on so that it covers the printed box, its battery towards the board |
+| 5 V IN | the two bare ends of the battery lead: **red to +, black to -**. Swapped, a diode and the fuse are there to protect the rest, but do not test that |
 
-In the tube the hub stands upright with its parts to the front and the **5 V input at the top left**. Three M3 screws with washers hold it at the edges. Trim the solder tails on the back to 1.5 mm, because board 6 sits right behind it.
+Look twice at the six board plugs. Pushed on the wrong way round, one of them would put 5 V on a pin that cannot take it.
 
-## Clock board (28 x 58 mm)
+In the tube the board stands upright with its parts to the front and the **5 V input at the bottom left**. Three M3 screws with washers hold it at the edges.
 
-![Clock board, parts side](../images/stripboard_clock.svg)
+The battery lead comes up through a hole in the battery bay. Tie a knot in it inside the bay, so that a pull on the plug never reaches the screws of the terminal.
 
-![Clock board, copper side](../images/stripboard_clock_copper.svg)
+**The memory card** sits in the slot that board 6 already has. It looks down into the battery bay through a small window, so no card reader and no card wires are needed. When everything works, close the bay off from the tube: a thin bead of silicone all round the window before board 6 goes on, none in the slot, and silicone in the hole of the battery lead. Push the card in once from below while the silicone is soft, to see that the way is free.
 
-It stands upright in the tube with its parts facing camera 1, card reader wires at the bottom. Two M3 x 6 screws with washers hold it; put in the lower one before you plug on the clock.
-
-Every joint is listed in [connections.csv](../wiring/connections.csv). `wiring/stripboard.py` draws these pictures and checks them: it follows every strip, cut and wire and compares the result with the list of connections. Then it leaves out each cut and each wire in turn, to make sure the check would notice.
+Every connection is listed in [connections.csv](../wiring/connections.csv). The plugs are defined once, in `wiring/hub.py`; the circuit board, the wire lengths and the comparison with the firmware all read them from there.
 
 ## Give each board its number
 
@@ -96,7 +101,7 @@ Flash the same program on all six (`pio run -t upload`, socket marked USB-UART).
 3. Cover the red power light on every camera board with a dot of black tape. It never goes out, and you do not want it near a lens.
 4. Power **one** board over USB, on its own. It should print its number and "camera=ok".
 5. Plug the boards into the hub one at a time. Board 6 writes what it finds to `boot.txt`.
-6. Leave the USB cable out once the battery is connected. On board 6 the pins of the second USB socket (19 and 20) belong to the clock.
+6. Leave the USB cable out once the battery is connected. On board 6 the pins of the second USB socket (19 and 20) belong to the clock and the tilt sensor.
 7. Once everything hangs together, put an empty file called `setlevel.txt` on the card, let the camera hang still and switch it on. It remembers this as "straight".
 """)
 
@@ -106,7 +111,7 @@ Print this page and keep it in the case.
 
 **Hang it up**
 
-1. Full power bank and empty card in from below. If the bank has a button, press it. Close the door, tighten the thumb screw.
+1. Empty card, then the full power bank, in from below. If the bank has a button, press it. Close the door, tighten the thumb screw.
 2. Throw a line over a branch and pull the camera up. Use dull, dark cord: the lamp on top lights it up at night. Best is a line between **two** branches or trunks: it twists less, and nothing at all is hidden from view.
 3. Lens height 1 to 1.5 m for ground animals. No leaf or twig within half a metre.
 4. Tie a thin line from one lower eye to something fixed. It stops most of the twisting.
@@ -124,7 +129,7 @@ Print this page and keep it in the case.
 **Every 8 hours**
 
 1. Lower the camera on its line, or reach up from below. Dry your hands.
-2. Thumb screw, door, card, power bank. Put the charged one in and close it again.
+2. Thumb screw, door, power bank out. The card is behind the window in the front wall of the bay: pull it straight down. New card, printed side towards the battery bay, then the charged power bank. Close the door.
 3. Pull it back up. Wait for green.
 4. Never take the caps off. The lenses stay sealed.
 

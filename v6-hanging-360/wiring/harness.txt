@@ -1,27 +1,25 @@
 board 1 to hub              6 wires  100 to 132 mm
 board 1 to sensors          6 wires  156 to 211 mm
-lamp 1                      2 wires  167 to 170 mm
+lamp 1                      2 wires  164 to 167 mm
 board 2 to hub              6 wires  112 to 145 mm
 board 2 to sensors          6 wires  173 to 210 mm
-lamp 2                      2 wires  179 to 181 mm
+lamp 2                      2 wires  177 to 179 mm
 board 3 to hub              6 wires  117 to 156 mm
 board 3 to sensors          6 wires  156 to 211 mm
-lamp 3                      2 wires  247 to 247 mm
+lamp 3                      2 wires  244 to 244 mm
 board 4 to hub              6 wires  112 to 140 mm
 board 4 to sensors          6 wires  173 to 210 mm
-lamp 4                      2 wires  214 to 215 mm
+lamp 4                      2 wires  211 to 212 mm
 board 5                     6 wires   35 to  60 mm
-extension to the top cap    8 wires  257 to 268 mm
+extension to the top cap    8 wires  257 to 266 mm
 board 5 to sensors          3 wires   40 to  80 mm
 lamp 5                      2 wires   52 to  52 mm
-board 6 to hub              6 wires  107 to 121 mm
-board 6 to sensors          3 wires  129 to 169 mm
-lamp 6                      2 wires   84 to  84 mm
-board 6 to clock            7 wires  147 to 180 mm
-card reader                 6 wires   53 to  62 mm
-battery lead                2 wires  166 to 166 mm
-85 wires end in a socket; longest 247 mm, 12 longer than 200 mm
-cut from 40 cm socket-socket wires: 43 of the 80 in two ribbons
-8 wires of 30 cm with a socket and a pin run from the hub to the top cap; longest needed 268 mm
-camera ribbons: longest way from lens to connector 46 mm, the ribbon has 71 mm
+board 6 to hub              9 wires   89 to 121 mm
+board 6 to sensors          3 wires  128 to 163 mm
+lamp 6                      2 wires   86 to  87 mm
+battery lead                2 wires  124 to 124 mm
+81 wires end in a socket; longest 244 mm, 12 longer than 200 mm
+cut from 40 cm socket-socket wires: 41 of the 80 in two ribbons
+8 wires of 30 cm with a socket and a pin run from the hub to the top cap; longest needed 266 mm
+camera ribbons: longest way from lens to connector 45 mm, the ribbon has 71 mm
 every wire on the list is long enough   PASS

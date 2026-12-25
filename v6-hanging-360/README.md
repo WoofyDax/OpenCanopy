@@ -2,7 +2,7 @@
 
 [Back to the main page](../README.md)
 
-A 360° night camera trap that hangs in a tree and sees **every** direction: around, up and down. Six small cameras in a clear tube, one trigger, one memory card, no custom circuit board.
+A 360° night camera trap that hangs in a tree and sees **every** direction: around, up and down. Six small cameras in a clear tube, one trigger, one memory card, and one circuit board that arrives ready made.
 
 <img src="images/hero.jpg" width="430">
 
@@ -16,9 +16,9 @@ A 360° night camera trap that hangs in a tree and sees **every** direction: aro
 |---|---|---|---|
 | How much of all directions it sees | 48 % | 86 % | **100 %** (99.7 % hung from a single branch) |
 | Shape | clear tube | box with flat windows on a stake | **clear tube on four cords** |
-| Custom circuit board | yes | yes, five small ones | **none** |
-| Parts, first camera | $485 | **$228** | $279 |
-| Each one after that | about $392 | **about $201** | about $238 |
+| Circuit boards to order | one large one | five small ones | **one, arrives assembled** |
+| Parts, first camera | $485 | **$228** | $289 |
+| Each one after that | about $392 | **about $201** | about $226 |
 | Run time, 10 events an hour | 14 h on a $45 pack | 28 h on a $9 power bank | **28 h on an $8 power bank** |
 | Works while the wind moves it | no | no | **yes, in simulation** |
 | Knows when it hangs crooked | no | no | **yes, tilt sensor** |
@@ -29,8 +29,8 @@ If you only need to look around and up, version 5 is cheaper. If it goes into a 
 
 | | Min | Typical | Max | How I know |
 |---|---|---|---|---|
-| Battery life, 10 events an hour | 12.2 h | 28.4 h | 54.9 h | calculated |
-| Battery life at the 25 per hour limit | 10.2 h | 23.7 h | 43.7 h | calculated |
+| Battery life, 10 events an hour | 12.2 h | 28.3 h | 54.6 h | calculated |
+| Battery life at the 25 per hour limit | 10.2 h | 23.6 h | 43.6 h | calculated |
 | Height | | 224 mm | 240 mm limit | CAD |
 | Width: tube, rain hat, cord eyes | 100 mm | 118 mm | 133 mm | CAD |
 | Weight with battery | | 0.88 kg | 1.0 kg limit | estimated |
@@ -39,7 +39,7 @@ If you only need to look around and up, version 5 is cheaper. If it goes into a 
 | A 30 cm animal in the picture | 43 px at 5 m | 72 px at 3 m | 213 px at 1 m | calculated |
 | Peak current | | | 2.2 A of 2.4 A | calculated |
 
-Prices don't include shipping, duty or tax. Nearly all of them were read on the seller's page on 24 December 2026. **[Parts list with links](parts_list.csv)**: it also names the option to pick, because the first price a listing shows is often for another version.
+Prices don't include shipping, duty or tax. Most of them were read on the seller's page on 24 and 25 December 2026. The hub board, $48 for the smallest order of two, is my estimate from the maker's price list. **[Parts list with links](parts_list.csv)**: it also names the option to pick, because the first price a listing shows is often for another version.
 
 ## What's in this folder
 
@@ -48,7 +48,8 @@ Prices don't include shipping, duty or tax. Nearly all of them were read on the 
 | [`booklet/`](booklet/) | the full write-up as a PDF |
 | [`stl/`](stl/) | print files, already turned the right way up |
 | [`step/`](step/), [`cad/`](cad/) | STEP files and the CadQuery source |
-| [`wiring/`](wiring/) | stripboard drawings, every connection, and the program that checks them |
+| [`pcb/`](pcb/) | the hub board: KiCad files, the files to order it with, and [how to order it](pcb/README.md) |
+| [`wiring/`](wiring/) | every connection and the length of every wire |
 | [`code/`](code/) | ESP32 firmware, PC tests, the six-board simulator, settings file for the card |
 | [`tools/`](tools/) | calibration and the 360° picture joiner, with an example |
 | [`docs/`](docs/) | [requirements](docs/01_REQUIREMENTS.md), [test cases](docs/02_TEST_CASES.md), [parts check](docs/03_PARTS_CHECK.md), [wiring](docs/04_WIRING.md), [field card](docs/05_FIELD_CARD.md), [one picture from six](docs/06_ONE_PICTURE.md) |
@@ -99,10 +100,10 @@ ASA for outdoors, 0.2 mm layers, 4 walls, 30 % infill. Everything fits a 180 × 
 ## Put it together
 
 1. Flash the same firmware on all six camera boards (`cd code`, `pio run -t upload`, socket marked USB-UART). Type each one's number, 1 to 6, into the serial monitor. Test each alone with its camera and lamp.
-2. Build the two stripboards from the drawings in [wiring](docs/04_WIRING.md). Check every line with a meter.
+2. [Order the hub board](pcb/README.md) with the files in `pcb/hub`. When it arrives, measure it before you plug anything in ([TC-10](docs/02_TEST_CASES.md)), then push the clock onto it.
 3. Pull the black lens cup and the light sensor off each lamp board, down to the bare LED (see below). Seal sensors and panes into both caps with neutral-cure silicone, fix lamps and lens plates. Wait a day.
-4. Solder the wires to the boards, cut to the [lengths in the table](docs/04_WIRING.md#how-long-each-wire-has-to-be). Every board is held at its edges by M3 screws with washers.
-5. **Lower cap:** card reader into its slot in the sleeve, camera 6 with its lens plate and lamp, board 6, then the hub in front of it, then the clock board. Epoxy the two wire holes.
+4. Solder the 81 wires to the camera boards and lamps, cut to the [lengths in the table](docs/04_WIRING.md#how-long-each-wire-has-to-be). Every board is held at its edges by M3 screws with washers.
+5. **Lower cap:** camera 6 with its lens plate and lamp. A thin bead of silicone all round the card window, then press board 6 onto it, without a card and without silicone in the slot. Try the card once from below while it is still soft. Hub in front of it. Battery lead up through its hole, a knot inside the bay, silicone in the hole, red to + and black to -.
 6. **Rack onto the sleeve first**, two M3 x 12 screws. After that, boards 2 and 4: lower edge into the groove, push upright, one M3 x 6 at the top. Then boards 1 and 3 from outside, two M3 x 6 each. Their wires go down through the openings to the hub.
 7. **Top cap:** camera 5 with its lens plate, lamp, then board 5 with four M3 x 12.
 8. Lower the black drum over the rack; the four lenses slip into its slots, the lamp wires go down through the rack. A drop of glue locks each lens, two dabs hold the drum. Plug everything together, top cap beside it, and test all six boards.
@@ -116,8 +117,9 @@ ASA for outdoors, 0.2 mm layers, 4 walls, 30 % infill. Everything fits a 180 × 
 python cad/build.py                 # rebuilds every part, checks fit and traces 200,000 directions
 python wiring/harness.py            # is every wire on the list long enough?
 python cad/tolerance.py             # what if parts are a little off-size and lenses sit crooked?
-python wiring/stripboard.py         # draws and checks both stripboards
-python code/test/run_tests.py       # 12,000 checks, 4,000 simulated scenes, half of them in wind, and junk data
+python wiring/hub.py                # the plugs of the hub board
+bash pcb/run_board.sh               # draws and routes the hub board, then KiCad checks it (needs KiCad 10)
+python code/test/run_tests.py       # 16,000 checks, 4,000 simulated scenes, half of them in wind, and junk data
 python code/test/check_pins.py      # pins and directions: firmware, wiring list and CAD
 python code/test/sim/run_sim.py     # the real firmware on six simulated boards (slow the first time)
 python tools/test_stitch.py         # six crooked cameras, calibrated and joined (slow, about 40 minutes)
@@ -134,6 +136,8 @@ cd code && pio run                  # builds the firmware
 - **The power bank.** The trick that keeps it awake has to be tried on the exact model.
 - **Real wind.** The correction for swaying was tested on drawn scenes. Real leaves move too, each in its own way. Tie a guide line to one lower eye.
 - **Lamp light in the tube.** A black ring with foam keeps it away from the lenses. Whether that is enough has to be seen in a dark room.
+- **The hub board.** It has never been made. KiCad finds no errors and every part matches the maker's library, but the first two are test pieces: measure them on their own first (TC-10).
+- **The card window.** The memory card sits in board 6, which closes a small window between the battery bay and the tube. Silicone fills the gap around it, but a little damp air can still pass through the slot itself. The drying packs have to deal with that; the rain and humidity tests will show whether they can. To take board 6 out again, cut the silicone with a thin blade.
 - **Board 6.** If one of the others dies, the rest carry on. If board 6 dies, nothing is saved.
 - **Small, far animals.** Wildlife software finds a 30 cm animal reliably only up to about 1.5 m, or 2 m with the enlarging option. A person sees more.
 - An animal closer than about 0.6 m right on a seam can look doubled in the joined picture.

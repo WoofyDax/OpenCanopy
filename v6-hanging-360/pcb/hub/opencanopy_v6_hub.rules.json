@@ -1,0 +1,78 @@
+{
+  "rules": {
+    "min_clearance": 0.15,
+    "min_track_width": 0.2,
+    "min_via_diameter": 0.6,
+    "min_through_hole_diameter": 0.3,
+    "min_copper_edge_clearance": 0.3,
+    "min_resolved_spokes": 1,
+    "min_text_height": 0.7,
+    "min_text_thickness": 0.1
+  },
+  "classes": [
+    {
+      "name": "Default",
+      "clearance": 0.2,
+      "track_width": 0.25,
+      "via_diameter": 0.7,
+      "via_drill": 0.35
+    },
+    {
+      "name": "Power",
+      "clearance": 0.2,
+      "track_width": 0.8,
+      "via_diameter": 0.8,
+      "via_drill": 0.4
+    },
+    {
+      "name": "Ground",
+      "clearance": 0.2,
+      "track_width": 0.4,
+      "via_diameter": 0.7,
+      "via_drill": 0.35
+    }
+  ],
+  "patterns": [
+    [
+      "Power",
+      "+5V_IN"
+    ],
+    [
+      "Power",
+      "+3V3_LAMP"
+    ],
+    [
+      "Power",
+      "LAMP1-"
+    ],
+    [
+      "Power",
+      "LAMP2-"
+    ],
+    [
+      "Power",
+      "LAMP3-"
+    ],
+    [
+      "Power",
+      "LAMP4-"
+    ],
+    [
+      "Power",
+      "LAMP5-"
+    ],
+    [
+      "Power",
+      "LAMP6-"
+    ],
+    [
+      "Ground",
+      "GND"
+    ],
+    [
+      "Ground",
+      "+5V"
+    ]
+  ],
+  "route_clearance": 0.24
+}

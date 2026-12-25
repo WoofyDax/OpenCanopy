@@ -1,0 +1,568 @@
+{
+ "lcsc": {
+  "P1": "C492405",
+  "P2": "C492405",
+  "P3": "C492405",
+  "P4": "C492405",
+  "P5": "C492405",
+  "P6": "C492405",
+  "P7": "C492405",
+  "L41": "C492405",
+  "L52": "C492405",
+  "L63": "C492405",
+  "Q1": "C20917",
+  "R1": "C25804",
+  "Q2": "C20917",
+  "R2": "C25804",
+  "Q3": "C20917",
+  "R3": "C25804",
+  "Q4": "C20917",
+  "R4": "C25804",
+  "Q5": "C20917",
+  "R5": "C25804",
+  "Q6": "C20917",
+  "R6": "C25804",
+  "R7": "C25804",
+  "R8": "C25804",
+  "J1": "C8465",
+  "F1": "C883162",
+  "D1": "C8678",
+  "C1": "C15008",
+  "C2": "C15008",
+  "C3": "C45783",
+  "C4": "C45783",
+  "U1": "C141836",
+  "L1": "C279948",
+  "R9": "C25803",
+  "R10": "C31850",
+  "C5": "C45783",
+  "C6": "C45783",
+  "U2": "C492405",
+  "R12": "C22775",
+  "R13": "C25804",
+  "R14": "C25804",
+  "U3": "C11360",
+  "C7": "C15850",
+  "C8": "C14663",
+  "C9": "C14663"
+ },
+ "parts": [
+  {
+   "ref": "P1",
+   "value": "BOARD 1",
+   "fp": "opencanopy:PinHeader_1x06_P2.54mm_Edge",
+   "nets": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "TRIG",
+    "4": "BUS_A",
+    "5": "BUS_B",
+    "6": "GATE1"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "P2",
+   "value": "BOARD 2",
+   "fp": "opencanopy:PinHeader_1x06_P2.54mm_Edge",
+   "nets": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "TRIG",
+    "4": "BUS_A",
+    "5": "BUS_B",
+    "6": "GATE2"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "P3",
+   "value": "BOARD 3",
+   "fp": "opencanopy:PinHeader_1x06_P2.54mm_Edge",
+   "nets": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "TRIG",
+    "4": "BUS_A",
+    "5": "BUS_B",
+    "6": "GATE3"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "P4",
+   "value": "BOARD 4",
+   "fp": "opencanopy:PinHeader_1x06_P2.54mm_Edge",
+   "nets": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "TRIG",
+    "4": "BUS_A",
+    "5": "BUS_B",
+    "6": "GATE4"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "P5",
+   "value": "BOARD 5",
+   "fp": "opencanopy:PinHeader_1x06_P2.54mm_Edge",
+   "nets": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "TRIG",
+    "4": "BUS_A",
+    "5": "BUS_B",
+    "6": "GATE5"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "P6",
+   "value": "BOARD 6",
+   "fp": "opencanopy:PinHeader_1x06_P2.54mm_Edge",
+   "nets": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "TRIG",
+    "4": "BUS_A",
+    "5": "BUS_B",
+    "6": "GATE6"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "P7",
+   "value": "BOARD 6 second plug",
+   "fp": "opencanopy:PinHeader_1x06_P2.54mm_Edge",
+   "nets": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": "+3V3",
+    "5": "SDA",
+    "6": "SCL"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "L41",
+   "value": "LAMP 4 and LAMP 1",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+   "nets": {
+    "1": "LAMP4-",
+    "2": null,
+    "3": "+3V3_LAMP",
+    "4": "+3V3_LAMP",
+    "5": null,
+    "6": "LAMP1-"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "L52",
+   "value": "LAMP 5 and LAMP 2",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+   "nets": {
+    "1": "LAMP5-",
+    "2": null,
+    "3": "+3V3_LAMP",
+    "4": "+3V3_LAMP",
+    "5": null,
+    "6": "LAMP2-"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "L63",
+   "value": "LAMP 6 and LAMP 3",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+   "nets": {
+    "1": "LAMP6-",
+    "2": null,
+    "3": "+3V3_LAMP",
+    "4": "+3V3_LAMP",
+    "5": null,
+    "6": "LAMP3-"
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "Q1",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GATE1",
+    "2": "GND",
+    "3": "LAMP1-"
+   },
+   "mpn": "AO3400A"
+  },
+  {
+   "ref": "R1",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GATE1",
+    "2": "GND"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "Q2",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GATE2",
+    "2": "GND",
+    "3": "LAMP2-"
+   },
+   "mpn": "AO3400A"
+  },
+  {
+   "ref": "R2",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GATE2",
+    "2": "GND"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "Q3",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GATE3",
+    "2": "GND",
+    "3": "LAMP3-"
+   },
+   "mpn": "AO3400A"
+  },
+  {
+   "ref": "R3",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GATE3",
+    "2": "GND"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "Q4",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GATE4",
+    "2": "GND",
+    "3": "LAMP4-"
+   },
+   "mpn": "AO3400A"
+  },
+  {
+   "ref": "R4",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GATE4",
+    "2": "GND"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "Q5",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GATE5",
+    "2": "GND",
+    "3": "LAMP5-"
+   },
+   "mpn": "AO3400A"
+  },
+  {
+   "ref": "R5",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GATE5",
+    "2": "GND"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "Q6",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "nets": {
+    "1": "GATE6",
+    "2": "GND",
+    "3": "LAMP6-"
+   },
+   "mpn": "AO3400A"
+  },
+  {
+   "ref": "R6",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "GATE6",
+    "2": "GND"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "R7",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3_LAMP",
+    "2": "TRIG"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "R8",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3_LAMP",
+    "2": "BUS_B"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "J1",
+   "value": "5V IN",
+   "fp": "opencanopy:ScrewTerminal_WJ500V_1x02_P5.08mm",
+   "nets": {
+    "1": "+5V_IN",
+    "2": "GND"
+   },
+   "mpn": "WJ500V-5.08-2P"
+  },
+  {
+   "ref": "F1",
+   "value": "3A hold",
+   "fp": "Fuse:Fuse_1812_4532Metric",
+   "nets": {
+    "1": "+5V_IN",
+    "2": "+5V"
+   },
+   "mpn": "BSMD1812-300-16V"
+  },
+  {
+   "ref": "D1",
+   "value": "SS34",
+   "fp": "Diode_SMD:D_SMA",
+   "nets": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "mpn": "SS34"
+  },
+  {
+   "ref": "C1",
+   "value": "100u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "nets": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "mpn": "100 uF 6.3 V X5R 1206"
+  },
+  {
+   "ref": "C2",
+   "value": "100u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "nets": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "mpn": "100 uF 6.3 V X5R 1206"
+  },
+  {
+   "ref": "C3",
+   "value": "22u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "mpn": "22 uF 25 V X5R 0805"
+  },
+  {
+   "ref": "C4",
+   "value": "22u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "mpn": "22 uF 25 V X5R 0805"
+  },
+  {
+   "ref": "U1",
+   "value": "TLV62569DBV",
+   "fp": "Package_TO_SOT_SMD:SOT-23-5",
+   "nets": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "SW",
+    "4": "+5V",
+    "5": "FB"
+   },
+   "mpn": "TLV62569DBVR"
+  },
+  {
+   "ref": "L1",
+   "value": "2.2uH",
+   "fp": "Inductor_SMD:L_Sunlord_SWPA4030S",
+   "nets": {
+    "1": "SW",
+    "2": "+3V3_LAMP"
+   },
+   "mpn": "SWPA4030S2R2NT"
+  },
+  {
+   "ref": "R9",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3_LAMP",
+    "2": "FB"
+   },
+   "mpn": "100k 1% 0603"
+  },
+  {
+   "ref": "R10",
+   "value": "22k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "FB",
+    "2": "GND"
+   },
+   "mpn": "22k 1% 0603"
+  },
+  {
+   "ref": "C5",
+   "value": "22u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "+3V3_LAMP",
+    "2": "GND"
+   },
+   "mpn": "22 uF 25 V X5R 0805"
+  },
+  {
+   "ref": "C6",
+   "value": "22u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "+3V3_LAMP",
+    "2": "GND"
+   },
+   "mpn": "22 uF 25 V X5R 0805"
+  },
+  {
+   "ref": "U2",
+   "value": "CLOCK DS3231",
+   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+   "nets": {
+    "1": "VCLK",
+    "2": "SDA",
+    "3": "SCL",
+    "4": null,
+    "5": "GND",
+    "6": null
+   },
+   "mpn": "PZ254V-11-06P"
+  },
+  {
+   "ref": "R12",
+   "value": "100R",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "VCLK"
+   },
+   "mpn": "100R 1% 0603"
+  },
+  {
+   "ref": "R13",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "SDA"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "R14",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "SCL"
+   },
+   "mpn": "10k 1% 0603"
+  },
+  {
+   "ref": "U3",
+   "value": "MMA8452Q",
+   "fp": "opencanopy:MMA8452Q_QFN-16_3x3mm_P0.5mm",
+   "nets": {
+    "1": "+3V3",
+    "2": "BYP",
+    "3": null,
+    "4": "SCL",
+    "5": "GND",
+    "6": "SDA",
+    "7": "GND",
+    "8": null,
+    "9": null,
+    "10": "GND",
+    "11": null,
+    "12": "GND",
+    "13": null,
+    "14": "+3V3",
+    "15": null,
+    "16": null
+   },
+   "mpn": "MMA8452QR1"
+  },
+  {
+   "ref": "C7",
+   "value": "10u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "mpn": "10 uF 25 V X5R 0805"
+  },
+  {
+   "ref": "C8",
+   "value": "100n",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "mpn": "100 nF 50 V X7R 0603"
+  },
+  {
+   "ref": "C9",
+   "value": "100n",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "nets": {
+    "1": "BYP",
+    "2": "GND"
+   },
+   "mpn": "100 nF 50 V X7R 0603"
+  }
+ ]
+}

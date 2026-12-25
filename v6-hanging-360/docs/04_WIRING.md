@@ -4,37 +4,33 @@
 
 ![Block diagram](../images/block_diagram.svg)
 
-**There is no custom circuit board.** Wires are soldered straight to the numbered holes of the six camera boards. Two pieces of stripboard, cut from one $12 sheet, do the rest.
+**One board does all the joining, and it comes finished from a factory.** The clock module and the battery lead go straight onto it, and every camera board and lamp gets a plug on it. What is left to solder is 81 wires, each into a hole with its number printed next to it, or onto a lamp.
 
 ## Wires on every camera board
 
-The pin number is printed next to each hole. Use the 40 cm socket-to-socket ribbon and cut each wire to the length in the table: one socket end for the plug, one bare end to solder. The leftovers make the links on the stripboards.
+The pin number is printed next to each hole. Use the 40 cm socket-to-socket ribbon and cut each wire to the length in the table: one socket end for the plug, one bare end to solder.
 
 | Hole | Connection | Goes to |
 |---|---|---|
-| 5V | 5V | hub plug pin 1 |
-| GND | GND | hub plug pin 2, and the GND pin of its motion sensors |
-| 21 | TRIG | hub plug pin 3 |
-| 42 | BUS_A | hub plug pin 4 |
-| 41 | BUS_B | hub plug pin 5 |
-| 47 | GATE | hub plug pin 6 |
-| 3V3 | 3V3 | + pin of its motion sensors |
+| 5V | +5V | hub plug P1, pin 5V |
+| GND | GND | hub plug P1, pin GND, and the GND pin of both motion sensors |
+| 21 | TRIG | hub plug P1, pin 21 |
+| 42 | BUS_A | hub plug P1, pin 42 |
+| 41 | BUS_B | hub plug P1, pin 41 |
+| 47 | GATE | hub plug P1, pin 47 |
+| 3V3 | +3V3 | + pin of both motion sensors |
 | 1 | MOTION_A | signal pin of the first motion sensor |
 | 14 | MOTION_B | signal pin of the second motion sensor (boards 1 to 4) |
 
 Boards 5 and 6 have one motion sensor each, so they use no wire on pin 14.
 
-Board 6 leads the others and gets seven more wires:
+Board 6 leads the others and gets three more wires, for the clock and the tilt sensor:
 
 | Hole | Connection | Goes to |
 |---|---|---|
-| 3V3 | 3V3 | clock board plug pin 1 |
-| 19 | SDA | clock board plug pin 2 |
-| 20 | SCL | clock board plug pin 3 |
-| GND | GND | clock board plug pin 5 |
-| 39 | SD_CLK | clock board plug pin 6 |
-| 40 | SD_D0 | clock board plug pin 7 |
-| 38 | SD_CMD | clock board plug pin 8 |
+| 3V3 | +3V3 | hub plug P7, pin 3V3 |
+| 19 | SDA | hub plug P7, pin 19 |
+| 20 | SCL | hub plug P7, pin 20 |
 
 | Board | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
@@ -50,49 +46,51 @@ Measured along its way through the CAD model by `wiring/harness.py`, with some r
 |---|---|---|
 | Board 1 to hub | 6 | 100 to 132 |
 | Board 1 to sensors | 6 | 156 to 211 |
-| Lamp 1 | 2 | 167 to 170 |
+| Lamp 1 | 2 | 164 to 167 |
 | Board 2 to hub | 6 | 112 to 145 |
 | Board 2 to sensors | 6 | 173 to 210 |
-| Lamp 2 | 2 | 179 to 181 |
+| Lamp 2 | 2 | 177 to 179 |
 | Board 3 to hub | 6 | 117 to 156 |
 | Board 3 to sensors | 6 | 156 to 211 |
-| Lamp 3 | 2 | 247 |
+| Lamp 3 | 2 | 244 |
 | Board 4 to hub | 6 | 112 to 140 |
 | Board 4 to sensors | 6 | 173 to 210 |
-| Lamp 4 | 2 | 214 to 215 |
+| Lamp 4 | 2 | 211 to 212 |
 | Board 5 | 6 | 35 to 60 |
-| Extension to the top cap | 8 | 257 to 268 |
+| Extension to the top cap | 8 | 257 to 266 |
 | Board 5 to sensors | 3 | 40 to 80 |
 | Lamp 5 | 2 | 52 |
-| Board 6 to hub | 6 | 107 to 121 |
-| Board 6 to sensors | 3 | 129 to 169 |
-| Lamp 6 | 2 | 84 |
-| Board 6 to clock | 7 | 147 to 180 |
-| Card reader | 6 | 53 to 62 |
-| Battery lead | 2 | 166 |
+| Board 6 to hub | 9 | 89 to 121 |
+| Board 6 to sensors | 3 | 128 to 163 |
+| Lamp 6 | 2 | 86 to 87 |
+| Battery lead | 2 | 124 |
 
 
 **The top cap needs its own joints.** It goes on after the tube, and by then nobody can reach the hub any more. So board 5 and lamp 5 get short wires that end in sockets, and eight pin-to-socket wires (30 cm, uncut) run from their places on the hub up through the tube. They are plugged together at the top, just before the cap goes on. The same goes for the 24 wires from boards 1 to 4 to the ring of motion sensors.
 
 ## Hub board (46 x 81 mm)
 
-![Hub, parts side](../images/stripboard_hub.svg)
+![Hub board](../images/hub_board.jpg)
 
-![Hub, copper side](../images/stripboard_hub_copper.svg)
+It arrives with every part on it. [How to order it](../pcb/README.md) takes about ten minutes. Then you only plug things in:
 
-The six transistors must face the way the picture shows: metal tab to the right for lamps 1 to 3, to the left for lamps 4 to 6.
+| Place on the board | What goes there |
+|---|---|
+| BOARD 1 to BOARD 6 | six wires from that camera board. The number under each pin is the number of the hole the wire is soldered to |
+| BOARD 6, lower right (3V3, 19, 20) | the three extra wires of board 6. The three pins beside them, marked empty, stay empty |
+| LAMP 1 to LAMP 6 | the two wires of that lamp, on - and +. Swapped, the lamp should simply stay dark |
+| CLOCK | the clock module, pushed on so that it covers the printed box, its battery towards the board |
+| 5 V IN | the two bare ends of the battery lead: **red to +, black to -**. Swapped, a diode and the fuse are there to protect the rest, but do not test that |
 
-In the tube the hub stands upright with its parts to the front and the **5 V input at the top left**. Three M3 screws with washers hold it at the edges. Trim the solder tails on the back to 1.5 mm, because board 6 sits right behind it.
+Look twice at the six board plugs. Pushed on the wrong way round, one of them would put 5 V on a pin that cannot take it.
 
-## Clock board (28 x 58 mm)
+In the tube the board stands upright with its parts to the front and the **5 V input at the bottom left**. Three M3 screws with washers hold it at the edges.
 
-![Clock board, parts side](../images/stripboard_clock.svg)
+The battery lead comes up through a hole in the battery bay. Tie a knot in it inside the bay, so that a pull on the plug never reaches the screws of the terminal.
 
-![Clock board, copper side](../images/stripboard_clock_copper.svg)
+**The memory card** sits in the slot that board 6 already has. It looks down into the battery bay through a small window, so no card reader and no card wires are needed. When everything works, close the bay off from the tube: a thin bead of silicone all round the window before board 6 goes on, none in the slot, and silicone in the hole of the battery lead. Push the card in once from below while the silicone is soft, to see that the way is free.
 
-It stands upright in the tube with its parts facing camera 1, card reader wires at the bottom. Two M3 x 6 screws with washers hold it; put in the lower one before you plug on the clock.
-
-Every joint is listed in [connections.csv](../wiring/connections.csv). `wiring/stripboard.py` draws these pictures and checks them: it follows every strip, cut and wire and compares the result with the list of connections. Then it leaves out each cut and each wire in turn, to make sure the check would notice.
+Every connection is listed in [connections.csv](../wiring/connections.csv). The plugs are defined once, in `wiring/hub.py`; the circuit board, the wire lengths and the comparison with the firmware all read them from there.
 
 ## Give each board its number
 
@@ -106,5 +104,5 @@ Flash the same program on all six (`pio run -t upload`, socket marked USB-UART).
 3. Cover the red power light on every camera board with a dot of black tape. It never goes out, and you do not want it near a lens.
 4. Power **one** board over USB, on its own. It should print its number and "camera=ok".
 5. Plug the boards into the hub one at a time. Board 6 writes what it finds to `boot.txt`.
-6. Leave the USB cable out once the battery is connected. On board 6 the pins of the second USB socket (19 and 20) belong to the clock.
+6. Leave the USB cable out once the battery is connected. On board 6 the pins of the second USB socket (19 and 20) belong to the clock and the tilt sensor.
 7. Once everything hangs together, put an empty file called `setlevel.txt` on the card, let the camera hang still and switch it on. It remembers this as "straight".

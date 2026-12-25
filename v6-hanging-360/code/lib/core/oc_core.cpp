@@ -23,7 +23,7 @@ int parse_config(const char* p, Config& c) {
     if (!strcmp(k, "lens_height_m")) F(c.lens_height_m, 0.05f, 10); else if (!strcmp(k, "min_range_m")) F(c.min_range_m, 0.2f, 10); else if (!strcmp(k, "max_range_m")) F(c.max_range_m, 0.5f, 20);
     else if (!strcmp(k, "min_cells")) I(c.min_cells, 1, 500); else if (!strcmp(k, "burst")) I(c.burst, 1, 5); else if (!strcmp(k, "clip_seconds")) I(c.clip_seconds, 0, 8);
     else if (!strcmp(k, "cooldown_s")) I(c.cooldown_s, 0, 3600); else if (!strcmp(k, "max_events_per_hour")) I(c.max_events_per_hour, 1, 120); else if (!strcmp(k, "quiet_from")) I(c.quiet_from, -1, 23); else if (!strcmp(k, "quiet_to")) I(c.quiet_to, -1, 23);
-    else if (!strcmp(k, "lamps")) I(c.lamps, 0, 1); else if (!strcmp(k, "lamps_at_once")) I(c.lamps_at_once, 1, 2); else if (!strcmp(k, "accept_above")) I(c.accept_above, 0, 1); else if (!strcmp(k, "canopy")) I(c.canopy, 0, 1); else if (!strcmp(k, "steady")) I(c.steady, 0, 1); else if (!strcmp(k, "camera_flip")) I(c.camera_flip, 0, 1); else if (!strcmp(k, "tilt_turn")) { I(c.tilt_turn, 0, 270); if (ok && c.tilt_turn % 90) { c.tilt_turn = 0; ok = false; } } else if (!strcmp(k, "check_min")) I(c.check_min, 1, 120); else if (!strcmp(k, "check_save")) I(c.check_save, 0, 2); else if (!strcmp(k, "keep_awake_s")) I(c.keep_awake_s, 0, 600); else if (!strcmp(k, "upside_down")) I(c.upside_down, 0, 1); else if (!strcmp(k, "keep_rejected")) I(c.keep_rejected, 0, 1); else if (!strcmp(k, "min_free_mb")) I(c.min_free_mb, 10, 10000);
+    else if (!strcmp(k, "lamps")) I(c.lamps, 0, 1); else if (!strcmp(k, "lamps_at_once")) I(c.lamps_at_once, 1, 2); else if (!strcmp(k, "accept_above")) I(c.accept_above, 0, 1); else if (!strcmp(k, "canopy")) I(c.canopy, 0, 1); else if (!strcmp(k, "steady")) I(c.steady, 0, 1); else if (!strcmp(k, "camera_flip")) I(c.camera_flip, 0, 1); else if (!strcmp(k, "check_min")) I(c.check_min, 1, 120); else if (!strcmp(k, "check_save")) I(c.check_save, 0, 2); else if (!strcmp(k, "keep_awake_s")) I(c.keep_awake_s, 0, 600); else if (!strcmp(k, "upside_down")) I(c.upside_down, 0, 1); else if (!strcmp(k, "keep_rejected")) I(c.keep_rejected, 0, 1); else if (!strcmp(k, "min_free_mb")) I(c.min_free_mb, 10, 10000);
     else if (!strcmp(k, "site")) { size_t L = strlen(v); ok = L >= 1 && L < sizeof c.site; for (size_t i = 0; ok && i < L; ++i) if (!((v[i] >= 'A' && v[i] <= 'Z') || (v[i] >= 'a' && v[i] <= 'z') || (v[i] >= '0' && v[i] <= '9') || v[i] == '-' || v[i] == '_')) ok = false; if (ok) memcpy(c.site, v, L + 1); }
     else ok = false;
     if (!ok) ++bad;
@@ -35,10 +35,8 @@ int parse_config(const char* p, Config& c) {
 // ---------------------------------------------------------------- which way is up
 static float dot(Vec a, Vec b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 Vec unit(Vec v) { float n = std::sqrt(dot(v, v)); return n < 1e-6f ? Vec{0, 0, 1} : Vec{v.x / n, v.y / n, v.z / n}; }
-Vec body_up(Vec a, Vec level, int turn) {
-  auto map = [&](Vec v) { Vec q = v; switch (((turn / 90) % 4 + 4) % 4) { case 1: q = Vec{-v.y, v.x, v.z}; break; case 2: q = Vec{-v.x, -v.y, v.z}; break; case 3: q = Vec{v.y, -v.x, v.z}; break; default: break; } return Vec{q.z, q.x, q.y}; };
-  Vec u = unit(map(a)); if (dot(level, level) < 0.01f) return u;
-  Vec n = unit(map(level)); if (n.z < 0) { n = Vec{n.x, -n.y, -n.z}; u = Vec{u.x, -u.y, -u.z}; }                         // sensor board the other way up
+Vec body_up(Vec a, Vec level) {
+  Vec u = unit(a), n = unit(level); if (dot(level, level) < 0.01f || n.z < 0.8f) return u;
   float c = n.z, s2 = n.x * n.x + n.y * n.y; if (s2 < 1e-9f) return u; Vec k{n.y, -n.x, 0}; float kd = dot(k, u) * (1 - c) / s2;   // turn n onto straight up, and u with it
   Vec x{k.y * u.z, -k.x * u.z, k.x * u.y - k.y * u.x}; return unit(Vec{u.x * c + x.x + k.x * kd, u.y * c + x.y + k.y * kd, u.z * c + x.z});
 }

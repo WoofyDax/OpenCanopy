@@ -7,7 +7,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "wiring")]
 import mats as MT, shapes as SH
 from shapes import *
-import stripboard
+import hub as HB
 A = sys.argv[sys.argv.index("--") + 1:]; AST, MODE = A[0], A[1]; SRC = os.path.join(HERE, "..", "model_parts"); OUT = os.path.join(HERE, "..", "..", "images"); DIM = json.load(open(os.path.join(HERE, "..", "dims.json"))); ART = os.path.join(AST, "art"); SH.COMP = os.path.join(AST, "comp"); FAST = float(os.environ.get("OC_FAST", 1))
 UP = DIM["lens_z"] - 146.                                          # how much taller than the first drawing
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; R = random.Random(11); h = MT.rgb
@@ -16,11 +16,11 @@ M = MATS
 M.update(body=MT.printed("body", h("#38502f"), .54), door=MT.printed("door", h("#354b2d"), .52), frame=MT.printed("frame", h("#d9701c"), .48, amp=.18), drum=MT.printed("drum", h("#0e0e0e"), .64, amp=.30, spec=.25), bezel=MT.printed("bezel", h("#1a1b1b"), .58),
     tube=MT.acrylic("tube"), glass=MT.acrylic("pane", dust=.03), steel=MT.metal("steel", (.60, .60, .60), .26), usbsteel=MT.metal("usbsteel", (.72, .72, .71), .20, .03), cansteel=MT.metal("cansteel", (.62, .60, .55), .32, .08), tin=MT.metal("tin", (.74, .74, .72), .30, .12), solder=MT.metal("solder", (.70, .70, .69), .22, .10), gold=MT.metal("gold", (.88, .62, .27), .28), copper=MT.metal("copper", (.80, .38, .20), .30),
     epoxy=MT.plastic("epoxy", h("#17181a"), .46, .25), maskblack=MT.plastic("maskblack", h("#0f1012"), .34, .05, coat=.3), blackgloss=MT.plastic("blackgloss", h("#121314"), .28), dupont=MT.plastic("dupont", h("#161718"), .38, .20, bevel=.00012), black=MT.plastic("black", h("#151617"), .42, .2, bevel=.0003), ivory=MT.plastic("ivory", h("#d9d2bd"), .42), white=MT.plastic("white", h("#dedcd4"), .38), mark=MT.plastic("mark", h("#5a5a58"), .6), ceramic=MT.plastic("ceramic", h("#a58868"), .38),
-    resistor=MT.plastic("resistor", h("#cbb083"), .36), brown=MT.plastic("brown", h("#5a2c14"), .4), bandblack=MT.plastic("bandblack", h("#101010"), .4), orange=MT.plastic("orange", h("#cf5a14"), .4), sleeve=MT.plastic("sleeve", h("#16202c"), .30, .06), tantal=MT.plastic("tantal", h("#d39a34"), .40), tantband=MT.plastic("tantband", h("#96612a"), .42), red=MT.plastic("red", h("#8c1f16"), .4), fuse=MT.plastic("fuse", h("#d8a21d"), .34, .08), fr4=MT.plastic("fr4", h("#6d6a48"), .62, .2), paper=MT.stripboard("paper"),
+    resistor=MT.plastic("resistor", h("#cbb083"), .36), brown=MT.plastic("brown", h("#5a2c14"), .4), bandblack=MT.plastic("bandblack", h("#101010"), .4), orange=MT.plastic("orange", h("#cf5a14"), .4), sleeve=MT.plastic("sleeve", h("#16202c"), .30, .06), tantal=MT.plastic("tantal", h("#d39a34"), .40), tantband=MT.plastic("tantband", h("#96612a"), .42), red=MT.plastic("red", h("#8c1f16"), .4), fuse=MT.plastic("fuse", h("#d8a21d"), .34, .08), fr4=MT.plastic("fr4", h("#6d6a48"), .62, .2),
     foam=MT.plastic("foam", h("#191a1a"), .92, .9, scale=1500.), rubber=MT.plastic("rubber", h("#7e8583"), .62, .5, scale=1800.), ledgreen=MT.plastic("ledgreen", h("#2f6b3a"), .4), ledclear=MT.glass("ledclear", 1.45, (1, .97, .85), .15), silicone=MT.glass("silicone", 1.42, (1, 1, 1), .02), bead=MT.plastic("bead", h("#c9cbc4"), .30, .05, Subsurface_Weight=.6, Subsurface_Radius=(1, 1, 1), Subsurface_Scale=.002), water=MT.glass("water", 1.33),
     lensblack=MT.plastic("lensblack", h("#101111"), .40, .16, bevel=.00008), lensfront=MT.glass("lensfront", 1.52, film=235.), lensmid=MT.glass("lensmid", 1.60, film=330.), lensback=MT.glass("lensback", 1.60, (1, .86, .92), film=420.), hdpe=MT.hdpe("hdpe"), led=MT.lamp("led", (1., .035, .012)), pack=MT.plastic("pack", h("#232427"), .50, .35, bevel=.0014, scale=2600.), cordA=MT.cloth("cordA", h("#4b5231"), clip="below"), cordB=MT.cloth("cordB", h("#16170f"), clip="below"))
 for n, c in dict(w_red="#a3170f", w_black="#111213", w_yellow="#d9a90f", w_green="#177a35", w_blue="#164fa5", w_purple="#5c2b86", w_white="#d5d5d0", w_orange="#d1600f").items(): M[n] = MT.wire(n, h(c))
-for n in ("esp_front", "esp_back", "can", "lamp_front", "lamp_back", "rtc", "tilt", "sd", "buck", "bank", "flex"): M[n] = MT.art(n, ART, coat={"bank": 0., "can": 0., "flex": .5}.get(n, .35))
+for n in ("esp_front", "esp_back", "can", "lamp_front", "lamp_back", "rtc", "hub_front", "hub_back", "bank", "flex"): M[n] = MT.art(n, ART, coat={"bank": 0., "can": 0., "flex": .5}.get(n, .35))
 # ------------------------------------------------------------------ printed parts, tube and the other plain shapes straight from the CAD
 O, GRP = {}, {}
 RULE = [("scr_side", "steel", "rack"), ("scr_five", "steel", "top"), ("scr_", "steel", "base"), ("p_1", "body", "base"), ("p_2", "door", "door"), ("p_3", "frame", "rack"), ("p_4", "drum", "drum"), ("p_5", "body", "top"), ("p_6_lens_plate_4", "bezel", "top"), ("p_6", "bezel", "base"), ("tube", "tube", "tube"), ("pane_4", "glass", "top"), ("pane_5", "glass", "base"), ("lamp_pane_4", "glass", "top"), ("lamp_pane_5", "glass", "base"), ("pack", "pack", "pack"), ("usb", "black", "pack"), ("sd_card", "black", "card"), ("gasket", "rubber", "gasket"), ("foam", "foam", "drum")]
@@ -41,80 +41,41 @@ for k in range(6):
 pcbs = lambda n, w_, h_, holes, m, sd="fr4": pcb(n, w_, h_, 1.6, m, m, holes, sd)
 for i in range(8): a = math.radians(90*(i//2) + 22.5*(1 if i % 2 == 0 else -1)); d = np.array([math.cos(a), math.sin(a), 0]); reg(obj(f"pir_{i}", dome, T=frame(d*56.2 + [0, 0, 206.5 + UP], np.cross((0, 0, 1), d), (0, 0, 1), d)), "top")
 reg(obj("pir_8", dome, T=frame((0, 31, 217.5 + UP), (1, 0, 0), (0, 1, 0), (0, 0, 1))), "top"); reg(obj("pir_9", dome, T=frame((38, 7, 0), (1, 0, 0), (0, -1, 0), (0, 0, -1))), "base")
-# ------------------------------------------------------------------ the two pieces of stripboard with their real parts
-def stripplate(name, rows, cols):                                  # every hole is a real hole
-    g = Geo(); a = np.linspace(0, 2*math.pi, 16, endpoint=False) + math.pi/16; c = np.stack([np.cos(a), np.sin(a)], 1); sq = c/np.max(abs(c), 1)[:, None]*1.27; ho = c*.5
-    V = np.vstack([q for z in (0, -1.6) for q in (np.c_[sq, np.full(16, z)], np.c_[ho, np.full(16, z)])]); j = np.arange(16); k = (j + 1) % 16
-    F = np.vstack([np.stack(q, 1) for q in ([j, k, 16 + k], [j, 16 + k, 16 + j], [32 + j, 48 + k, 32 + k], [32 + j, 48 + j, 48 + k], [16 + j, 16 + k, 48 + k], [16 + j, 48 + k, 48 + j])])
-    pos = [((r - (rows - 1)/2)*2.54, (q - (cols - 1)/2)*2.54, 0) for r in range(rows) for q in range(cols)]; g.add(np.vstack([V + p for p in pos]), np.vstack([F + i*len(V) for i in range(len(pos))]), "paper"); w, l = rows*1.27, cols*1.27
-    for x0, y0, x1, y1 in ((-w, -l, w, -l), (w, -l, w, l), (w, l, -w, l), (-w, l, -w, -l)): g.add([(x0, y0, 0), (x1, y1, 0), (x1, y1, -1.6), (x0, y0, -1.6)], [(0, 2, 1), (0, 3, 2)], "paper")
-    for r in range(rows): [g.box(((r - (rows - 1)/2)*2.54 + v*.86, 0, -1.63), (.30, 2*l, .05), "copper", 0) for v in (-1, 1)]
-    return g
-def axial(g, p0, p1, standing=False):                              # carbon film resistor, 10k: brown black orange gold
-    p0, p1 = np.array([*p0, 0.]), np.array([*p1, 0.]); d = (p1 - p0)/np.linalg.norm(p1 - p0); prof = [(1e-4, -3.15), (.7, -3.15), (1.05, -2.95), (1.2, -2.6), (1.2, -2.0), (1.02, -1.65), (1.02, 1.65), (1.2, 2.0), (1.2, 2.6), (1.05, 2.95), (.7, 3.15), (1e-4, 3.15)]
-    if standing: c, z = p0 + [0, 0, 4.4], np.array([0, 0, 1.]); g.tube([p0 - [0, 0, 1.5], p0 + [0, 0, 1.4]], .27, "tin"); g.tube([c + z*3.1, c + z*4.4, c + z*5.0 + d*.9, (p1 + c)/2*[1, 1, 0] + [0, 0, 9.3], p1 + [0, 0, 8.2] - d*.2, p1 + [0, 0, 5], p1 - [0, 0, 1.5]], .27, "tin")
-    else:
-        c, z = (p0 + p1)/2 + [0, 0, 1.35], d
-        for s in (-1, 1): q = p1 if s > 0 else p0; g.tube([c + z*s*3.1, c + z*s*(np.linalg.norm(p1 - p0)/2 - 1.2), q + [0, 0, 1.0] - d*s*.25, q - [0, 0, 1.5]], .27, "tin")
-    x = np.cross(z, d if standing else (0, 0, 1.)); x /= np.linalg.norm(x); T = frame(c, x, np.cross(z, x), z); g.lathe(prof, "resistor", T, 32)
-    for q, m, rr in ((-2.3, "brown", 1.215), (-1.0, "bandblack", 1.035), (0, "orange", 1.035), (2.3, "gold", 1.215)): g.lathe([(rr, q - .28), (rr, q + .28)], m, T, 32)
-PLUGS = {}
-def housing(g, x, y, z0, name): g.box((x, y, z0 + 1.25), (2.5, 2.5, 2.5), "epoxy", .25); g.box((x, y, z0 + 2.6 + 7), (2.48, 2.48, 14.0), "dupont", .16); g.box((x + 1.225, y, z0 + 12.6), (.06, 1.0, 2.6), "epoxy", 0); PLUGS[name] = (x, y, z0 + 16.4)
-def link(g, a, b, col): a, b = np.array(a), np.array(b); d = b - a; g.tube([(*a, -1.5), (*a, .5), (*(a + d*.08), 1.05), (*(a + d*.5 + [R.uniform(-.4, .4), R.uniform(-.3, .3)]), 1.1), (*(b - d*.08), 1.05), (*b, .5), (*b, -1.5)], .52, col, n=8)
-LINK = {"#d2452d": "w_red", "#333": "w_black", "#d9a21b": "w_yellow", "#2f6b4f": "w_green", "#3b6fb6": "w_blue", "#c96f1e": "w_orange", "#444": "w_black"}
-def module(p, q, g, ex):                                           # a small bought board on its pin strip
-    [g.box((*xy, 1.25), (2.5, 2.5, 2.5), "epoxy", .25) for xy in q]; mx, my = np.mean(q, 0); e = Geo()
-    if p["ref"] == "U1":
-        T = frame((mx, my - 6.9, 2.5), (-1, 0, 0), (0, -1, 0), (0, 0, 1)); ex.append((pcbs("buck", 10.2, 16.5, [(-3.81 + 2.54*i, -6.9, .5) for i in range(4)] + [(-2.9, 6.1, 1.25)], "buck"), T)); e.box((1.2, -1.2, 2.7), (4.2, 4.2, 2.1), "steel", .35); e.box((-2.3, -1.6, 2.0), (2, 2, .8), "epoxy", .05); [e.solder(-3.81 + 2.54*i, -6.9, 1.6) for i in range(4)]
-        for n_, x, y, r in (("c0805", 3.4, 3.2, 90), ("c0805", 1.0, 3.2, 90), ("c0603", -1.4, 2.6, 90), ("r0603", 3.6, 6.0, 0), ("led0603", -.2, 6.4, 0), ("r0402", -3.6, .8, 0), ("r0402", -3.6, 2.2, 0)): e.comp(n_, (x, y, 1.6), r)
-    if p["ref"] == "U2":
-        T = frame((mx, my + 5.3, 9.0), (1, 0, 0), (0, 1, 0), (0, 0, 1)); [g.box((*xy, 5.6), (2.5, 2.5, 6.4), "epoxy", .2) for xy in q]; ex.append((pcbs("rtc", 14, 13.5, [(-5.08 + 2.54*i, -5.3, .5) for i in range(5)], "rtc"), T)); e.comp("so16w", (0, 1.0, 1.6), 90); e.cyl((0, 1.6, -2.4), 5.0, 2.2, "steel", 2, 48, .3); [e.solder(-5.08 + 2.54*i, -5.3, 1.6) for i in range(5)]
-    if p["ref"] == "U3":
-        T = frame((mx, my - 6.0, 2.5), (1, 0, 0), (0, 1, 0), (0, 0, 1)); ex.append((pcbs("tilt", 20.5, 15, [(-8.89 + 2.54*i, 6.0, .5) for i in range(8)] + [(v*8.2, -5.4, 1.5) for v in (-1, 1)], "tilt"), T)); e.comp("lga14", (0, -1.45, 1.6), 90); [e.solder(-8.89 + 2.54*i, 6.0, 1.6) for i in range(8)]
-        for n_, x, y in (("c0603", -5.2, -3.0), ("c0603", 5.2, -3.0), ("sot23", 5.4, .2), ("r0603", -5.2, 0), ("r0603", -5.2, 1.6)): e.comp(n_, (x, y, 1.6), 0)
-    ex.append((e.make(p["ref"]), T))
-def populate(b, tag):
-    g = stripplate(tag, b.rows, b.cols); w = lambda r, c: ((r - (b.rows - 1)/2)*2.54, (c - (b.cols - 1)/2)*2.54); ex = []; [g.solder(*w(*q), -1.62, 1.0, .85, up=-1) for q in b.pins]; [link(g, w(*a), w(*z), LINK.get(col, "w_black")) for a, z, col in b.wires]
-    for p in b.parts:
-        q = [w(r, c) for _, _, r, c in p["pins"]]; k = p["kind"]
-        if k == "plug": [housing(g, *xy, 0, f"{tag}.{p['ref']}.{i}") for i, xy in enumerate(q)]
-        elif k == "res": axial(g, q[0], q[-1], abs(q[0][0] - q[-1][0]) + abs(q[0][1] - q[-1][1]) < 6)
-        elif k == "fet": g.comp("to220", (*q[0], 4.2), 0 if q[2][0] > q[0][0] else 180, over={0: "epoxy", 1: "steel"})
-        elif k == "lead":
-            for i, xy in enumerate(q): g.solder(*xy, .02, .9, .9); PLUGS[f"{tag}.{p['ref']}.{i}"] = (*xy, .8)
-        elif k == "fuse": m = (np.array(q[0]) + q[1])/2; g.cyl((m[0] - 1.1, m[1], 5.2), 3.5, 2.2, "fuse", 0, 40, .7); [g.tube([(m[0], y, 3), (m[0], y, -1.5)], .3, "tin") for _, y in q]
-        elif k == "cap":
-            x0 = w(2.05, 0)[0]; y0 = q[0][1]; g.cyl((x0, y0, 4.15), 4.0, 11.2, "sleeve", 0, 56, .5); g.cyl((x0 + 11.1, y0, 4.15), 3.5, .14, "tin", 0, 40); co, si = math.cos(-.72), math.sin(-.72); g.box((x0 + 5.6, y0 + 2.62, 4.15 + 3.0), (10.4, 1.5, .06), "mark", 0, np.array([[1, 0, 0], [0, co, -si], [0, si, co]]))
-            for xy, dy in zip(q, (1.7, -1.7)): g.tube([(x0 + .5, y0 + dy, 4.15), (xy[0] + .4, y0 + dy*.6, 3.6), (*xy, 1.6), (*xy, -1.5)], .3, "tin")
-        elif k == "module": module(p, q, g, ex)
-    return g.make(tag), ex
-FH = frame((0, 11.0, 71.5), (1, 0, 0), (0, 0, -1), (0, 1, 0)); FC = frame((28.6, 16.87, 59.21), (0, 1, 0), (0, 0, 1), (1, 0, 0)); at = lambda F_, p: F_[:3, :3]@np.array(p, float) + F_[:3, 3]
-for tag, bd, F_ in (("hub", stripboard.hub(), FH), ("clk", stripboard.clock(), FC)): me, ex = populate(bd, tag); reg(obj(tag, me, T=F_), "base"); [reg(obj(f"{tag}_x{i}", m, T=F_@T), "base") for i, (m, T) in enumerate(ex)]
-SDF = frame((16.8, 1.0, 22.1), (-1, 0, 0), (0, 0, -1), (0, -1, 0)); g = Geo(); g.comp("msd", (0, 4.4, 1.6), 180, over={0: "cansteel", 1: "epoxy", 2: "gold"}); [g.solder(-8.89 + 2.54*i, -11, 1.6) for i in range(8)]
-reg(obj("sd_pcb", pcbs("sd", 22.8, 25.4, [(-8.89 + 2.54*i, -11, .5) for i in range(8)] + [(v*8.9, 10.2, 1.25) for v in (-1, 1)], "sd"), T=SDF), "base"); reg(obj("sd_parts", g.make("sd_parts"), T=SDF), "base")
+# ------------------------------------------------------------------ the hub board with its real parts, and the clock plugged onto it
+HJ = json.load(open(os.path.join(AST, "hub.json"))); FH = frame((0, 9.4, 71.5), (-1, 0, 0), (0, 0, 1), (0, 1, 0)); uv = lambda x, y: (x - HB.W/2, HB.H/2 - y) if hasattr(HB, "H") else (x - 22.86, 40.64 - y); g = Geo(); at = lambda F_, p: F_[:3, :3]@np.array(p, float) + F_[:3, 3]
+COMPS = {"C_0603": ("c0603", {}), "C_0805": ("c0805", {}), "C_1206": ("c1206", {}), "R_0603": ("r0603", {}), "D_SMA": ("sma", {}), "Fuse_1812": ("f1812", {}), "R_1812": ("f1812", {}), "L_Sunlord": ("l4030", {}), "MPS_QFN": ("qfn16", {}), "PinHeader": ("hdr6", {}), "SOT-23-5": ("sot235", {}), "SOT-23": ("sot23", {}), "TerminalBlock": ("term", {})}
+for p in HJ["parts"]:
+    for m, off, r in p["models"]: n, ov = next(v for k, v in COMPS.items() if m.startswith(k)); g.comp(n, (*(np.array(uv(p["x"], p["y"])) + (SH.rotz(p["rot"])@off)[:2]), 1.6), p["rot"] - r[2], over=ov)
+for x, y, dr in HJ["holes"]: g.solder(*uv(x, y), -.02, 1.0 if dr > 1.1 else .8, .7, up=-1)
+reg(obj("hub_pcb", pcb("hub_pcb", 45.72, 81.28, 1.6, "hub_front", "hub_back", [(*uv(x, y), dr/2) for x, y, dr in HJ["holes"]]), T=FH), "base"); reg(obj("hub_parts", g.make("hub_parts"), T=FH), "base")
+PLUGS, g = {}, Geo()
+for ref, (_, q) in HB.plugs().items():                             # a crimp housing on every pin that has a wire
+    for i, (_, net, x, y) in enumerate(q):
+        if ref[0] not in "PL" or net is None: continue
+        u, v = uv(x, y); g.box((u, v, 1.6 + 2.6 + 7), (2.48, 2.48, 14.0), "dupont", .16); g.box((u + 1.225, v, 1.6 + 12.6), (.06, 1.0, 2.6), "epoxy", 0); PLUGS[ref, i] = at(FH, (u, v, 18.0))
+reg(obj("plugs", g.make("plugs"), T=FH), "loose"); g = Geo(); cu, cv = uv(np.mean([q[2] for q in HB.plugs()["U2"][1]]), HB.plugs()["U2"][1][0][3])
+[g.box((cu - 5.08 + 2.54*i, cv, 1.6 + 2.5 + 4.25), (2.5, 2.5, 8.5), "epoxy", .2) for i in range(5)]; FC = FH@frame((cu, cv - 5.3, 12.6), (1, 0, 0), (0, 1, 0), (0, 0, 1)); reg(obj("clk_socket", g.make("clk_socket"), T=FH), "base"); reg(obj("clk_pcb", pcb("rtc", 14, 13.5, 1.6, "rtc", "rtc", [(-5.08 + 2.54*i, 5.3, .5) for i in range(5)], "fr4"), T=FC), "base")
+g = Geo(); g.comp("so16w", (0, -1.0, 1.6), 90); g.cyl((0, -1.6, -2.4), 5.0, 2.2, "steel", 2, 48, .3); [g.solder(-5.08 + 2.54*i, 5.3, 1.6) for i in range(5)]; reg(obj("clk_parts", g.make("clk_parts"), T=FC), "base")
 # ------------------------------------------------------------------ wires
-W6 = ("w_red", "w_black", "w_yellow", "w_green", "w_blue", "w_purple"); HOLE = [(-1, 19), (1, 19), (1, 16), (1, 4), (1, 5), (1, 15)]; loose = Geo(); basew = Geo(); lampw = Geo(); jit = lambda p, a=.5: [p[0] + R.uniform(-a, a), p[1] + R.uniform(-a, a), p[2] + R.uniform(-a, a)]
+W6 = ("w_red", "w_black", "w_yellow", "w_green", "w_blue", "w_purple"); HOLE = [(-1, 19), (1, 19), (1, 16), (1, 4), (1, 5), (1, 15)]; loose = Geo(); lampw = Geo(); jit = lambda p, a=.5: [p[0] + R.uniform(-a, a), p[1] + R.uniform(-a, a), p[2] + R.uniform(-a, a)]
 for k in range(6):
     X = BM[k]; P_ = lambda x, y, z: X[3] + X[0]*x + X[1]*y + X[2]*z
     for i in range(6):
-        e = at(FH, PLUGS[f"hub.P{k + 1}.{i}"]); s, n_ = HOLE[i]; ho = (s*12.7, 22 - 1.12 - 2.54*n_); a = P_(*ho, .4); b = P_(*ho, -3.0); hx, hz = e[0], e[2]
+        e = PLUGS[f"P{k + 1}", i]; s, n_ = HOLE[i]; ho = (s*12.7, 22 - 1.12 - 2.54*n_); a = P_(*ho, .4); b = P_(*ho, -3.0); hx, hz = e[0], e[2]
         if k == 5: pts = [a, b, P_(ho[0]*.8 + 5, ho[1]*.6, -5.5 - .4*i), jit((-25.5, 22, hz - 6 + i)), jit((hx - 3, 35, hz - 2)), (hx, 33.0, hz - .2), (hx, 28.4, hz), e]
         else: pts = [a, b, P_(ho[0]*.55, ho[1]*.5 - 6, -7.5), jit((hx*.42 + (3 if k == 0 else -3 if k == 2 else 0), 5.5 + 1.1*k + .4*i, 121 + UP + 2*k), .4), jit((hx*.80, 23 + k*.9, 104 + UP/2), .6), jit((hx*.98, 34.0 + .5*k, hz + 9), .5), (hx, 32.6, hz + 2.2), (hx, 28.6, hz), e]
         loose.tube(pts, .64, W6[i], n=12)
-    l0, l2 = at(FH, PLUGS[f"hub.L{k + 1}.0"]), at(FH, PLUGS[f"hub.L{k + 1}.2"]); an = math.radians(90*k); ca, sa = math.cos(an), math.sin(an); Q = lambda r_, t, z: np.array((r_*ca - t*sa, r_*sa + t*ca, z))
+    l0, l2 = PLUGS[f"L{k + 1}", 0], PLUGS[f"L{k + 1}", 2]; an = math.radians(90*k); ca, sa = math.cos(an), math.sin(an); Q = lambda r_, t, z: np.array((r_*ca - t*sa, r_*sa + t*ca, z))
     for i, (m, e) in enumerate((("w_black", l0), ("w_red", l2))):
         sg = 2*i - 1
         if k < 4: start = [Q(37.8, 15.6, 173.6 + UP + sg*7.6), Q(36.6, 13, 173.6 + UP + sg*5), Q(33.5, 10, 166 + UP), Q(33, 9 + i*1.8, 150 + UP), Q(31.5, 11 + i*1.8, 128 + UP), jit((e[0]*.75, 18 + i, 116 + UP), .8)]; dz = 9
         elif k == 4: start = [(-1.5, 6 - 12*i, 200 + UP), jit((e[0]*.5 + 6, 12, 150 + UP)), jit((e[0]*.9, 26, 112 + UP))]; dz = 7
         else: start = [(-1.0, 24 + 7*i, 13), jit((-8 + i*2, 34, 18), .4)]; dz = -7
         (lampw if k < 4 else loose).tube([*start, jit((e[0]*1.03, 35.8, e[2] + dz), .5), (e[0], 33, e[2] + dz*.25), (e[0], 28.6, e[2]), e], .62, m, n=12)
-for i, m in enumerate(("w_red", "w_black")): e = at(FH, PLUGS[f"hub.J1.{i}"]); loose.tube([(-21.4 + 1.8*i, -4, 104), (-21.4 + 1.8*i, 1, 104.2), (e[0] - .6, 6, 109), (e[0], 9.5, 114.6), (e[0], 13.6, 114.4), (e[0], 13.4, e[2] + 1), (e[0], 11.2, e[2])], .85, m)
-C8 = ("w_red", "w_orange", "w_yellow", "w_green", "w_black", "w_blue", "w_purple", "w_white"); H6 = [(-1, 0), (1, 18), (1, 17), None, (1, 19), (1, 7), (1, 6), (1, 8)]
-for i in range(8):
-    if H6[i] is None: continue
-    s, n_ = H6[i]; X = BM[5]; a = X[3] + X[0]*s*12.7 + X[1]*(22 - 1.12 - 2.54*n_); e = at(FC, PLUGS[f"clk.P7.{i}"]); loose.tube([a + X[2]*.4, a - X[2]*3, jit((-20, 20 + i*.5, 22 + 1.2*i), .3), jit((2, 38.2 - .3*i, 21 + 1.1*i), .3), jit((28, 33 - .4*i, 27 + 1.2*i), .3), (e[0] + 3.4, e[1] + 1.4, e[2] - 1.2), (e[0] + 1.6, e[1], e[2]), e], .62, C8[i], n=12)
-for i in range(6): e = at(FC, PLUGS[f"clk.J2.{i}"]); basew.tube([e, e + [2.4, 0, 0], jit((34.5, 9 - i*.6, 46 - i), .3), jit((31.5, 4.6, 39), .3), (25.5 - 2.54*i, 3.4, 35.6), (25.69 - 2.54*i, 1.6, 33.1)], .6, C8[i], n=12)
-reg(obj("wires", loose.make("wires")), "loose"); reg(obj("lampwires", lampw.make("lampwires")), "loose"); reg(obj("sdwires", basew.make("sdwires")), "base")
+for i, m in enumerate(("w_red", "w_black")): x, y = HB.plugs()["J1"][1][i][2:]; e = at(FH, (*uv(x, y), 5.0)); loose.tube([(17 + 1.8*(i - .5), 1.5, 13), (17 + 1.8*(i - .5), 7, 14.5), (e[0]*.6 + 6.8 - 1.0*i, 15.5, 21), (e[0], 15.6, 26.5), e - [0, 0, 5.5], e - [0, 0, 2.5]], .85, m)      # battery lead, up through its hole to the screw terminal
+for i, (sg, n_) in enumerate(((-1, 0), (1, 18), (1, 17))):         # second plug of board 6: 3V3, 19, 20
+    X = BM[5]; a = X[3] + X[0]*sg*12.7 + X[1]*(22 - 1.12 - 2.54*n_); e = PLUGS["P7", HB.plugs()["P7"][1].index(next(q for q in HB.plugs()["P7"][1] if q[0] == ("3V3", "19", "20")[i]))]; loose.tube([a + X[2]*.4, a - X[2]*3, jit((-27 + i, 21, 24 + 2*i), .3), jit((-26.5 + i, 30, 38 + i), .3), (e[0] - 1.5, 34.0, e[2] - 1.2), (e[0], 31.0, e[2]), e], .62, ("w_orange", "w_white", "w_green")[i], n=12)
+reg(obj("wires", loose.make("wires")), "loose"); reg(obj("lampwires", lampw.make("lampwires")), "loose")
 # ------------------------------------------------------------------ screws, seal beads, printing on the power banks
 g = Geo(); I3 = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 for s in (1, -1): F_ = frame((s*28.0, -.3, 0), *I3); z = 115.8 + UP; g.lathe(crease([(1.45, z), (1.45, z + 2.6), (1.7, z + 3.0), (2.75, z + 3.0), (2.9, z + 2.8), (2.9, z), (1e-4, z)]), "steel", F_, 40); g.lathe([(1.45, z + 1.2), (1e-4, z + 1.2)], "epoxy", F_, 6)
@@ -131,7 +92,7 @@ for z, sg, gr in ((21.0, 1, "base"), (187.0 + UP, -1, "top")):
     g.add(np.vstack(V), np.array(F) if sg > 0 else np.array(F)[:, ::-1], "bead"); reg(obj(f"bead_{gr}", g.make(f"bead_{gr}")), gr)
 zp = 110.6 + UP - .6 - 96 + 48; ym = -17.15; bk = card("bank", 62, 95, "bank"); reg(obj("label_0", bk, T=frame((0, ym - 13.03, zp), (1, 0, 0), (0, 0, 1), (0, -1, 0))), "pack"); reg(obj("label_1", bk, T=frame((0, ym + 12.93, zp), (-1, 0, 0), (0, 0, 1), (0, 1, 0))), "pack"); g = Geo()
 for y in (ym - 6.6, ym + 6.5): z = zp - 48; g.box((-17, y, z - .02), (13.2, 5.6, .3), "steel", .1); g.box((-17, y, z - .12), (12.2, 4.6, .3), "epoxy", .05); g.box((3, y, z - .02), (9.2, 3.4, .3), "steel", .14); g.box((3, y, z - .12), (8.4, 2.6, .3), "epoxy", .1); [g.cyl((14 + 3*i, y, z - .08), .55, .2, "white", 2, 20) for i in range(4)]
-reg(obj("ports", g.make("ports")), "pack"); g = Geo(); [g.tube([(-20 - 2.2*i, ym - 6.7, 18.0), (-27.2 - 1.2*i, ym - 6.7, 14.5), (-29.5, ym - 5 + 2*i, 24), (-29.9, ym - 3 + 2*i, 60)], .85, m) for i, m in enumerate(("w_red", "w_black"))]; reg(obj("packlead", g.make("packlead")), "loose")
+reg(obj("ports", g.make("ports")), "pack"); g = Geo(); [g.tube([(-19 - 2.2*i, ym - 6.7, 17.0), (-12 - i, ym - 7.5, 12.6), (4, ym - 4 - 2*i, 11.6), (14, -14 + 2*i, 11.8), (17 + 1.8*(i - .5), -4, 13), (17 + 1.8*(i - .5), 1.5, 13)], .85, m) for i, m in enumerate(("w_red", "w_black"))]; reg(obj("packlead", g.make("packlead")), "loose")
 # ------------------------------------------------------------------ cords, knots, and rain left on the camera
 ZK = 217.5 + UP + 250.
 for i, a in enumerate((45, 135, 225, 315)):

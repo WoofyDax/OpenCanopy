@@ -156,13 +156,14 @@ static bool clockWrite(const Clock& k) {
 }
 static uint32_t starts = 0;                                                                                 // without a clock: one made-up day per start, plus the time since power-on
 static Clock now(float* t = nullptr) { Clock k = later({2025, 1, 1, 0, 0, 0}, starts % 3650 * 86400 + secs() % 86400), q; float c = 0; clockOk = clockRead(q, c); if (clockOk) k = q; if (t) *t = c; return k; }
-static bool tiltReg(uint8_t r, uint8_t v) { Wire1.beginTransmission(0x53); Wire1.write(r); Wire1.write(v); return Wire1.endTransmission() == 0; }
-static bool tiltRead(Vec& v) {                                                                              // ADXL345: wake, average 16 readings over 0.1 s, back to standby (0.1 uA)
-  if (!tiltReg(0x31, 0x08) || !tiltReg(0x2C, 0x0B) || !tiltReg(0x2D, 0x08)) return false; float s[3] = {}; int n = 0; delay(12);
-  for (int i = 0; i < 16; ++i) { delay(5); Wire1.beginTransmission(0x53); Wire1.write(0x32); if (Wire1.endTransmission() || Wire1.requestFrom(0x53, 6) != 6) continue; for (float& q : s) { int lo = Wire1.read(), hi = Wire1.read(); q += (int16_t)(hi << 8 | lo); } ++n; }
-  tiltReg(0x2D, 0); if (!n) return false; v = {s[0] / n / 256, s[1] / n / 256, s[2] / n / 256}; float g = v.x * v.x + v.y * v.y + v.z * v.z; return g > 0.5f && g < 1.6f;                                  // must feel about 1 g, otherwise the sensor is not telling the truth
+static bool tiltReg(uint8_t r, uint8_t v) { Wire1.beginTransmission(0x1C); Wire1.write(r); Wire1.write(v); return Wire1.endTransmission() == 0; }
+static bool tiltRead(Vec& v) {                                                                              // MMA8452Q: 2 g, high resolution, 100 readings a second; average 16 of them, then back to standby (2 uA)
+  if (!tiltReg(0x2A, 0) || !tiltReg(0x0E, 0) || !tiltReg(0x2B, 0x02) || !tiltReg(0x2A, 0x1D)) return false; float s[3] = {}; int n = 0; delay(40);
+  for (int i = 0; i < 16; ++i) { delay(11); Wire1.beginTransmission(0x1C); Wire1.write(1); if (Wire1.endTransmission(false) || Wire1.requestFrom(0x1C, 6) != 6) continue; for (float& q : s) { int hi = Wire1.read(), lo = Wire1.read(); q += (int16_t)(hi << 8 | lo); } ++n; }   // this chip forgets the register after a stop, so the reading follows without one
+  tiltReg(0x2A, 0); if (!n) return false; float k = 1.0f / n / 16384; v = {s[0] * k, s[2] * k, -s[1] * k};    // the chip lies on the hub board, which stands upright facing camera 2: its X, Y, Z are the trap's x, down and y
+  float g = v.x * v.x + v.y * v.y + v.z * v.z; return g > 0.5f && g < 1.6f;                                  // must feel about 1 g, otherwise the sensor is not telling the truth
 }
-static void readTilt() { Vec a; tiltOk = tiltRead(a); up = tiltOk ? body_up(a, level, cfg.tilt_turn) : Vec{0, 0, cfg.upside_down ? -1.0f : 1.0f}; }
+static void readTilt() { Vec a; tiltOk = tiltRead(a); up = tiltOk ? body_up(a, level) : Vec{0, 0, cfg.upside_down ? -1.0f : 1.0f}; }
 static void appendLine(const char* path, const char* s) { File f = SD_MMC.open(path, FILE_APPEND, true); if (f) { f.print(s); f.close(); } else sdOk = false; }
 static uint32_t freeMb() { return (SD_MMC.totalBytes() - SD_MMC.usedBytes()) >> 20; }
 static bool putAll(File& f, const uint8_t* d, uint32_t n) { for (uint32_t o = 0; o < n; o += CHUNK) { uint32_t m = min(CHUNK, n - o); memcpy(chunk, d + o, m); if (f.write(chunk, m) != m) return false; esp_task_wdt_reset(); } return true; }
@@ -197,7 +198,7 @@ static bool cardTest() {                                                        
 static void readCard() {
   SD_MMC.setPins(PIN_SD_CLK, PIN_SD_CMD, PIN_SD_D0); for (int i = 0; i < 3 && !sdOk; ++i) { sdOk = SD_MMC.begin("/sdcard", true, false, i ? 10000 : 20000) && cardTest(); if (!sdOk) { SD_MMC.end(); delay(200); } } if (!sdOk) return;      // 20 MHz if the wires allow it, otherwise 10
   if (File f = SD_MMC.open("/config.txt")) { String s = f.readString(); f.close(); int bad = parse_config(s.c_str(), cfg); if (bad) appendLine("/problems.txt", ("config.txt: " + String(bad) + " line(s) ignored\n").c_str()); }
-  if (SD_MMC.exists("/setlevel.txt")) { Vec a; Preferences q; if (tiltRead(a) && q.begin("oc")) { q.putBytes("level", &a, sizeof a); q.end(); level = a; SD_MMC.remove("/setlevel.txt"); } else appendLine("/problems.txt", "setlevel.txt: no tilt sensor found\n"); }      // done once, standing on a flat table
+  if (SD_MMC.exists("/setlevel.txt")) { Vec a; Preferences q; bool ok = tiltRead(a); if (ok && unit(a).z > 0.8f && q.begin("oc")) { q.putBytes("level", &a, sizeof a); q.end(); level = a; SD_MMC.remove("/setlevel.txt"); } else appendLine("/problems.txt", ok ? "setlevel.txt: the camera is not hanging straight\n" : "setlevel.txt: no tilt sensor found\n"); }      // done once, hanging still
   if (File f = SD_MMC.open("/settime.txt")) { Clock k; String s = f.readStringUntil('\n'); f.close(); if (parse_clock(s.c_str(), k) && clockWrite(k)) SD_MMC.remove("/settime.txt"); else appendLine("/problems.txt", "settime.txt not understood; use 2027-05-14 18:30:00\n"); }
 }
 

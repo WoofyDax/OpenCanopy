@@ -4,7 +4,7 @@ Print this page and keep it in the case.
 
 **Hang it up**
 
-1. Full power bank and empty card in from below. If the bank has a button, press it. Close the door, tighten the thumb screw.
+1. Empty card, then the full power bank, in from below. If the bank has a button, press it. Close the door, tighten the thumb screw.
 2. Throw a line over a branch and pull the camera up. Use dull, dark cord: the lamp on top lights it up at night. Best is a line between **two** branches or trunks: it twists less, and nothing at all is hidden from view.
 3. Lens height 1 to 1.5 m for ground animals. No leaf or twig within half a metre.
 4. Tie a thin line from one lower eye to something fixed. It stops most of the twisting.
@@ -22,7 +22,7 @@ Print this page and keep it in the case.
 **Every 8 hours**
 
 1. Lower the camera on its line, or reach up from below. Dry your hands.
-2. Thumb screw, door, card, power bank. Put the charged one in and close it again.
+2. Thumb screw, door, power bank out. The card is behind the window in the front wall of the bay: pull it straight down. New card, printed side towards the battery bay, then the charged power bank. Close the door.
 3. Pull it back up. Wait for green.
 4. Never take the caps off. The lenses stay sealed.
 

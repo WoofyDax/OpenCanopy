@@ -1,5 +1,5 @@
 // Just enough of the Arduino and ESP-IDF world to run the real firmware on a PC: six virtual boards, one shared clock, two talk wires, one wake wire, motion sensors,
-// cameras, lamps, a memory card (a folder), a DS3231 clock and an ADXL345 tilt sensor.  Every call takes virtual time, so timing mistakes show up.
+// cameras, lamps, a memory card (a folder), a DS3231 clock and an MMA8452Q tilt sensor.  Every call takes virtual time, so timing mistakes show up.
 #pragma once
 #include <algorithm>
 #include <cmath>
@@ -43,7 +43,7 @@ inline void esp_sleep_enable_gpio_wakeup() {} void esp_sleep_enable_timer_wakeup
 void esp_task_wdt_init(int s, bool); void esp_task_wdt_add(void*); void esp_task_wdt_reset(); inline int64_t esp_timer_get_time() { spend(1); return now_us(); } uint64_t esp_rtc_get_time_us(); inline int esp_reset_reason() { return 1; }
 #define SET_LOOP_TASK_STACK_SIZE(n) static constexpr int stack_bytes = n
 struct Restart {}; struct Chip { void restart() { throw Restart(); } }; extern Chip ESP;
-struct Wire { uint8_t adr = 0; std::vector<uint8_t> tx; std::deque<uint8_t> rx; void begin(int, int, int) {} void beginTransmission(int a) { adr = a; tx.clear(); } void write(uint8_t v) { tx.push_back(v); } int endTransmission(); int requestFrom(int a, int n); int read() { int v = rx.empty() ? -1 : rx.front(); if (!rx.empty()) rx.pop_front(); return v; } }; extern Wire Wire1;
+struct Wire { uint8_t adr = 0; std::vector<uint8_t> tx; std::deque<uint8_t> rx; void begin(int, int, int) {} void beginTransmission(int a) { adr = a; tx.clear(); } void write(uint8_t v) { tx.push_back(v); } int endTransmission(bool stop = true); int requestFrom(int a, int n); int read() { int v = rx.empty() ? -1 : rx.front(); if (!rx.empty()) rx.pop_front(); return v; } }; extern Wire Wire1;
 #define FILE_READ "r"
 #define FILE_WRITE "w"
 #define FILE_APPEND "a"

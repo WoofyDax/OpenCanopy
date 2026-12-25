@@ -28,7 +28,6 @@ struct Config {
   int   accept_above = 1;                           // 1 = also keep moving things above the horizon (climbing and flying animals), whose distance cannot be judged
   int   upside_down = 0;                            // only used when the tilt sensor is missing
   int   camera_flip = 0;                            // 1 = this kind of camera delivers its pictures upside down (test TC-07 tells you)
-  int   tilt_turn = 0;                              // how the tilt sensor board is turned: 0, 90, 180 or 270
   int   min_free_mb = 200;
   char  site[17] = "SITE01";
 };
@@ -38,7 +37,7 @@ int parse_config(const char* text, Config& c);
 // Which way is up?  One arrow is all the governor needs to know about how a camera is mounted and how crooked the stand is.
 struct Vec { float x, y, z; };
 Vec  unit(Vec v);
-Vec  body_up(Vec raw, Vec level, int turn);         // tilt sensor reading -> "up" in the camera trap's own axes (x = camera 1, z = top cap).  The sensor stands upright on its board, its face towards camera 1.  level = reading taken once on a flat table, {0,0,0} if never taken
+Vec  body_up(Vec raw, Vec level);                   // tilt reading -> "up" in the camera trap's own axes (x = camera 1, y = camera 2, z = top cap).  level = the reading taken once while it hung straight (all zero if never), which removes the few degrees the sensor or its board may be off
 Vec  camera_up(int cam, Vec up);                    // ... -> "up" in the axes of one camera: x = right in its picture, y = up in its picture, z = away from the lens
 void tilt_of(Vec up, float& degrees, float& towards);   // how far the stand leans, and towards which direction (0 = camera 1, 90 = camera 2)
 int  picture_turn(Vec cam_up);                      // EXIF orientation that makes a photo open the right way up: 1, 3, 6 or 8
