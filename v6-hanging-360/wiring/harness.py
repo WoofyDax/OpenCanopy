@@ -37,10 +37,10 @@ if __name__ == "__main__":
     G, out = {}, []
     for g, t, n, d, _ in rows: G.setdefault(g + (" to sensors" if "sensor" in t else " to hub" if "hub" in t else ""), []).append(d)
     for g, q in G.items(): out.append(f"{g:26s} {len(q):2d} wires  {min(q):3d} to {max(q):3d} mm")
-    ff = sorted((d for g, t, n, d, _ in rows if g not in ("battery lead", "extension to the top cap")), reverse=True); mf = [d for g, *_, d, c in rows if g.startswith("ext")]; long_ = [d for d in ff if d > 200]; short = [d for d in ff if d <= 200]
-    # one 40 cm socket-to-socket wire gives two ends: cut in the middle (200 + 200), or 280 + 120 for a long one and a short one
-    ends = len(long_); small = sum(d <= 120 for d in short); wires = ends + max(0, len(short) - min(ends, small) + 1)//2; fit = max(ff) <= 280 and wires <= 80 and max(mf) <= 300
-    out += [f"{len(ff)} wires end in a socket; longest {max(ff)} mm, {len(long_)} longer than 200 mm", f"cut from 40 cm socket-socket wires: {wires} of the 80 in two ribbons", f"{len(mf)} wires of 30 cm with a socket and a pin run from the hub to the top cap; longest needed {max(mf)} mm"]
+    ff = sorted((d for g, t, n, d, _ in rows if g not in ("battery lead", "extension to the top cap")), reverse=True); mf = [d for g, *_, d, c in rows if g.startswith("ext")]; long_ = [d for d in ff if d > 185]; short = [d for d in ff if d <= 185]
+    # one ribbon of each kind is enough: every 40 cm socket-to-socket wire is cut in the middle and gives two ends of 200 mm, 185 of them usable. The longer ones come from the 30 cm pin-to-socket ribbon: cut the pin off, 285 mm stay usable. Eight wires of that ribbon are used uncut
+    wires = (len(short) + 1)//2; spare = 40 - len(mf); fit = max(ff) <= 285 and wires <= 40 and len(long_) <= spare and max(mf) <= 300
+    out += [f"{len(ff)} wires end in a socket; longest {max(ff)} mm, {len(long_)} longer than 185 mm", f"cut in half from the 40 cm socket-socket ribbon: {len(short)} ends, {wires} of its 40 wires", f"cut from the 30 cm pin-socket ribbon, without the pin: {len(long_)} of the {spare} wires that are left over", f"{len(mf)} wires of 30 cm with a socket and a pin run from the hub to the top cap; longest needed {max(mf)} mm"]
     rib = []
     for k in range(6):
         up, fw = np.array(D["axes"][k][1]), np.array(D["axes"][k][2]); Ls = np.array(D["lens"][k]) - fw*.55; a = X[k][3] + X[k][1]*(22 - 25.2) + X[k][2]*2.75; rib.append(L(Ls - fw*9.9 - up*3.8, Ls - fw*10.2 - up*8, Ls - fw*12.6 - up*12, a + X[k][1]*11 + X[k][2]*1.5, a + X[k][1]*3, a))

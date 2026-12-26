@@ -25,6 +25,8 @@ You need three files from [`hub/`](hub/):
 
 I expect about **$48** for the order, plus shipping and duty: two finished boards and three bare ones. That is my sum from the factory's [price page](https://jlcpcb.com/help/article/pcb-assembly-price) of December 2026, not a quote. One camera needs one board, so an order is enough for two.
 
+On 26 December 2026 the order page read these files correctly: two layers, 45.7 x 81.3 mm. It asked $2 for the five bare boards and offered shipping from $3.12 (Global Standard Direct Line). The price with parts shows only after you sign in. *HASL (with lead)* as surface finish cost the same as the default and copes better with damp air.
+
 Any other factory that assembles boards can use the same three files. The part numbers are LCSC numbers, and the maker's own part number is in the BOM as well.
 
 ## What is on it

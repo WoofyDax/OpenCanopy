@@ -43,7 +43,7 @@ w("04_WIRING.md", "# Wiring\n\n" + BACK + """![Block diagram](../images/block_di
 
 ## Wires on every camera board
 
-The pin number is printed next to each hole. Use the 40 cm socket-to-socket ribbon and cut each wire to the length in the table: one socket end for the plug, one bare end to solder.
+The pin number is printed next to each hole. Each wire has a socket at one end, for the plug, and a bare end to solder. Up to 18 cm: cut the wires of the 40 cm socket-to-socket ribbon in half. Longer than that: take the 30 cm pin-to-socket ribbon and cut the pin off. Set eight wires of that second ribbon aside first, because they are used uncut.
 
 """ + tab(["Hole", "Connection", "Goes to"], [[c["Pin or hole"], c["Connection"].replace("1", "") if c["Connection"].startswith("GATE") else c["Connection"], c["To"]] for c in CON if c["From"] == "Camera board 1"]) + """
 Boards 5 and 6 have one motion sensor each, so they use no wire on pin 14.

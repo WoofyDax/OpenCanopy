@@ -25,7 +25,7 @@ RC, RH, ZT = 55.0, 59.0, 223.5                                     # outside of 
 GR, SK0, SK1, LIP = (46.4, 51.4), 21.0, 193.0, 43.4                # groove for the tube, edge of the lower and upper skirt, inside of the inner lip
 FLOOR = 3.4
 H = 52.0                                                           # reference plane of 'place': the outer face of a cap lies here in its own drawing
-PANE, LPANE, PANE_T, HOLE = 30.0, 26.0, 2.4, 12.8                  # [M] 0.093 in acrylic sheet, cut square; radius of the clear hole
+PANE, LPANE, PANE_T, HOLE = 30.0, 26.0, 3.0, 12.8                  # [M] 1/8 in (3 mm) acrylic sheet, cut square; radius of the clear hole. The recess is 2.7 deep, so the panes stand out 0.3; 2.4 to 3.2 mm sheet works too
 CAM = dict(front=3.5, h=10.0, waist=6.6, slot=7.2, plate=2.2)      # 160 degree module with 75 mm ribbon: 8.5 holder, 10 rim, 10 tall ([M] drawing of the OV5640 one; the OV2640 one scaled from its photo: holder 8 to 8.5, rim 10 to 10.5 [P]); waist [P]; 'front' = depth behind the outer face of a cap
 FRONT, ZL, ZLAMP = 45.4, 152.0, 179.6                              # side cameras: distance of the lens front from the axis, height of the lenses and of the lamps
 LAMP_BACK, LAMP_HOLE, LAMP_X = 9.0, 20.0, 40.4                     # lamps: depth behind a cap's face; front of the side lamp boards
@@ -185,7 +185,7 @@ def bought():
     for k in range(6):
         c[f"cam_body_{k}"], c[f"cam_glass_{k}"] = cam_body(k); x, y, z = lamp_at(k); c[f"lamp_pcb_{k}"] = place(lamp_board().translate((x, y, z)), k); c[f"lamp_led_{k}"] = place(xcyl(LAMP["led"], x, LAMP["tall"], y, z).faces(">X").edges().fillet(2.0), k)
         if k > 3:
-            (y, z), (u, v), _ = SPOT[k]; q = H - .3 - PANE_T; c[f"pane_{k}"] = place(span(q, q + PANE_T, y - PANE/2, y + PANE/2, z - PANE/2, z + PANE/2), k); c[f"lamp_pane_{k}"] = place(span(q, q + PANE_T, u - LPANE/2, u + LPANE/2, v - LPANE/2, v + LPANE/2), k)
+            (y, z), (u, v), _ = SPOT[k]; q = H - 2.7; c[f"pane_{k}"] = place(span(q, q + PANE_T, y - PANE/2, y + PANE/2, z - PANE/2, z + PANE/2), k); c[f"lamp_pane_{k}"] = place(span(q, q + PANE_T, u - LPANE/2, u + LPANE/2, v - LPANE/2, v + LPANE/2), k)
         for n, s in board().items(): c[f"node_{n}_{k}"] = put_board(s, k)
     c["tube"] = ring(RI, RO, *TUBE); dome = xcyl(6.0, -8.0, 8.02, 0, 0).union(xcyl(5.6, 0, 4.5, 0, 0).faces(">X").edges().fillet(3.5)); pins = span(-13.0, -8.0, -3.9, 3.9, -1.3, 1.3)
     for i, (k, s) in enumerate(A8): a = 90*k + 22.5*s; c[f"pir_{i}"] = rot(dome.translate((RC + 1.2, 0, PIR_Z)), a); c[f"pirpins_{i}"] = rot(pins.translate((RC + 1.2, 0, PIR_Z)), a); c[f"pirplug_{i}"] = rot(span(33.0, RC - 7.0, -3.9, 3.9, -1.35, 1.35).translate((0, 0, PIR_Z)), a)      # the three sockets, and room for the wires to turn down

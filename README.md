@@ -12,7 +12,7 @@ This is the current design.
 - Each camera has its own infrared lamp, so it works with no light at all
 - The software undoes twist and swing when the wind moves the camera, and judges how far away the animal is
 - One circuit board joins everything. **It arrives with its parts already on it**, and the rest plugs in ([order files](v6-hanging-360/pcb/))
-- About $289 in parts for the first one and $226 for later ones, before shipping, with a [link for every part](v6-hanging-360/parts_list.csv)
+- About $281 in parts for the first one and $223 for later ones, before shipping, with a [link for every part](v6-hanging-360/parts_list.csv)
 - Battery life works out at about 28 hours on an $8 power bank
 
 It's finished in CAD, and the real firmware runs on six simulated boards. **It hasn't been built yet.** The pictures are renderings of the CAD in front of a real forest panorama, not photos.

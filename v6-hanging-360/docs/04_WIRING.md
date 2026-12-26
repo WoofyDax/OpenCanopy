@@ -8,7 +8,7 @@
 
 ## Wires on every camera board
 
-The pin number is printed next to each hole. Use the 40 cm socket-to-socket ribbon and cut each wire to the length in the table: one socket end for the plug, one bare end to solder.
+The pin number is printed next to each hole. Each wire has a socket at one end, for the plug, and a bare end to solder. Up to 18 cm: cut the wires of the 40 cm socket-to-socket ribbon in half. Longer than that: take the 30 cm pin-to-socket ribbon and cut the pin off. Set eight wires of that second ribbon aside first, because they are used uncut.
 
 | Hole | Connection | Goes to |
 |---|---|---|

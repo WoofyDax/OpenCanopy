@@ -4,8 +4,8 @@ P = list(csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file
 def _b(key): return next(x for x in P if key in x["Part"])
 def _r(name, key, n): x = _b(key); return (name, n, float(x["Unit USD"]), x["Link"])
 BUDGET = [
-_r("ESP32-S3 camera boards (one spare)", "ESP32-S3 camera board", 13), _r("OV2640 160° night cameras (one spare)", "OV2640 2 MP", 13), _r("3 W infrared lamp boards", "850 nm 3 W", 13), _r("Motion sensors, packs of ten", "AM312", 2), _r("5,000 mAh power banks, packs of two", "Two 5,000 mAh", 2), _r("Hub boards, made and assembled, set of two", "Hub board", 1),
-_r("Clock modules", "DS3231", 2), _r("Memory cards, 32 GB", "microSD card", 2), _r("Jumper ribbons", "40-wire", 4), _r("Clear tubes, 10 in", "Clear acrylic tube", 2), _r("Acrylic sheet", "Clear acrylic sheet", 1), _r("Cord, 8 m", "Cord, 3 mm", 2),
+_r("ESP32-S3 camera boards (one spare)", "ESP32-S3 camera board", 13), _r("OV2640 160° night cameras (one spare)", "OV2640 2 MP", 13), _r("3 W infrared lamp boards, packs of five", "850 nm 3 W", 3), _r("Motion sensors, packs of ten", "AM312", 2), _r("5,000 mAh power banks, packs of two", "Two 5,000 mAh", 2), _r("Hub boards, made and assembled, set of two", "Hub board", 1),
+_r("Clock modules", "DS3231", 2), _r("Memory cards, 32 GB", "microSD card", 2), _r("Jumper ribbons", "40-wire", 4), _r("Clear tubes, 10 in", "Clear acrylic tube", 2), _r("Acrylic sheet", "acrylic sheet", 1), _r("Cord, 8 m", "Cord, 3 mm", 2),
 ("Filament (1 kg ASA), silicone, epoxy, foam, screws, plugs, small parts", 1, 52.00, ""),
 ("Fallback camera with documented night vision", 1, 29.99, "https://docs.arducam.com/Arduino-SPI-camera/MEGA-SPI/MEGA-SPI-Camera/"),
 ("Commercial 360° trail camera, for comparison", 1, 149.99, "https://www.trailcampro.com/blogs/reviews/stealth-cam-revolver-360-cellular"),

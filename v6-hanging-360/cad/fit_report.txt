@@ -13,7 +13,7 @@ Directions seen by at least one lens, hanging from one branch: 99.70 % at 0.5 m,
    seen by two or more: 29 % at 0.5 m, 41 % at 1 m, 47 % at 2 m, 50 % at 5 m, 52 % at 30 m
 Rays inside every lamp cone of +-50 degrees that hit something: 5 of 1008 {'cord_up_2': 1, 'cord_up_3': 2, 'cord_up_0': 2}   PASS
 Rays inside every motion sensor cone of +-50 degrees that hit something: 7 of 1680 {'cord_up_3': 1, 'cord_up_0': 3, 'cord_up_2': 1, 'cord_up_1': 2}   PASS
-Widest ray leaves a cap window 11.7 mm from its centre; clear hole 12.8 mm   PASS
+Widest ray leaves a cap window 12.2 mm from its centre; clear hole 12.8 mm   PASS
 Mirror image of a lamp in the tube wall lies 85 degrees off the lens axis, outside the picture (64); the baffle between them is 7 mm tall   PASS
 Largest radius of anything inside the tube: 46.20 mm (3_board_rack); the tube is 47.0 mm inside   PASS
 Side lamps, cup removed: the board and its bare LED reach 46.0 mm from the axis, 1.0 mm short of the tube   PASS

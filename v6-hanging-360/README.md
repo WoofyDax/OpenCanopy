@@ -17,8 +17,8 @@ A 360° night camera trap that hangs in a tree and sees **every** direction: aro
 | How much of all directions it sees | 48 % | 86 % | **100 %** (99.7 % hung from a single branch) |
 | Shape | clear tube | box with flat windows on a stake | **clear tube on four cords** |
 | Circuit boards to order | one large one | five small ones | **one, arrives assembled** |
-| Parts, first camera | $485 | **$228** | $289 |
-| Each one after that | about $392 | **about $201** | about $226 |
+| Parts, first camera | $485 | **$228** | $281 |
+| Each one after that | about $392 | **about $201** | about $223 |
 | Run time, 10 events an hour | 14 h on a $45 pack | 28 h on a $9 power bank | **28 h on an $8 power bank** |
 | Works while the wind moves it | no | no | **yes, in simulation** |
 | Knows when it hangs crooked | no | no | **yes, tilt sensor** |
@@ -39,7 +39,7 @@ If you only need to look around and up, version 5 is cheaper. If it goes into a 
 | A 30 cm animal in the picture | 43 px at 5 m | 72 px at 3 m | 213 px at 1 m | calculated |
 | Peak current | | | 2.2 A of 2.4 A | calculated |
 
-Prices don't include shipping, duty or tax. Most of them were read on the seller's page on 24 and 25 December 2026. The hub board, $48 for the smallest order of two, is my estimate from the maker's price list. **[Parts list with links](parts_list.csv)**: it also names the option to pick, because the first price a listing shows is often for another version.
+Prices don't include shipping, duty or tax. Most of them were read on the seller's page on 26 December 2026. The hub board, $48 for the smallest order of two, is my estimate from the maker's price list. **[Parts list with links](parts_list.csv)**: it also names the option to pick, because the first price a listing shows is often for another version.
 
 ## What's in this folder
 
@@ -73,7 +73,7 @@ A motion sensor wakes all six boards through one shared wire. By day every camer
 
 ## Before you buy six of anything
 
-Buy **one** camera, one board, one lamp and the power bank, about $36 before shipping. Then:
+Buy **one** camera, one board, one pack of lamps and the power banks, about $40 before shipping. Then:
 
 1. Point a TV remote at the lens and press a button. If you don't see a bright dot, you were sent the daylight version.
 2. Photograph something 30 cm tall, 3 m away, in a completely dark room.
